@@ -5,15 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Record, align and mix vocals in 1take Studio. A native macOS workstation for Apple silicon. Download Alpha 1.1 for testing.">
-  <meta property="og:title" content="1take Studio · Alpha 1.1">
-  <meta property="og:description" content="From the first vocal take to a full stack of harmonies. Built for Mac.">
+  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2 for Apple silicon.">
+  <meta property="og:title" content="1take Studio · Alpha 1.2">
+  <meta property="og:description" content="Mix the beat, stack the vocals and pick up the next session by artist. Try the mixer in your browser.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
   <meta property="og:url" content="https://www.1take.pl/">
   <meta name="twitter:card" content="summary_large_image">
-  <title>1take Studio — Vocal production for Mac</title>
+  <title>1take Studio — Vocals and beats on Mac</title>
   <link rel="icon" type="image/png" href="/studio-assets/icon.png">
   <link rel="stylesheet" href="/studio-assets/style.css">
   <script defer src="/studio-assets/studio.js"></script>
@@ -33,6 +33,8 @@
       <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1l5 5m0-5l-5 5"/></symbol>
       <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></symbol>
       <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v11m4-15v20m4-13v5m4-9v14m4-9v4"/></symbol>
+      <symbol id="shelf" viewBox="0 0 24 24"><path d="M3 4v16M7 4v16M12 6v14M16 4l5 15"/></symbol>
+      <symbol id="reset-mix" viewBox="0 0 24 24"><path d="M3 4v6h6M3.3 10a9 9 0 1 1 .8 6"/></symbol>
       <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
       <symbol id="sliders" viewBox="0 0 24 24"><path d="M5 3v7m0 4v7m7-18v12m0 4v2m7-18v2m0 4v12M3 10h4v4H3zm7 5h4v4h-4zm7-10h4v4h-4z"/></symbol>
       <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
@@ -65,11 +67,11 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#changelog" class="release"><i></i><span data-pl="Alpha 1.1 · DAW na Maca">Alpha 1.1 · DAW for Mac</span></a>
-          <h1 id="headline"><span data-pl="Jeden głos.">One voice.</span><br><span data-pl="Wiele warstw">Every layer</span><b>.</b></h1>
-          <p data-pl="Nagraj lead, wyrównaj duble i usłysz, jak harmonie wypełniają refren. 1take Studio to DAW do produkcji wokalu na Macu.">Record the lead, lock in your doubles and hear the harmonies fill out the chorus. 1take Studio is a Mac DAW built for vocals.</p>
+          <a href="#beat" class="release"><i></i><span data-pl="Alpha 1.2 · Wypróbuj mikser">Alpha 1.2 · Try the mixer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="headline"><span data-pl="Twój beat.">Your beat.</span><br><span data-pl="Twój głos">Your voice</span><b>.</b></h1>
+          <p data-pl="DAW na Maca stworzony przez producenta dla producentów. Wczytaj stemy beatu, nagraj wokal i zapisz utwór w katalogu artysty.">A Mac DAW built by a producer for producers. Mix the beat from stems, stack your vocals and save the song in the artist’s library.</p>
           <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.1">Download Alpha 1.1</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2">Download Alpha 1.2</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
@@ -127,6 +129,7 @@
           <button role="tab" id="arr" aria-selected="true" aria-controls="arr-panel"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Aranżacja">Arrangement</span></button>
           <button role="tab" id="scene" aria-selected="false" aria-controls="scene-panel" tabindex="-1"><svg aria-hidden="true"><use href="#cube"/></svg><span data-pl="Scena 3D">3D scene</span></button>
           <button role="tab" id="mix" aria-selected="false" aria-controls="mix-panel" tabindex="-1"><svg aria-hidden="true"><use href="#sliders"/></svg><span data-pl="Mikser">Mixer</span></button>
+          <button role="tab" id="artists" aria-selected="false" aria-controls="artists-panel" tabindex="-1"><svg aria-hidden="true"><use href="#shelf"/></svg><span data-pl="Artyści">Artists</span></button>
         </div>
         <button id="enlarge" class="icon" type="button" aria-label="Enlarge · Powiększ"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
@@ -142,14 +145,83 @@
         <button type="button" class="frame zoom"><img src="/studio-assets/mixer.png" width="2780" height="1620" loading="lazy" alt="1take Studio · Mixer and effects returns" data-alt="1take Studio · Mikser i kanały powrotne"></button>
         <figcaption data-pl="Zapisuj widoki miksera. Na czas nagrywania schowaj niepotrzebne kanały, zachowując ustawienia miksu.">Save mixer views. Hide channels while tracking and keep their mix settings intact.</figcaption>
       </figure>
+      <figure id="artists-panel" role="tabpanel" aria-labelledby="artists" hidden>
+        <button type="button" class="frame zoom"><img src="/studio-assets/library-en.png" data-src-pl="/studio-assets/library-pl.png" width="1732" height="1164" loading="lazy" alt="Song library with sample artists, albums and covers" data-alt="Biblioteka utworów z przykładowymi artystami, albumami i okładkami"></button>
+        <figcaption data-pl="Wybierz artystę i album, żeby wrócić do sesji. Przy zapisie przez ⌘S dodasz okładkę lub zmienisz dane utworu.">Choose an artist and album to find a session. Press ⌘S to add cover art or update the song details.</figcaption>
+      </figure>
     </section>
     <div class="wrap jump-rail">
+      <a href="#beat"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Beat">Beat</span></a>
       <a href="#workflow"><svg aria-hidden="true"><use href="#mic"/></svg><span data-pl="Nagrywanie">Recording</span></a>
       <a href="#editing"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Edycja">Editing</span></a>
       <a href="#effects"><svg aria-hidden="true"><use href="#spark"/></svg><span data-pl="Efekty">Effects</span></a>
       <a href="#mixing"><svg aria-hidden="true"><use href="#sliders"/></svg><span data-pl="Miks">Mixing</span></a>
       <a href="#soundstage"><svg aria-hidden="true"><use href="#cube"/></svg><span data-pl="Scena 3D">Soundstage</span></a>
     </div>
+    <section id="beat" class="wrap block beat-tour" aria-labelledby="beat-heading">
+      <div class="beat-intro">
+        <p class="eyebrow"><i></i><span data-pl="Nowość w Alpha 1.2">New in Alpha 1.2</span></p>
+        <h2 id="beat-heading"><span data-pl="Cztery ślady.">Four stems.</span><br><span data-pl="Jeden beat.">One beat.</span></h2>
+        <p data-pl="Włącz pętlę i wycisz bębny. Dodaj basu, a potem rusz suwakiem ALL BEAT. Zmienisz poziom całego podkładu, zachowując proporcje między ścieżkami.">Play the loop and mute the drums. Bring up the bass, then move ALL BEAT. The whole beat follows one fader while the balance between the stems stays intact.</p>
+        <p class="beat-tip" data-pl="W aplikacji wybierz Plik → Stemy beatu → Importuj stemy beatu. Sprawdź grupy rozpoznane po nazwach plików i przeciągnij na nie wtyczki.">In the app, choose File → Beat stems → Import beat stems. Review groups suggested from file names, then drag your plug-ins onto them.</p>
+      </div>
+      <div class="beat-desk">
+        <div class="beat-head">
+          <button type="button" id="play-beat" class="play" aria-pressed="false"><svg aria-hidden="true"><use href="#play"/></svg><span data-pl="Włącz beat">Play beat</span></button>
+          <div class="beat-meta"><b>Half Light</b><output id="beat-time" aria-live="off">00:00</output> <span>100 BPM</span> <span>F♯m</span></div>
+          <button type="button" id="reset-beat"><svg aria-hidden="true"><use href="#reset-mix"/></svg><span>Reset</span></button>
+        </div>
+        <div class="beat-line"><i></i></div>
+        <div id="strips" role="group" aria-labelledby="beat-heading">
+          <div class="stem" style="--tone:#ff9b50">
+            <span class="stem-name" id="stem-0" data-pl="Bębny">Drums</span>
+            <div class="fader">
+              <div class="meter" aria-hidden="true"><i></i></div>
+              <input aria-labelledby="stem-0" type="range" min="-36" max="0" step="0.5" value="-3" aria-orientation="vertical">
+            </div>
+            <span class="stem-db">-3.0</span>
+            <button type="button" aria-pressed="true" aria-labelledby="stem-0"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+          </div>
+          <div class="stem" style="--tone:#ad8afb">
+            <span class="stem-name" id="stem-1" data-pl="Bas">Bass</span>
+            <div class="fader">
+              <div class="meter" aria-hidden="true"><i></i></div>
+              <input aria-labelledby="stem-1" type="range" min="-36" max="0" step="0.5" value="-6" aria-orientation="vertical">
+            </div>
+            <span class="stem-db">-6.0</span>
+            <button type="button" aria-pressed="true" aria-labelledby="stem-1"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+          </div>
+          <div class="stem" style="--tone:#46dec7">
+            <span class="stem-name" id="stem-2" data-pl="Melodia">Melody</span>
+            <div class="fader">
+              <div class="meter" aria-hidden="true"><i></i></div>
+              <input aria-labelledby="stem-2" type="range" min="-36" max="0" step="0.5" value="-4" aria-orientation="vertical">
+            </div>
+            <span class="stem-db">-4.0</span>
+            <button type="button" aria-pressed="true" aria-labelledby="stem-2"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+          </div>
+          <div class="stem" style="--tone:#ff7fb9">
+            <span class="stem-name" id="stem-3" data-pl="FX">FX</span>
+            <div class="fader">
+              <div class="meter" aria-hidden="true"><i></i></div>
+              <input aria-labelledby="stem-3" type="range" min="-36" max="0" step="0.5" value="-7" aria-orientation="vertical">
+            </div>
+            <span class="stem-db">-7.0</span>
+            <button type="button" aria-pressed="true" aria-labelledby="stem-3"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+          </div>
+          <div class="stem" style="--tone:#e1ebff">
+            <span class="stem-name" id="stem-4" data-pl="All beat">All beat</span>
+            <div class="fader">
+              <div class="meter" aria-hidden="true"><i></i></div>
+              <input aria-labelledby="stem-4" type="range" min="-36" max="0" step="0.5" value="-2" aria-orientation="vertical">
+            </div>
+            <span class="stem-db">-2.0</span>
+            <button type="button" aria-pressed="true" aria-labelledby="stem-4"><svg aria-hidden="true"><use href="#speaker"/></svg></button>
+          </div>
+        </div>
+        <p id="beat-status" class="media-status" role="status"></p>
+      </div>
+    </section>
     <section id="workflow" class="block wrap">
       <p class="eyebrow"><i></i><span data-pl="Nagrywanie wokalu">Vocal recording</span></p>
       <h2 data-pl="Od leadu do całego chóru.">From a lead to a whole choir.</h2>
@@ -259,7 +331,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Alpha 1.1</p>
+        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -271,6 +343,21 @@
         <img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" data-alt="Mikser" loading="lazy">
       </div>
       <div id="feature-groups">
+        <details>
+          <summary data-pl="Produkcja beatów">Beat production</summary>
+          <ul>
+            <li data-pl="Wspólny start stemów na początku utworu lub przy kursorze">Import stems at the song start or playhead</li>
+            <li data-pl="Podział według nazw plików z ręczną korektą">Group suggestions based on file names, with manual overrides</li>
+            <li data-pl="ALL DRUMS, ALL BASS, ALL MELODY i EXTRA FX pod wspólnym ALL BEAT">ALL DRUMS, ALL BASS, ALL MELODY and EXTRA FX feed ALL BEAT</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Katalog artystów">Artist library</summary>
+          <ul>
+            <li data-pl="Wybór artysty na starcie i przy zapisie projektu">Choose an artist at startup and when saving a project</li>
+            <li data-pl="Wyszukiwanie utworów, albumy i okładki">Song search, albums and cover art</li>
+          </ul>
+        </details>
         <details open>
           <summary data-pl="Nagrywanie wokalu">Vocal recording</summary>
           <ul>
@@ -305,6 +392,7 @@
           <summary data-pl="Efekty i łańcuchy wokalne">Effects &amp; vocal chains</summary>
           <ul>
             <li data-pl="14 wbudowanych efektów i 28 presetów, od EQ po pogłos">14 built-in effects and 28 presets, from EQ to reverb</li>
+            <li data-pl="Przeciąganie wtyczek na ścieżki, grupy i powroty">Drag plug-ins onto tracks, groups and returns</li>
             <li data-pl="Wtyczki AU i VST3 pod ⌘F. Obsługa VST3 jest eksperymentalna.">Find AU and VST3 effects with ⌘F. VST3 support is experimental.</li>
             <li data-pl="Wspólne ustawienia łańcucha, osobne przetwarzanie głosów">Shared chain settings with separate processing for each voice</li>
             <li data-pl="Efekt na jednym słowie, np. delay na żywo lub wyrenderowany Tape Stop">Single-word effects such as live delay or a rendered Tape Stop</li>
@@ -361,7 +449,7 @@
       </div>
     </section>
 <section class="block wrap" id="connect">
-<p class="eyebrow"><i></i>1take Connect · Alpha 1.1</p><h2 data-pl="Zachowaj każdą dobrą wersję.">Keep every good idea.</h2>
+<p class="eyebrow"><i></i>Mix History · 1take Connect</p><h2 data-pl="Zachowaj każdą dobrą wersję.">Keep every good idea.</h2>
 <div class="split versions-demo"><div class="history-demo"><small>Mix History · Demo</small>
 <div class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="takes"><button data-mix="0" aria-pressed="true"><em>01</em><span data-pl="Pierwszy miks">First pass</span><time>20:10</time></button><button data-mix="1" aria-pressed="false"><em>02</em><span data-pl="Głośniejszy lead">Lead up</span><time>21:11</time></button><button data-mix="2" aria-pressed="false"><em>03</em><span data-pl="Szeroki refren">Wide chorus</span><time>22:12</time></button></div></div><div><p data-pl="Kliknij wersję w przykładzie. W aplikacji na Macu naciśnij ⇧⌘H, aby porównać miksy, cofnąć jeden kanał lub odzyskać sesję. Gwiazdka chroni kopię przed rotacją.">Pick a version in the illustration. On your Mac, press ⇧⌘H to compare real mixes, recall one channel or return to an earlier session. Star a backup to keep it.</p><details><summary data-pl="Profile pracy">Work profiles</summary><p data-pl="Zmień kolory, wymiary paneli, gesty i wybrane skróty inspirowane REAPER-em, Logic Pro, Cubase i Pro Tools.">Switch colors, panel sizes, gestures and selected keys inspired by REAPER, Logic Pro, Cubase and Pro Tools.</p></details>
         <details><summary data-pl="Studio Desk">Studio Desk</summary><p data-pl="Śledź tekst zsynchronizowany z czasem, dodawaj notatki, przywołuj edycje i porównuj głośność z referencją.">Follow timed lyrics, capture session notes, recall edits and compare loudness against a reference.</p></details>
@@ -376,7 +464,7 @@
       <h2 data-pl="Twój pierwszy refren.">Your first chorus.</h2>
       <div class="split">
         <ol>
-          <li><h3 data-pl="Utwórz projekt.">Create a project.</h3><p data-pl="Naciśnij ⌘N i wybierz szablon wokalny. Przeciągnij podkład na Beat. Ustaw tempo i włącz metronom, jeśli go potrzebujesz.">Press ⌘N and choose a vocal template. Drop your instrumental on Beat. Set the tempo and enable the metronome if you need it.</p></li>
+          <li><h3 data-pl="Utwórz projekt.">Create a project.</h3><p data-pl="Wciśnij ⌘N. Wybierz artystę, próbkowanie i szablon wokalny. Przeciągnij podkład na Beat. Dla osobnych plików perkusji, basu i melodii wybierz szablon „Stemy beatu”.">Press ⌘N. Pick an artist, sample rate and vocal template. Drop your instrumental on Beat. For individual drum, bass and melody files, choose the Beat Stems template.</p></li>
           <li><h3 data-pl="Nagraj partię.">Record a part.</h3><p data-pl="Załóż słuchawki, uzbrój tor REC i naciśnij ⇧⌘R. Przy pierwszym nagraniu zezwól aplikacji na użycie mikrofonu. Po zakończeniu zatrzymaj nagrywanie.">Put on headphones, arm the REC track and press ⇧⌘R. Allow microphone access on your first recording. Stop when you finish the take.</p></li>
           <li><h3 data-pl="Edytuj i dodaj efekt.">Edit and add an effect.</h3><p data-pl="Wciśnij 2 i zaznacz fragment na fali. ⌘E tnie na obu końcach. Kliknij prawym przyciskiem, żeby dodać efekt lub wyrównać głośność frazy.">Press 2 and drag across the waveform. ⌘E cuts both ends. Right-click to add an effect or even out the phrase level.</p></li>
           <li><h3 data-pl="Wyeksportuj utwór.">Export the song.</h3><p data-pl="W menu Plik na Macu wybierz „Eksportuj miks” albo „Eksportuj stemsy”. Możesz też dołączyć lokalne symulacje odsłuchu w serwisach streamingowych.">Open the Mac File menu and choose Export Mix or Export Stems. You can include local simulations of streaming playback.</p></li>
@@ -388,6 +476,7 @@
             <div><dt data-pl="Zaznacz fragment">Select a range</dt><dd><kbd>2</kbd></dd></div>
             <div><dt data-pl="Nożyczki">Cut tool</dt><dd><kbd>5</kbd></dd></div>
             <div><dt data-pl="Pętla odtwarzania">Loop playback</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div>
+            <div><dt data-pl="Zapisz utwór i okładkę">Save song and artwork</dt><dd><kbd>⌘</kbd><kbd>S</kbd></dd></div>
             <div><dt data-pl="Wyszukaj wtyczkę">Find a plug-in</dt><dd><kbd>⌘</kbd><kbd>F</kbd></dd></div>
             <div><dt data-pl="Mikser i aranżacja">Mixer and arrangement</dt><dd><kbd>⇧</kbd><kbd>Tab</kbd></dd></div>
             <div><dt data-pl="Mikser w osobnym oknie">Mixer window</dt><dd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>M</kbd></dd></div>
@@ -404,15 +493,28 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Alpha 1.1 ↓">Download Alpha 1.1 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Alpha 1.2 ↓">Download Alpha 1.2 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="1.1" open>
+        <details data-version="1.2" open>
           <summary>
-            <span class="version-name">Alpha 1.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Alpha 1.2<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-17" data-pl="17 grudnia 2026">December 17, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Wybierz artystę przy starcie i znajdź jego utwory według albumu. Przy zapisie możesz zmienić artystę, album i okładkę.">Choose an artist at startup and browse songs by album. Update the artist, album and artwork when saving.</li>
+            <li data-pl="Zaimportuj stemy beatu w jednym kroku. Sprawdź propozycje grup i popraw przypisania przed importem. Wszystkie pliki startują razem.">Import beat stems in one pass. Review suggested groups and adjust them before import. All files share the same start time.</li>
+            <li data-pl="W szablonie Stemy beatu grupy perkusji, basu, melodii i efektów trafiają do ALL BEAT. Jednym tłumikiem zmienisz głośność całego podkładu.">In the Beat Stems template, drums, bass, melodies and effects feed ALL BEAT. Use a single fader to adjust the whole backing track.</li>
+            <li data-pl="Przeciągnij efekt z biblioteki lub dolnego łańcucha na ścieżkę, grupę albo powrót. W łańcuchu przeciągaj, żeby zmienić kolejność, lub przytrzymaj ⌥, żeby skopiować efekt.">Drag an effect from the browser or device chain onto a track, group or return. Drag within the chain to reorder, or hold ⌥ to copy.</li>
+            <li data-pl="Wybierz 44,1, 48, 88,2 lub 96 kHz przy tworzeniu projektu albo na górnym pasku. Mikser, nagrywanie i zgodne wtyczki pracują z wybraną częstotliwością.">Choose 44.1, 48, 88.2 or 96 kHz at creation or in the top bar. The mixer, recording and compatible plug-ins run at your project rate.</li>
+          </ul>
+        </details>
+        <details data-version="1.1">
+          <summary>
+            <span class="version-name">Alpha 1.1</span>
             <time datetime="2026-12-17" data-pl="17 grudnia 2026">December 17, 2026</time>
           </summary>
           <ul>
@@ -443,19 +545,19 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Czy mogę edytować wysokość dźwięku przez ARA?">Can I edit pitch with ARA?</summary><p data-pl="W menu klipu lub ścieżki otwórz ARA i wybierz zgodną wtyczkę VST3. Przed eksportem zastosuj zmiany w edytorze. Vovious przeszedł testy. Melodyne czeka na weryfikację. Wyrównanie wokali w 1take działa też bez ARA.">Open ARA from a clip or track menu and select a compatible VST3. Apply the edits before export. Vovious passed testing. Melodyne is unverified. The built-in vocal alignment tool also works without ARA.</p></details>
-        <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrania mogą mieć 44,1, 48, 88,2 lub 96 kHz. Mikser i ARA pracują wewnętrznie w 48 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording supports 44.1, 48, 88.2 and 96 kHz. The mixer and ARA run at 48 kHz internally. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
+        <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrywanie i miks obsługują 44,1, 48, 88,2 i 96 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording and mixing support 44.1, 48, 88.2 and 96 kHz. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
         <details><summary data-pl="Czy usłyszę dokładne brzmienie streamingu?">How close are the streaming previews?</summary><p data-pl="To lokalne przybliżenia kompresji i głośności. Ostateczne brzmienie w Spotify czy Apple Music zależy też od kodeka, urządzenia, ustawień i trybu odtwarzania albumu.">The previews approximate compression and level changes locally. Actual Spotify or Apple Music playback also depends on the codec, device, preferences and album playback mode.</p></details>
         <details><summary data-pl="Jak zgłosić problem?">How do I report a problem?</summary><p data-pl="Napisz na contact@1take.pl. Podaj wersję macOS, model Maca, nazwę wtyczki i kroki odtworzenia błędu. Usuń prywatne dane i nie dołączaj nagrań bez zgody wykonawców.">Email contact@1take.pl with your macOS version, Mac model, plug-in name and steps to reproduce the issue. Remove personal data and get permission before sharing anyone’s recording.</p></details>
       </div>
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Alpha 1.1</span></h2>
-      <p data-pl="Wersja 1.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Alpha 1.2</span></h2>
+      <p data-pl="Wersja 1.2 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -463,7 +565,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Alpha-1.1.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Alpha-1.2.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="mailto:contact@1take.pl?subject=1take%20Studio%20bug" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>

@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.2",
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "pl": "Wybierz artystę przy starcie i znajdź jego utwory według albumu. Przy zapisie możesz zmienić artystę, album i okładkę.",
+        "en": "Choose an artist at startup and browse songs by album. Update the artist, album and artwork when saving."
+      },
+      {
+        "pl": "Zaimportuj stemy beatu w jednym kroku. Sprawdź propozycje grup i popraw przypisania przed importem. Wszystkie pliki startują razem.",
+        "en": "Import beat stems in one pass. Review suggested groups and adjust them before import. All files share the same start time."
+      },
+      {
+        "pl": "W szablonie Stemy beatu grupy perkusji, basu, melodii i efektów trafiają do ALL BEAT. Jednym tłumikiem zmienisz głośność całego podkładu.",
+        "en": "In the Beat Stems template, drums, bass, melodies and effects feed ALL BEAT. Use a single fader to adjust the whole backing track."
+      },
+      {
+        "pl": "Przeciągnij efekt z biblioteki lub dolnego łańcucha na ścieżkę, grupę albo powrót. W łańcuchu przeciągaj, żeby zmienić kolejność, lub przytrzymaj ⌥, żeby skopiować efekt.",
+        "en": "Drag an effect from the browser or device chain onto a track, group or return. Drag within the chain to reorder, or hold ⌥ to copy."
+      },
+      {
+        "pl": "Wybierz 44,1, 48, 88,2 lub 96 kHz przy tworzeniu projektu albo na górnym pasku. Mikser, nagrywanie i zgodne wtyczki pracują z wybraną częstotliwością.",
+        "en": "Choose 44.1, 48, 88.2 or 96 kHz at creation or in the top bar. The mixer, recording and compatible plug-ins run at your project rate."
+      }
+    ]
+  },
+  {
     "version": "1.1",
     "date": "2026-12-17",
     "changes": [

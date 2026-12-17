@@ -22,13 +22,15 @@
   const controls = all('[data-lang]');
   const labels = all('[data-pl]').map(node => ({node, en:node.textContent, pl:node.dataset.pl}));
   const images = all('[data-alt]').map(node => ({node,en:node.alt,pl:node.dataset.alt}));
+  const previews=all('img[data-src-pl]').map(node=>({node,en:node.getAttribute('src'),pl:node.dataset.srcPl}));
   let language;
   function setLanguage(next) {
     language = next === 'pl' ? 'pl' : 'en';
     document.documentElement.lang = language;
-    document.title = language === 'pl' ? '1take Studio — Produkcja wokalu na Macu' : '1take Studio — Vocal production for Mac';
+    document.title = language === 'pl' ? '1take Studio — Wokale i beaty na Macu' : '1take Studio — Vocals and beats on Mac';
     labels.forEach(label => { label.node.textContent = label[language]; });
     images.forEach(image => { image.node.alt = image[language]; });
+    previews.forEach(img=>{ if (img.node.getAttribute('src')!==img[language]) img.node.src=img[language]; });
     controls.forEach(button => button.setAttribute('aria-pressed',String(button.dataset.lang === language)));
     drawAlignment();
     drawStage();
@@ -124,7 +126,7 @@
   const player=$('.fx-player');
   const fxCanvas=$('#fxwave');
   const variationButtons = all('[data-variation]');
-  const playButtons = {song:$('.play-song'),fx:$('#play-fx')};
+  const playButtons = {song:$('.play-song'),fx:$('#play-fx'),beat:$('#play-beat')};
   if (location.protocol==='file:'){
     // An unpacked copy has no Connect server associated with its origin.
     const link=$('a[href="/"]');
@@ -132,7 +134,7 @@
     const report=$('a[href="/#report"]');
     if(report)report.href='mailto:contact@1take.pl?subject=1take%20Studio%20bug';
   }
-  const sourceNames = ['lead','double','harmony','beat','throws'];
+  const sourceNames = ['lead','double','harmony','beat','throws','drums','bass','melody','fx'];
   const audioRoot = new URL('./', $('link[rel="icon"]').href);
   const sourceURL = i => new URL(sourceNames[i]+'.mp3', audioRoot).href;
   const segments = [[0,2.1], [3,2.87], [6,3.35], [12,2.85]];
@@ -142,7 +144,7 @@
   const cache = new Map();
   const nativeAudio = location.protocol==='file:' || !(window.AudioContext||window.webkitAudioContext);
   const muted = [false,false,false,false];
-  const pauses = {song:0,fx:0};
+  const pauses = {song:0,fx:0,beat:0};
   const streams = new Map();
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   function drawWave(node, envelope, color1, color2) {
@@ -181,12 +183,13 @@
     drawWave(fxCanvas,peaks[4+variation],color,color);
   }
   function timeText(t) { return '00:'+String(Math.floor(t)).padStart(2,'0'); }
-  const heads={song:$('.heads i'),fx:$('.wave-wrap i')};
-  const timers={song:$('#song-time'),fx:$('#fx-time')};
+  const heads={song:$('.heads i'),fx:$('.wave-wrap i'),beat:$('.beat-line i')};
+  const timers={song:$('#song-time'),fx:$('#fx-time'),beat:$('#beat-time')};
   function showTime(mode,at,length) {
     const line=heads[mode];
     const percent=Math.max(0,Math.min(1,at/length));
-    line.style.left=100*percent+'%';
+    if(mode==='beat') line.style.transform='scaleX('+percent+')';
+    else line.style.left=100*percent+'%';
     const label=timers[mode];
     const text=timeText(at);
     if(label.textContent!==text)label.textContent=text;
@@ -200,6 +203,8 @@
     }
     const label=active?.mode==='song'?['Pause','Pauza']:pauses.song?['Resume','Wznów']:['Play demo','Posłuchaj demo'];
     $('.play-song span').textContent=label[language==='pl'?1:0];
+    const beatLabel=active?.mode==='beat'?['Pause','Pauza']:pauses.beat?['Resume','Wznów']:['Play beat','Włącz beat'];
+    $('#play-beat span').textContent=beatLabel[language==='pl'?1:0];
   }
   function stopAudio(reset=false){
     if(!active)return;
@@ -215,6 +220,10 @@
       sound.node.gain.setTargetAtTime(0,now,.004);
       sound.source.stop(now+.022);
     }
+    if(last.mode==='beat'){
+      for(const strip of strips)strip.meter.style.transform='scaleY(0)';
+      if(last.master) setTimeout(()=>last.master.disconnect(),80);
+    }
     showTime(last.mode,pauses[last.mode],last.duration);
     updateButtons();
   }
@@ -229,19 +238,85 @@
     }
     return cache.get(index);
   }
+  // Each channel and the group are independent. All four stems start on
+  // one Web Audio clock and loop over the same eight bars, even while muted.
+  const strips=all('#strips .stem').map(element=>({
+    fader:element.querySelector('input'),enable:element.querySelector('button'),
+    db:element.querySelector('.stem-db'),meter:element.querySelector('.meter i')
+  }));
+  function amplitude(i){
+    const strip=strips[i];
+    return strip.enable.getAttribute('aria-pressed')==='false'||strip.fader.valueAsNumber<=-36
+      ? 0 : 10**(strip.fader.valueAsNumber/20);
+  }
+  function applyLevels(){
+    strips.forEach(({fader,db},i)=>{
+      const level=fader.valueAsNumber;
+      const label=level<=-36?'−∞':level.toFixed(1);
+      db.textContent=label;
+      fader.setAttribute('aria-valuetext',label+' dB');
+      if(active?.mode!=='beat'||active.pending)return;
+      const voice=active.sources[i];
+      if(voice?.element){
+        voice.element.volume=amplitude(i)*amplitude(4);
+        voice.element.muted=amplitude(i)===0||amplitude(4)===0;
+      }else{
+        const target=i===4?active.master:voice?.node;
+        if(target)target.gain.setTargetAtTime(amplitude(i),context.currentTime,.009);
+      }
+    });
+  }
+  strips.forEach(({fader,enable})=>{
+    fader.addEventListener('input',applyLevels);
+    fader.addEventListener('dblclick',()=>{fader.value=fader.defaultValue;applyLevels()});
+    enable.addEventListener('click',()=>{
+      const on=enable.getAttribute('aria-pressed')==='false';
+      enable.setAttribute('aria-pressed',String(on));
+      enable.querySelector('use').setAttribute('href',on?'#speaker':'#silent');
+      applyLevels();
+    });
+  });
+  $('#reset-beat').addEventListener('click',()=>{
+    for(const {fader,enable} of strips){
+      fader.value=fader.defaultValue;
+      enable.setAttribute('aria-pressed','true');
+      enable.querySelector('use').setAttribute('href','#speaker');
+    }
+    applyLevels();
+  });
+  applyLevels();
+  function connectMeter(take,node,i){
+    node.connect(i===4?context.destination:take.master);
+    if(motion.matches)return;
+    const analyser=context.createAnalyser();
+    analyser.fftSize=1024;
+    node.connect(analyser);
+    take.meters.push({analyser,samples:new Float32Array(analyser.fftSize),bar:strips[i].meter,last:0});
+  }
+  function drawMeters(meters){
+    for(const meter of meters){
+      meter.analyser.getFloatTimeDomainData(meter.samples);
+      let peak=0;
+      for(let j=0;j<meter.samples.length;j++)peak=Math.max(peak,Math.abs(meter.samples[j]));
+      const level=Math.max(0,Math.min(1,1+Math.log10(peak)/2.5),meter.last*.88);
+      meter.last=level;
+      meter.bar.style.transform='scaleY('+level+')';
+    }
+  }
   async function playAudio(mode,restart=false) {
     const pause=active?.mode===mode && !restart;
     if(active)stopAudio(restart);
     if(pause)return;
     if(restart)pauses[mode]=0;
-    const [offset,length] = mode==='song' ? [0,9.6] : segments[variation];
+    const beat=mode==='beat';
+    const [offset,length] = beat?[0,19.2]:mode==='song'?[0,9.6]:segments[variation];
     const startPoint=pauses[mode];
     const take={mode,duration:length,sources:[],pending:true};
     active=take;
     const status=$('#'+mode+'-status');
     status.textContent='';
     updateButtons();
-    const voices=mode==='song'?[0,1,2,3]:[4];
+    const voices=beat?[5,6,7,8]:mode==='song'?[0,1,2,3]:[4];
     try{
       if(nativeAudio){
         // file:// cannot reliably fetch() sibling MP3s. Native audio still works offline.
@@ -249,7 +324,9 @@
           if(!streams.has(i))streams.set(i,new Audio(sourceURL(i)));
           const element=streams.get(i);
           element.currentTime=offset+startPoint;
+          element.loop=beat;
           element.muted=Boolean(muted[i]);
+          if(beat)element.volume=amplitude(i-5)*amplitude(4);
           take.sources.push({element});
           element.onended=()=>{if(active===take)stopAudio(true)};
           return element.play();
@@ -262,13 +339,31 @@
         const buffers = await Promise.all(voices.map(loadBuffer));
         if(active!==take)return;
         const zero=context.currentTime+.035;
-        take.getTime=()=>startPoint+Math.max(0,context.currentTime-zero);
+        take.getTime=()=>{
+          const elapsed=startPoint+Math.max(0,context.currentTime-zero);
+          return beat?elapsed%length:elapsed;
+        };
+        if(beat){
+          take.meters=[];
+          take.master=context.createGain();
+          take.master.gain.value=amplitude(4);
+          connectMeter(take,take.master,4);
+        }
         buffers.forEach((buffer,i)=>{
           const source=context.createBufferSource(),node=context.createGain();
           source.buffer=buffer;
-          node.gain.value=(mode==='song'&&muted[i])?0:1;
-          source.connect(node).connect(context.destination);
-          source.start(zero,offset+startPoint,length-startPoint);
+          source.connect(node);
+          if(beat){
+            node.gain.value=amplitude(i);
+            connectMeter(take,node,i);
+            source.loop=true;
+            source.loopEnd=length;
+            source.start(zero,startPoint);
+          }else{
+            node.gain.value=(mode==='song'&&muted[i])?0:1;
+            node.connect(context.destination);
+            source.start(zero,offset+startPoint,length-startPoint);
+          }
           source.onended=()=>{
             source.disconnect();node.disconnect();
             if(i===0&&active===take)stopAudio(true);
@@ -278,11 +373,13 @@
       }
       if(active!==take)return;
       take.pending=false;updateButtons();
+      if(beat)applyLevels();
       function tick(){
         if(active!==take)return;
         const t=take.getTime();
         if(t>=length){stopAudio(true);return;}
         showTime(mode,t,length);
+        if(take.meters)drawMeters(take.meters);
         take.animation=requestAnimationFrame(tick);
       }
       tick();
