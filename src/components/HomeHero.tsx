@@ -126,6 +126,15 @@ export function HomeHero() {
             Kontakt
           </a>
         </div>
+        {/* The DAW is a standalone HTML document, outside the App Router layout. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a
+          href="/"
+          data-hero-fade
+          className="mt-6 text-sm text-zinc-400 hover:text-white"
+        >
+          1take Studio · DAW na Maca ↗
+        </a>
       </div>
 
       <div data-hero-map className="relative mx-auto mt-10 w-full max-w-3xl sm:mt-16">

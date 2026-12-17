@@ -39,7 +39,7 @@ export function BookingApp({ profile }: { profile: Profile }) {
       <div className="sticky top-0 z-30 -mx-4 mb-4 border-b border-white/10 bg-black/90 px-4 py-3 backdrop-blur-md sm:static sm:mx-0 sm:mb-6 sm:border sm:border-white/10 sm:bg-zinc-950/80 sm:px-5 sm:py-4 sm:backdrop-blur-none rounded-none sm:rounded-2xl">
         <div className="flex items-center justify-between gap-3">
           <Link
-            href="/"
+            href="/records"
             className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-zinc-400 hover:text-white"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

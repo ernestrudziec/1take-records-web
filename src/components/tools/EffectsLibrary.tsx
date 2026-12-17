@@ -62,7 +62,7 @@ export function EffectsLibrary() {
                 {category.title}
               </h1>
               <Link
-                href="/#narzedzia"
+                href="/records#narzedzia"
                 className="text-[10px] font-medium uppercase tracking-[0.16em] text-zinc-600 transition-colors hover:text-white"
               >
                 Narzędzia

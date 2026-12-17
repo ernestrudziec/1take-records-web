@@ -8,7 +8,7 @@ type LogoProps = {
 
 export function Logo({ className = "h-10 w-auto", priority = false }: LogoProps) {
   return (
-    <Link href="/" className="inline-block transition-opacity hover:opacity-80">
+    <Link href="/records" className="inline-block transition-opacity hover:opacity-80">
       <Image
         src="/logo.png"
         alt="1take.records"
