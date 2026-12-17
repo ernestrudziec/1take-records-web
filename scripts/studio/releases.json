@@ -1,5 +1,31 @@
 [
   {
+    "version": "1.2.1",
+    "date": "2026-12-18",
+    "changes": [
+      {
+        "pl": "W Ustawieniach → Audio wybierzesz osobno wejście i wyjście. Możesz nagrywać przez interfejs i słuchać przez głośniki Maca. Wybór zostaje zapisany dla wszystkich projektów na tym Macu.",
+        "en": "Choose input and output separately in Settings → Audio. Record through an interface and listen on your Mac speakers. Your choices carry over to every project on this Mac."
+      },
+      {
+        "pl": "Wybierz kanał mono z podłączonym mikrofonem. Menu Ext. In na ścieżce pokazuje urządzenie i numer kanału oraz otwiera ustawienia audio.",
+        "en": "Select the mono channel your microphone is plugged into. The Ext. In menu on a track shows the device and channel number and opens Audio Settings."
+      },
+      {
+        "pl": "Przyciskiem „Test wyjścia” sprawdzisz odsłuch przed sesją. Mikser, metronom i podglądy korzystają z wybranego wyjścia.",
+        "en": "Use Test output to check your monitors before the session. The mixer, metronome and previews all use your selected output."
+      },
+      {
+        "pl": "Kompensacja opóźnienia uwzględnia wybrany kanał. Możesz zapisać osobną korektę dla każdej pary urządzeń, kanału wejściowego, częstotliwości i rozmiaru bufora.",
+        "en": "Recording compensation now accounts for the selected channel. Save a separate offset for each device pair, input channel, sample rate and buffer size."
+      },
+      {
+        "pl": "Odłączenie wybranego wejścia zatrzymuje nagranie. Po ponownym podłączeniu 1take rozpoznaje interfejs i pamięta wybrany kanał.",
+        "en": "Recording stops if the selected input disconnects. Reconnect the interface and 1take remembers your channel selection."
+      }
+    ]
+  },
+  {
     "version": "1.2",
     "date": "2026-12-17",
     "changes": [

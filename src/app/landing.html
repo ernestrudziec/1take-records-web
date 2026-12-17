@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2 for Apple silicon.">
-  <meta property="og:title" content="1take Studio · Alpha 1.2">
+  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2.1 for Apple silicon.">
+  <meta property="og:title" content="1take Studio · Alpha 1.2.1">
   <meta property="og:description" content="Mix the beat, stack the vocals and pick up the next session by artist. Try the mixer in your browser.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
@@ -67,11 +67,11 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#beat" class="release"><i></i><span data-pl="Alpha 1.2 · Wypróbuj mikser">Alpha 1.2 · Try the mixer</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#features" class="release"><i></i><span data-pl="Alpha 1.2.1 · Wejście i wyjście audio">Alpha 1.2.1 · Audio input and output</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <h1 id="headline"><span data-pl="Twój beat.">Your beat.</span><br><span data-pl="Twój głos">Your voice</span><b>.</b></h1>
           <p data-pl="DAW na Maca stworzony przez producenta dla producentów. Wczytaj stemy beatu, nagraj wokal i zapisz utwór w katalogu artysty.">A Mac DAW built by a producer for producers. Mix the beat from stems, stack your vocals and save the song in the artist’s library.</p>
           <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2">Download Alpha 1.2</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2.1">Download Alpha 1.2.1</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
@@ -160,7 +160,7 @@
     </div>
     <section id="beat" class="wrap block beat-tour" aria-labelledby="beat-heading">
       <div class="beat-intro">
-        <p class="eyebrow"><i></i><span data-pl="Nowość w Alpha 1.2">New in Alpha 1.2</span></p>
+        <p class="eyebrow"><i></i><span data-pl="Wypróbuj mikser">Try the mixer</span></p>
         <h2 id="beat-heading"><span data-pl="Cztery ślady.">Four stems.</span><br><span data-pl="Jeden beat.">One beat.</span></h2>
         <p data-pl="Włącz pętlę i wycisz bębny. Dodaj basu, a potem rusz suwakiem ALL BEAT. Zmienisz poziom całego podkładu, zachowując proporcje między ścieżkami.">Play the loop and mute the drums. Bring up the bass, then move ALL BEAT. The whole beat follows one fader while the balance between the stems stays intact.</p>
         <p class="beat-tip" data-pl="W aplikacji wybierz Plik → Stemy beatu → Importuj stemy beatu. Sprawdź grupy rozpoznane po nazwach plików i przeciągnij na nie wtyczki.">In the app, choose File → Beat stems → Import beat stems. Review groups suggested from file names, then drag your plug-ins onto them.</p>
@@ -331,7 +331,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2</p>
+        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2.1</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -343,6 +343,15 @@
         <img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" data-alt="Mikser" loading="lazy">
       </div>
       <div id="feature-groups">
+        <details open>
+          <summary data-pl="Wejście i wyjście audio">Audio input and output</summary>
+          <ul>
+            <li data-pl="Nagrywaj przez interfejs i słuchaj na słuchawkach podłączonych do Maca. Wejście i wyjście wybierasz osobno.">Record through an interface and listen on headphones plugged into your Mac. Choose input and output independently.</li>
+            <li data-pl="Wybierz kanał mono z podłączonym mikrofonem. 1take zapamięta go dla tego urządzenia.">Pick the mono channel your mic is plugged into. 1take remembers it for that device.</li>
+            <li data-pl="Sprawdź odsłuch dwoma krótkimi dźwiękami bez włączania mikrofonu.">Test the output with two short tones without activating the mic.</li>
+            <li data-pl="Skalibruj opóźnienie nagrania dla wybranej pary urządzeń, kanału wejściowego, częstotliwości i bufora.">Calibrate recording offsets for each device pair, input channel, sample rate and buffer size.</li>
+          </ul>
+        </details>
         <details>
           <summary data-pl="Produkcja beatów">Beat production</summary>
           <ul>
@@ -358,14 +367,13 @@
             <li data-pl="Wyszukiwanie utworów, albumy i okładki">Song search, albums and cover art</li>
           </ul>
         </details>
-        <details open>
+        <details>
           <summary data-pl="Nagrywanie wokalu">Vocal recording</summary>
           <ul>
             <li data-pl="Osobny tor REC do nagrywania głosu bez efektów">Dedicated REC track for dry vocals</li>
             <li data-pl="Odsłuch podejść i przenoszenie ich na lead, duble lub harmonie">Take auditioning and drag-and-drop to lead, double or harmony tracks</li>
             <li data-pl="Automatyczne ściszanie podkładu w odsłuchu przez DIM">Automatic backing track reduction in the monitor mix with DIM</li>
-            <li data-pl="Metronom, rozmiar bufora i nagrywanie w 44,1–96 kHz">Click patterns, buffer size and 44.1–96 kHz recording</li>
-            <li data-pl="Korekta opóźnienia dla każdego interfejsu i bufora">Recording offsets per interface and buffer size</li>
+            <li data-pl="Metronom z wyborem rytmu i nagrania WAV mono 24-bit przy 44,1–96 kHz">Click patterns and 24-bit mono WAV recording at 44.1–96 kHz</li>
           </ul>
         </details>
         <details>
@@ -476,6 +484,7 @@
       <div class="split">
         <ol>
           <li><h3 data-pl="Utwórz projekt.">Create a project.</h3><p data-pl="Wciśnij ⌘N. Wybierz artystę, próbkowanie i szablon wokalny. Przeciągnij podkład na Beat. Dla osobnych plików perkusji, basu i melodii wybierz szablon „Stemy beatu”.">Press ⌘N. Pick an artist, sample rate and vocal template. Drop your instrumental on Beat. For individual drum, bass and melody files, choose the Beat Stems template.</p></li>
+          <li><h3 data-pl="Ustaw wejście i odsłuch.">Set up your mic and headphones.</h3><p data-pl="Zatrzymaj odtwarzanie. Naciśnij ⌘, i wybierz Audio. Możesz też otworzyć Ext. In → Ustawienia audio… na ścieżce. Wybierz wejście, kanał mono i wyjście. Ustaw niską głośność i kliknij „Test wyjścia”.">Stop playback. Press ⌘, and select Audio, or choose Ext. In → Audio Settings… on a track. Select your input device, mono channel and output device. Turn the volume down and click Test output.</p></li>
           <li><h3 data-pl="Nagraj partię.">Record a part.</h3><p data-pl="Załóż słuchawki, uzbrój tor REC i naciśnij ⇧⌘R. Przy pierwszym nagraniu zezwól aplikacji na użycie mikrofonu. Po zakończeniu zatrzymaj nagrywanie.">Put on headphones, arm the REC track and press ⇧⌘R. Allow microphone access on your first recording. Stop when you finish the take.</p></li>
           <li><h3 data-pl="Edytuj i dodaj efekt.">Edit and add an effect.</h3><p data-pl="Wciśnij 2 i zaznacz fragment na fali. ⌘E tnie na obu końcach. Kliknij prawym przyciskiem, żeby dodać efekt lub wyrównać głośność frazy.">Press 2 and drag across the waveform. ⌘E cuts both ends. Right-click to add an effect or even out the phrase level.</p></li>
           <li><h3 data-pl="Wyeksportuj utwór.">Export the song.</h3><p data-pl="W menu Plik na Macu wybierz „Eksportuj miks” albo „Eksportuj stemsy”. Możesz też dołączyć lokalne symulacje odsłuchu w serwisach streamingowych.">Open the Mac File menu and choose Export Mix or Export Stems. You can include local simulations of streaming playback.</p></li>
@@ -483,6 +492,7 @@
         <aside>
           <h3 data-pl="Skróty przy sesji">Session shortcuts</h3>
           <dl>
+            <div><dt data-pl="Otwórz ustawienia">Open settings</dt><dd><kbd>⌘</kbd><kbd>,</kbd></dd></div>
             <div><dt data-pl="Chwyć i przenieś">Grab and move</dt><dd><kbd>1</kbd></dd></div>
             <div><dt data-pl="Zaznacz fragment">Select a range</dt><dd><kbd>2</kbd></dd></div>
             <div><dt data-pl="Nożyczki">Cut tool</dt><dd><kbd>5</kbd></dd></div>
@@ -504,15 +514,28 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Alpha 1.2 ↓">Download Alpha 1.2 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Alpha 1.2.1 ↓">Download Alpha 1.2.1 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="1.2" open>
+        <details data-version="1.2.1" open>
           <summary>
-            <span class="version-name">Alpha 1.2<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Alpha 1.2.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-18" data-pl="18 grudnia 2026">December 18, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="W Ustawieniach → Audio wybierzesz osobno wejście i wyjście. Możesz nagrywać przez interfejs i słuchać przez głośniki Maca. Wybór zostaje zapisany dla wszystkich projektów na tym Macu.">Choose input and output separately in Settings → Audio. Record through an interface and listen on your Mac speakers. Your choices carry over to every project on this Mac.</li>
+            <li data-pl="Wybierz kanał mono z podłączonym mikrofonem. Menu Ext. In na ścieżce pokazuje urządzenie i numer kanału oraz otwiera ustawienia audio.">Select the mono channel your microphone is plugged into. The Ext. In menu on a track shows the device and channel number and opens Audio Settings.</li>
+            <li data-pl="Przyciskiem „Test wyjścia” sprawdzisz odsłuch przed sesją. Mikser, metronom i podglądy korzystają z wybranego wyjścia.">Use Test output to check your monitors before the session. The mixer, metronome and previews all use your selected output.</li>
+            <li data-pl="Kompensacja opóźnienia uwzględnia wybrany kanał. Możesz zapisać osobną korektę dla każdej pary urządzeń, kanału wejściowego, częstotliwości i rozmiaru bufora.">Recording compensation now accounts for the selected channel. Save a separate offset for each device pair, input channel, sample rate and buffer size.</li>
+            <li data-pl="Odłączenie wybranego wejścia zatrzymuje nagranie. Po ponownym podłączeniu 1take rozpoznaje interfejs i pamięta wybrany kanał.">Recording stops if the selected input disconnects. Reconnect the interface and 1take remembers your channel selection.</li>
+          </ul>
+        </details>
+        <details data-version="1.2">
+          <summary>
+            <span class="version-name">Alpha 1.2</span>
             <time datetime="2026-12-17" data-pl="17 grudnia 2026">December 17, 2026</time>
           </summary>
           <ul>
@@ -556,7 +579,8 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Czy mogę edytować wysokość dźwięku przez ARA?">Can I edit pitch with ARA?</summary><p data-pl="W menu klipu lub ścieżki otwórz ARA i wybierz zgodną wtyczkę VST3. Przed eksportem zastosuj zmiany w edytorze. Vovious przeszedł testy. Melodyne czeka na weryfikację. Wyrównanie wokali w 1take działa też bez ARA.">Open ARA from a clip or track menu and select a compatible VST3. Apply the edits before export. Vovious passed testing. Melodyne is unverified. The built-in vocal alignment tool also works without ARA.</p></details>
         <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrywanie i miks obsługują 44,1, 48, 88,2 i 96 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording and mixing support 44.1, 48, 88.2 and 96 kHz. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
@@ -569,9 +593,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Alpha 1.2</span></h2>
-      <p data-pl="Wersja 1.2 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Alpha 1.2.1</span></h2>
+      <p data-pl="Wersja 1.2.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -579,7 +603,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Alpha-1.2.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Alpha-1.2.1.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
