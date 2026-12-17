@@ -1,0 +1,58 @@
+[
+  {
+    "version": "1.1",
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "pl": "W historii miksów (⇧⌘H) porównasz wersje A/B i przywrócisz ustawienia jednego kanału lub cały miks.",
+        "en": "Mix History (⇧⌘H) lets you A/B two versions and restore one channel’s settings or the entire mix."
+      },
+      {
+        "pl": "Autozapis tworzy kolejne wersje sesji i pomija te z gwiazdką przy usuwaniu starych kopii.",
+        "en": "Autosave keeps a history of your session and skips starred versions when clearing old backups."
+      },
+      {
+        "pl": "W Studio Desk przypiszesz tekst piosenki i notatki do konkretnych miejsc w nagraniu.",
+        "en": "In Studio Desk, you can pin lyrics and notes to specific points in the recording."
+      },
+      {
+        "pl": "Mix Check porównuje głośność miksu w LUFS z nagraniem referencyjnym.",
+        "en": "Mix Check compares the loudness of your mix and a reference track in LUFS."
+      },
+      {
+        "pl": "1take Listen pozwala odsłuchać miks na telefonie po zeskanowaniu kodu QR w zaufanej sieci Wi-Fi.",
+        "en": "With 1take Listen, you can scan a QR code to hear your mix on your phone over trusted Wi-Fi."
+      },
+      {
+        "pl": "Profile pracy zmieniają układ paneli, kolory i wybrane skróty na wzór programów REAPER, Logic Pro, Cubase i Pro Tools.",
+        "en": "Work profiles offer layouts, colors and shortcuts inspired by REAPER, Logic Pro, Cubase and Pro Tools."
+      },
+      {
+        "pl": "Możesz importować aranżacje audio o stałym tempie z plików RPP, DAWproject i ALS (beta).",
+        "en": "You can import fixed-tempo audio arrangements from RPP, DAWproject and ALS (beta) files."
+      }
+    ]
+  },
+  {
+    "version": "1.0",
+    "date": "2026-12-17",
+    "changes": [
+      {
+        "pl": "Na torze REC nagrasz kilka podejść i odsłuchasz każde z osobna.",
+        "en": "The REC track lets you record multiple takes and audition each one in solo."
+      },
+      {
+        "pl": "Możesz wyrównać rytm dubli do głównego wokalu i dodać efekt do pojedynczego słowa.",
+        "en": "You can align doubles to the lead vocal and add an effect to a single word."
+      },
+      {
+        "pl": "Automiks proponuje poziomy ścieżek, a scena 3D pokazuje ich położenie w panoramie stereo.",
+        "en": "Auto Mix suggests track levels, and the 3D Soundstage shows where each track sits in the stereo field."
+      },
+      {
+        "pl": "Możesz wyeksportować gotowy miks lub osobne, zsynchronizowane stemsy WAV.",
+        "en": "You can export the finished mix or separate, time-aligned WAV stems."
+      }
+    ]
+  }
+]

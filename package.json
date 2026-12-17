@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "changelog": "node scripts/studio/changelog.mjs --web",
+    "build": "npm run changelog && next build",
     "start": "next start",
     "lint": "eslint",
     "supabase:email-templates": "node scripts/apply-supabase-email-templates.mjs",

@@ -39,6 +39,22 @@
     try { localStorage.setItem('1take.lang', language); } catch { /* Local file preview. */ }
   }));
 
+  const featureToggle = $('#toggle-features');
+  const groups = all('#feature-groups details');
+  function updateFeatureToggle() {
+    const expanded = groups.every(group => group.open);
+    featureToggle.firstElementChild.hidden = expanded;
+    featureToggle.lastElementChild.hidden = !expanded;
+  }
+  featureToggle.addEventListener('click', () => {
+    const expand = groups.some(group => !group.open);
+    groups.forEach(group => { group.open = expand; });
+    updateFeatureToggle();
+  });
+  groups.forEach(group => group.addEventListener('toggle', updateFeatureToggle));
+  updateFeatureToggle();
+  featureToggle.hidden = false;
+
   const tabs = all('[role="tab"]');
   const currentPanel = button => document.getElementById(button.getAttribute('aria-controls'));
   function chooseTab(button) {

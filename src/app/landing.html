@@ -48,6 +48,7 @@
       <a href="#features" data-pl="Funkcje">Features</a>
       <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
       <a href="#connect">Connect</a>
+      <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     </nav>
     <div class="actions">
       <div class="switch" role="group" aria-label="Language · Język">
@@ -64,7 +65,7 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#alpha" class="release"><i></i><span data-pl="Alpha 1.1 · DAW na Maca">Alpha 1.1 · DAW for Mac</span></a>
+          <a href="#changelog" class="release"><i></i><span data-pl="Alpha 1.1 · DAW na Maca">Alpha 1.1 · DAW for Mac</span></a>
           <h1 id="headline"><span data-pl="Jeden głos.">One voice.</span><br><span data-pl="Wiele warstw">Every layer</span><b>.</b></h1>
           <p data-pl="Nagraj lead, wyrównaj duble i usłysz, jak harmonie wypełniają refren. 1take Studio to DAW do produkcji wokalu na Macu.">Record the lead, lock in your doubles and hear the harmonies fill out the chorus. 1take Studio is a Mac DAW built for vocals.</p>
           <div class="ctas">
@@ -256,16 +257,108 @@
         <p class="hint" data-pl="Przeciągnij, aby obrócić przykładową scenę stereo.">Drag to rotate this example of a stereo mix.</p>
       </div>
     </section>
-<section id="features" class="block wrap feature-index">
-<p class="eyebrow"><i></i>1take Studio · Alpha 1.1</p>
-<h2 data-pl="Od producenta dla producentów.">Built by a producer. For producers.</h2><div class="split"><div><p data-pl="Aranżacja inspirowana Ableton Live, precyzyjna edycja audio w duchu Cubase oraz personalizacja i skrypty inspirowane REAPER-em.">An arrangement inspired by Ableton Live. Detailed audio editing inspired by Cubase. Room to customize and script your workflow, inspired by REAPER.</p><img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" loading="lazy"></div><div><details><summary data-pl="Nagrywaj">Record</summary><p data-pl="Uzbrój tor REC, odsłuchaj podejścia i przeciągnij wybrane na lead, dubel lub harmonię. Wybierz metronom, bufor i częstotliwość nagrania. Tryb Recording Mix robi miejsce w słuchawkach.">Arm a dedicated REC track, audition takes, then drag each keeper onto a lead, double or harmony. Choose a click pattern, audio buffer and recording rate. Make space in the headphones with Recording Mix.</p></details>
-        <details><summary data-pl="Aranżuj i edytuj">Arrange &amp; edit</summary><p data-pl="Przeanalizuj beat, zaznacz sekcje i zapętl refren. Tnij, rozciągaj, ustawiaj przejścia, usuwaj ciszę i zmieniaj głośność klipów. Skorzystaj z piano rolla lub importuj MIDI. Renderuj klip, fragment lub całą ścieżkę.">Analyze a beat, set section markers and loop a chorus. Split, stretch, fade, clean up silence and adjust clip gain. Use the piano roll or import MIDI. Bounce a clip, range or entire track.</p></details>
-        <details><summary data-pl="Dopasuj wokale">Tighten the vocals</summary><p data-pl="Wyrównaj duble do leada, popraw timing i wysokość dźwięku, wyrównaj frazy. Otwórz zgodny edytor ARA VST3 z klipu lub ścieżki.">Match doubles to a reference, adjust timing and pitch, and level individual phrases. Open compatible ARA VST3 editors from a clip or track.</p></details>
-        <details><summary data-pl="Zbuduj łańcuch">Build a vocal chain</summary><p data-pl="Znajdź AU i VST3 przez ⌘F. Zapisuj ulubione, twórz kategorie i połącz ustawienia oddzielnych głosów. Użyj EQ, dynamiki, nasycenia, modulacji i efektów przestrzennych. Wybierz efekt na żywo lub wyrenderowany.">Find AU and VST3 inserts with ⌘F. Save favorites, make categories and link settings across separate voices. Use EQ, dynamics, saturation, modulation and spatial effects. Choose live or printed vocal throws.</p></details>
-        <details><summary data-pl="Miksuj i kieruj sygnał">Mix &amp; route</summary><p data-pl="Zacznij od Auto Mix. Obrabiaj powroty przez ALL FX, dodawaj sidechainy i sprawdzaj balans na scenie 3D. Zapisuj widoczność kanałów i przenieś mikser na drugi ekran.">Start from Auto Mix. Shape the returns through ALL FX, add sidechains and check the balance in Soundstage. Save visibility sets and move the mixer to another display.</p></details>
-        <details><summary data-pl="Dostosuj i optymalizuj">Customize &amp; optimize</summary><p data-pl="Wybieraj motywy, waveformy, skróty, skrypty i szablony. Sprawdź CPU i latencję wtyczek. Korzystaj z bypass, OFF i zamrażania całych grup.">Choose themes, waveforms, shortcuts, scripts and project templates. Inspect plug-in CPU and latency, choose bypass or off, and freeze tracks or groups.</p></details>
-        <details><summary data-pl="Wymieniaj projekty audio">Exchange audio projects</summary><p data-pl="Przenoś ścieżki audio w stałym tempie między 1take Studio, REAPER-em (RPP), Cubase 15 (DAWproject) i Live 12 (ALS, beta). Eksport ALS wymaga lokalnej instalacji Live 12. Przed przeniesieniem wyrenderuj instrumenty, automatykę i efekty.">Move fixed-tempo audio arrangements between 1take Studio, REAPER (RPP), Cubase 15 (DAWproject) and Live 12 (ALS, beta). ALS export requires Live 12 on your Mac. Render instruments, automation and effects before transfer.</p></details>
-        <details><summary data-pl="Eksportuj">Deliver</summary><p data-pl="Eksportuj WAV, MP3 z lokalnym enkoderem lub zsynchronizowane stemsy z efektami i bez nich. Sprawdź przybliżony odsłuch kodeków i normalizacji przed wysyłką.">Export WAV, MP3 with a local encoder, or aligned dry and processed stems. Audition codec and loudness approximations before delivery.</p></details></div></div>
+    <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
+      <div>
+        <p class="eyebrow"><i></i>1take Studio · Alpha 1.1</p>
+        <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
+        <div class="directory-links">
+          <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
+            <span data-pl="Rozwiń wszystko">Expand all</span>
+            <span data-pl="Zwiń wszystko" hidden>Collapse all</span>
+          </button>
+          <a href="#changelog" data-pl="Co nowego? ↓">What’s new? ↓</a>
+        </div>
+        <img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" data-alt="Mikser" loading="lazy">
+      </div>
+      <div id="feature-groups">
+        <details open>
+          <summary data-pl="Nagrywanie wokalu">Vocal recording</summary>
+          <ul>
+            <li data-pl="Osobny tor REC do nagrywania głosu bez efektów">Dedicated REC track for dry vocals</li>
+            <li data-pl="Odsłuch podejść i przenoszenie ich na lead, duble lub harmonie">Take auditioning and drag-and-drop to lead, double or harmony tracks</li>
+            <li data-pl="Automatyczne ściszanie podkładu w odsłuchu przez DIM">Automatic backing track reduction in the monitor mix with DIM</li>
+            <li data-pl="Metronom, rozmiar bufora i nagrywanie w 44,1–96 kHz">Click patterns, buffer size and 44.1–96 kHz recording</li>
+            <li data-pl="Korekta opóźnienia dla każdego interfejsu i bufora">Recording offsets per interface and buffer size</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Aranżacja i montaż">Arrangement &amp; editing</summary>
+          <ul>
+            <li data-pl="Wykrywanie stałego tempa w 4/4 i znaczniki sekcji">Tempo detection for steady 4/4 beats and section markers</li>
+            <li data-pl="Cięcie, płynne przejścia i rozciąganie bez zmiany wysokości dźwięku">Clip splitting, crossfades and pitch-preserving time stretch</li>
+            <li data-pl="Usuwanie ciszy i zmiana głośności pojedynczych słów">Silence removal and gain adjustments for individual words</li>
+            <li data-pl="Piano Roll i import nut MIDI z kwantyzacją do szesnastek">Piano roll and MIDI note import with 16th-note quantization</li>
+            <li data-pl="Renderowanie klipu, zaznaczenia lub całej ścieżki">Bounce a clip, selection or entire track</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Rytm i strojenie wokali">Vocal timing &amp; pitch</summary>
+          <ul>
+            <li data-pl="Dopasowanie rytmu dubli do leada lub siatki">Align doubles to the lead vocal or the grid</li>
+            <li data-pl="Niezależna korekta rytmu i wysokości dźwięku">Independent timing and pitch correction</li>
+            <li data-pl="Zachowanie zaśpiewanych interwałów w harmoniach">Keep the intervals you sang in your harmonies</li>
+            <li data-pl="Wyrównywanie poziomu fraz w zakresie ±3 dB">Phrase leveling within ±3 dB</li>
+            <li data-pl="Zgodne edytory ARA VST3 dostępne z klipu lub ścieżki">Open compatible ARA VST3 editors from a clip or track</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Efekty i łańcuchy wokalne">Effects &amp; vocal chains</summary>
+          <ul>
+            <li data-pl="14 wbudowanych efektów i 28 presetów, od EQ po pogłos">14 built-in effects and 28 presets, from EQ to reverb</li>
+            <li data-pl="Wtyczki AU i VST3 pod ⌘F. Obsługa VST3 jest eksperymentalna.">Find AU and VST3 effects with ⌘F. VST3 support is experimental.</li>
+            <li data-pl="Wspólne ustawienia łańcucha, osobne przetwarzanie głosów">Shared chain settings with separate processing for each voice</li>
+            <li data-pl="Efekt na jednym słowie, np. delay na żywo lub wyrenderowany Tape Stop">Single-word effects such as live delay or a rendered Tape Stop</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Miks i routing">Mixing &amp; routing</summary>
+          <ul>
+            <li data-pl="Odsłuch propozycji automiksu i cofanie zmian przez ⌘Z">Preview Auto Mix suggestions and undo with ⌘Z</li>
+            <li data-pl="Wejścia sidechain i wspólna szyna ALL FX dla powrotów">Sidechain inputs and a shared ALL FX bus for returns</li>
+            <li data-pl="Panorama, poziomy i pasma miksu stereo na scenie 3D">Pan, levels and frequency bands of the stereo mix in 3D</li>
+            <li data-pl="Porównanie miksów A/B i przywracanie pojedynczego kanału">A/B mix comparisons and single-channel recall</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Sesje i odsłuch miksu">Sessions &amp; mix review</summary>
+          <ul>
+            <li data-pl="Historia miksów z nazwami wersji i wyrównaniem głośności przy porównaniu">Named versions and level-matched comparisons in Mix History</li>
+            <li data-pl="Autozapis i ochrona wersji oznaczonych gwiazdką">Autosave and protection for starred versions</li>
+            <li data-pl="Tekst utworu i notatki przypisane do czasu w Studio Desk">Timed lyrics and session notes in Studio Desk</li>
+            <li data-pl="Porównanie głośności miksu i referencji w LUFS w Mix Check">Compare mix and reference loudness in LUFS with Mix Check</li>
+            <li data-pl="1take Listen na telefonie po zeskanowaniu kodu QR. Eksperymentalny odsłuch bez szyfrowania, tylko w zaufanej sieci Wi-Fi.">Scan a QR code for 1take Listen on your phone. Experimental, unencrypted streaming for trusted Wi-Fi only.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Układ i wydajność">Workspace &amp; performance</summary>
+          <ul>
+            <li data-pl="Profile pracy, motywy i własne skróty klawiaturowe">Workflow profiles, themes and custom keyboard shortcuts</li>
+            <li data-pl="Szablony sesji i skrypty miksera w JavaScript">Session templates and JavaScript mixer scripts</li>
+            <li data-pl="Zestawy widocznych kanałów i mikser na drugim ekranie">Channel visibility sets and a mixer for your second display</li>
+            <li data-pl="Pomiar obciążenia CPU i latencji wtyczek">Plug-in CPU and latency readings</li>
+            <li data-pl="Zamrażanie pojedynczych ścieżek i całych grup">Freeze individual tracks or entire groups</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Wymiana projektów audio">Audio project exchange</summary>
+          <ul>
+            <li data-pl="Import i eksport aranżacji audio o stałym tempie">Import and export fixed-tempo audio arrangements</li>
+            <li data-pl="REAPER (RPP) i Cubase 15 (DAWproject)">REAPER (RPP) and Cubase 15 (DAWproject)</li>
+            <li data-pl="Ableton Live 12 (ALS, beta). Eksport wymaga instalacji Live 12 na Macu.">Ableton Live 12 (ALS, beta). Export requires Live 12 on your Mac.</li>
+            <li data-pl="Przed importem zbierz pliki audio i wyrenderuj instrumenty, pętle, Warp, automatykę i efekty.">Before importing, collect audio files and render instruments, loops, warping, automation and effects.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Eksport i odsłuch">Export &amp; previews</summary>
+          <ul>
+            <li data-pl="WAV do 192 kHz w 16 lub 24 bitach albo w formacie 32-bit float">WAV up to 192 kHz at 16-bit, 24-bit or 32-bit float</li>
+            <li data-pl="MP3 od 128 do 320 kb/s wymaga lokalnej instalacji LAME lub FFmpeg.">MP3 at 128–320 kbps requires a local installation of LAME or FFmpeg.</li>
+            <li data-pl="Zsynchronizowane stemsy WAV z efektami lub bez nich">Time-aligned WAV stems with or without effects</li>
+            <li data-pl="Miks referencyjny oraz tempo i znaczniki sekcji w pliku MIDI">Reference mix plus a MIDI file with tempo and section markers</li>
+            <li data-pl="Lokalna symulacja kompresji i normalizacji w serwisach streamingowych">Local simulation of streaming compression and loudness normalization</li>
+          </ul>
+        </details>
+      </div>
     </section>
 <section class="block wrap" id="connect">
 <p class="eyebrow"><i></i>1take Connect · Alpha 1.1</p><h2 data-pl="Zachowaj każdą dobrą wersję.">Keep every good idea.</h2>
@@ -306,6 +399,47 @@
         </aside>
       </div>
     </section>
+    <section class="block wrap split" id="changelog" aria-labelledby="changelog-title">
+      <div>
+        <p class="eyebrow"><i></i>1take Studio</p>
+        <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
+        <div class="directory-links">
+          <a href="#alpha" data-pl="Pobierz Alpha 1.1 ↓">Download Alpha 1.1 ↓</a>
+          <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
+        </div>
+      </div>
+      <div class="releases">
+      <!-- changelog:start -->
+        <details data-version="1.1" open>
+          <summary>
+            <span class="version-name">Alpha 1.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-17" data-pl="17 grudnia 2026">December 17, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="W historii miksów (⇧⌘H) porównasz wersje A/B i przywrócisz ustawienia jednego kanału lub cały miks.">Mix History (⇧⌘H) lets you A/B two versions and restore one channel’s settings or the entire mix.</li>
+            <li data-pl="Autozapis tworzy kolejne wersje sesji i pomija te z gwiazdką przy usuwaniu starych kopii.">Autosave keeps a history of your session and skips starred versions when clearing old backups.</li>
+            <li data-pl="W Studio Desk przypiszesz tekst piosenki i notatki do konkretnych miejsc w nagraniu.">In Studio Desk, you can pin lyrics and notes to specific points in the recording.</li>
+            <li data-pl="Mix Check porównuje głośność miksu w LUFS z nagraniem referencyjnym.">Mix Check compares the loudness of your mix and a reference track in LUFS.</li>
+            <li data-pl="1take Listen pozwala odsłuchać miks na telefonie po zeskanowaniu kodu QR w zaufanej sieci Wi-Fi.">With 1take Listen, you can scan a QR code to hear your mix on your phone over trusted Wi-Fi.</li>
+            <li data-pl="Profile pracy zmieniają układ paneli, kolory i wybrane skróty na wzór programów REAPER, Logic Pro, Cubase i Pro Tools.">Work profiles offer layouts, colors and shortcuts inspired by REAPER, Logic Pro, Cubase and Pro Tools.</li>
+            <li data-pl="Możesz importować aranżacje audio o stałym tempie z plików RPP, DAWproject i ALS (beta).">You can import fixed-tempo audio arrangements from RPP, DAWproject and ALS (beta) files.</li>
+          </ul>
+        </details>
+        <details data-version="1.0">
+          <summary>
+            <span class="version-name">Alpha 1.0</span>
+            <time datetime="2026-12-17" data-pl="17 grudnia 2026">December 17, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Na torze REC nagrasz kilka podejść i odsłuchasz każde z osobna.">The REC track lets you record multiple takes and audition each one in solo.</li>
+            <li data-pl="Możesz wyrównać rytm dubli do głównego wokalu i dodać efekt do pojedynczego słowa.">You can align doubles to the lead vocal and add an effect to a single word.</li>
+            <li data-pl="Automiks proponuje poziomy ścieżek, a scena 3D pokazuje ich położenie w panoramie stereo.">Auto Mix suggests track levels, and the 3D Soundstage shows where each track sits in the stereo field.</li>
+            <li data-pl="Możesz wyeksportować gotowy miks lub osobne, zsynchronizowane stemsy WAV.">You can export the finished mix or separate, time-aligned WAV stems.</li>
+          </ul>
+        </details>
+      <!-- changelog:end -->
+      </div>
+    </section>
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
@@ -330,7 +464,7 @@
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
     <a href="/downloads/1take-Studio-Alpha-1.1.zip.sha256" download>SHA-256</a>
-    <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
+    <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="mailto:contact@1take.pl?subject=1take%20Studio%20bug" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
   </footer>
