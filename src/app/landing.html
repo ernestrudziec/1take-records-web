@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Record, align and mix vocals in 1take Studio. A native macOS workstation for Apple silicon. Download Alpha 1.0 for testing.">
-  <meta property="og:title" content="1take Studio · Alpha 1.0">
+  <meta name="description" content="Record, align and mix vocals in 1take Studio. A native macOS workstation for Apple silicon. Download Alpha 1.1 for testing.">
+  <meta property="og:title" content="1take Studio · Alpha 1.1">
   <meta property="og:description" content="From the first vocal take to a full stack of harmonies. Built for Mac.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
@@ -26,15 +26,28 @@
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
       <symbol id="expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
       <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+
+      <symbol id="play" viewBox="0 0 24 24"><path class="filled" d="M7 4.7a.8.8 0 0 1 1.2-.7l12 7.3a.8.8 0 0 1 0 1.4l-12 7.3a.8.8 0 0 1-1.2-.7z"/></symbol>
+      <symbol id="pause" viewBox="0 0 24 24"><path class="filled" d="M6 4h4v16H6zm8 0h4v16h-4z"/></symbol>
+      <symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm12-1q4 4 0 8m3-11q7 7 0 14"/></symbol>
+      <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zm13 1l5 5m0-5l-5 5"/></symbol>
+      <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></symbol>
+      <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v11m4-15v20m4-13v5m4-9v14m4-9v4"/></symbol>
+      <symbol id="cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM3 7l9 5 9-5m-9 5v10"/></symbol>
+      <symbol id="sliders" viewBox="0 0 24 24"><path d="M5 3v7m0 4v7m7-18v12m0 4v2m7-18v2m0 4v12M3 10h4v4H3zm7 5h4v4h-4zm7-10h4v4h-4z"/></symbol>
+      <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+      <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2q0 10 10 10-10 0-10 10 0-10-10-10Q12 12 12 2z"/></symbol>
     </defs>
   </svg>
-  <header id="top" class="wrap">
+  <div id="top"></div>
+  <header class="mast"><div class="wrap mast-inner">
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="38" height="38" alt="">1take Studio</a>
-    <nav>
+    <nav id="primary">
       <a href="#overview" data-pl="Podgląd">Overview</a>
-      <a href="#workflow" data-pl="Narzędzia">Tools</a>
+      <a href="#effects" data-pl="Posłuchaj">Listen</a>
+      <a href="#features" data-pl="Funkcje">Features</a>
       <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
-      <a href="#faq">FAQ</a>
+      <a href="#connect">Connect</a>
     </nav>
     <div class="actions">
       <div class="switch" role="group" aria-label="Language · Język">
@@ -43,43 +56,99 @@
       </div>
       <a class="btn small records" href="/records"><span>1take.</span>records <svg aria-hidden="true"><use href="#arrow"/></svg></a>
     </div>
+      <button id="nav-toggle" aria-label="Menu" aria-expanded="false" aria-controls="primary"><svg aria-hidden="true"><use href="#menu"/></svg></button>
+    </div>
+    <div class="scroll-progress"></div>
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
-      <canvas id="signal" aria-hidden="true"></canvas>
-      <div class="copy">
-        <a href="#alpha" class="release"><i></i><span data-pl="Alpha 1.0 · Otwarte testy">Alpha 1.0 · Public testing</span></a>
-        <h1 id="headline"><span data-pl="Jeden głos.">One voice.</span><br><span data-pl="Wiele warstw">Every layer</span><b>.</b></h1>
-        <p data-pl="Nagraj lead, dopasuj duble i zmiksuj harmonie. 1take Studio to program do produkcji wokalu stworzony na Maca.">Record the lead, tighten the doubles and mix your harmonies. 1take Studio is a vocal production workstation built for Mac.</p>
-        <div class="ctas">
-          <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.0">Download Alpha 1.0</span></a>
-          <a class="text-link" href="#guide"><span data-pl="Pierwsze nagranie">Your first take</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <div class="wrap hero-layout">
+        <div class="copy">
+          <a href="#alpha" class="release"><i></i><span data-pl="Alpha 1.1 · DAW na Maca">Alpha 1.1 · DAW for Mac</span></a>
+          <h1 id="headline"><span data-pl="Jeden głos.">One voice.</span><br><span data-pl="Wiele warstw">Every layer</span><b>.</b></h1>
+          <p data-pl="Nagraj lead, wyrównaj duble i usłysz, jak harmonie wypełniają refren. 1take Studio to DAW do produkcji wokalu na Macu.">Record the lead, lock in your doubles and hear the harmonies fill out the chorus. 1take Studio is a Mac DAW built for vocals.</p>
+          <div class="ctas">
+            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.1">Download Alpha 1.1</span></a>
+            <button type="button" class="play-song play" aria-pressed="false">
+              <svg aria-hidden="true"><use href="#play"/></svg>
+              <span data-pl="Posłuchaj demo">Play demo</span>
+            </button>
+          </div>
+          <a href="#alpha" class="requirements" data-pl="macOS 13+  ·  Apple silicon  ·  Instalator bez podpisu">macOS 13+  ·  Apple silicon  ·  Unsigned installer</a>
         </div>
-        <a href="#alpha" class="requirements" data-pl="macOS 13+  ·  Apple silicon  ·  Instalator bez podpisu">macOS 13+  ·  Apple silicon  ·  Unsigned installer</a>
+        <div class="instrument" aria-label="Midnight · 100 BPM">
+          <div class="console-depth">
+            <div class="layer-ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+
+            <button type="button" class="layer layer-0" aria-pressed="true" data-part="0">
+              <span class="track-meta"><span>01</span><strong data-pl="Lead">Lead</strong>
+                <svg class="sound-on" aria-hidden="true"><use href="#speaker"/></svg>
+                <svg class="sound-off" aria-hidden="true"><use href="#silent"/></svg>
+              </span>
+              <canvas aria-hidden="true"></canvas>
+            </button>
+            <button type="button" class="layer layer-1" aria-pressed="true" data-part="1">
+              <span class="track-meta"><span>02</span><strong data-pl="Duble">Doubles</strong>
+                <svg class="sound-on" aria-hidden="true"><use href="#speaker"/></svg>
+                <svg class="sound-off" aria-hidden="true"><use href="#silent"/></svg>
+              </span>
+              <canvas aria-hidden="true"></canvas>
+            </button>
+            <button type="button" class="layer layer-2" aria-pressed="true" data-part="2">
+              <span class="track-meta"><span>03</span><strong data-pl="Harmonie">Harmony</strong>
+                <svg class="sound-on" aria-hidden="true"><use href="#speaker"/></svg>
+                <svg class="sound-off" aria-hidden="true"><use href="#silent"/></svg>
+              </span>
+              <canvas aria-hidden="true"></canvas>
+            </button>
+            <button type="button" class="layer layer-3" aria-pressed="true" data-part="3">
+              <span class="track-meta"><span>04</span><strong data-pl="Beat">Beat</strong>
+                <svg class="sound-on" aria-hidden="true"><use href="#speaker"/></svg>
+                <svg class="sound-off" aria-hidden="true"><use href="#silent"/></svg>
+              </span>
+              <canvas aria-hidden="true"></canvas>
+            </button>
+            <div class="heads" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="song-meta">
+            <span class="disc-info"><svg aria-hidden="true"><use href="#wave"/></svg>Midnight <span>100 BPM</span></span>
+            <span data-pl="Klikaj ścieżki, żeby je wyciszyć">Tap a track to mute it</span>
+            <output id="song-time" aria-live="off">00:00</output>
+          </div>
+          <p id="song-status" class="media-status" role="status"></p>
+        </div>
       </div>
     </section>
     <section class="gallery wrap" id="overview" aria-label="1take Studio">
       <div class="gallery-bar">
+        <span class="section-tag"><i></i> <span data-pl="W aplikacji">Inside the app</span></span>
         <div class="views" role="tablist" aria-label="Studio">
-          <button role="tab" id="arr" aria-selected="true" aria-controls="arr-panel" data-pl="Aranżacja">Arrangement</button>
-          <button role="tab" id="scene" aria-selected="false" aria-controls="scene-panel" tabindex="-1" data-pl="Scena 3D">3D scene</button>
-          <button role="tab" id="mix" aria-selected="false" aria-controls="mix-panel" tabindex="-1" data-pl="Mikser">Mixer</button>
+          <button role="tab" id="arr" aria-selected="true" aria-controls="arr-panel"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Aranżacja">Arrangement</span></button>
+          <button role="tab" id="scene" aria-selected="false" aria-controls="scene-panel" tabindex="-1"><svg aria-hidden="true"><use href="#cube"/></svg><span data-pl="Scena 3D">3D scene</span></button>
+          <button role="tab" id="mix" aria-selected="false" aria-controls="mix-panel" tabindex="-1"><svg aria-hidden="true"><use href="#sliders"/></svg><span data-pl="Mikser">Mixer</span></button>
         </div>
         <button id="enlarge" class="icon" type="button" aria-label="Enlarge · Powiększ"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
       <figure id="arr-panel" role="tabpanel" aria-labelledby="arr">
-        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
+        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" width="3024" height="1956" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
         <figcaption data-pl="Przeciągnij nowe nagranie z REC na wybraną ścieżkę. Klip przyjmie jej kolor.">Drag a take from REC onto its track. The clip picks up the track color.</figcaption>
       </figure>
       <figure id="scene-panel" role="tabpanel" aria-labelledby="scene" hidden>
-        <button type="button" class="frame zoom"><img src="/studio-assets/scene.png" loading="lazy" alt="1take Studio · Interactive 3D mix view" data-alt="1take Studio · Interaktywna scena miksu 3D"></button>
+        <button type="button" class="frame zoom"><img src="/studio-assets/scene.png" width="2240" height="1432" loading="lazy" alt="1take Studio · Interactive 3D mix view" data-alt="1take Studio · Interaktywna scena miksu 3D"></button>
         <figcaption data-pl="Porównaj pozycje głosu, podkładu i efektów. Scena obrazuje miks stereo i pomaga sprawdzić panoramę.">See the lead, backing tracks and effects in space. The scene visualizes your stereo mix and helps you check the panning.</figcaption>
       </figure>
       <figure id="mix-panel" role="tabpanel" aria-labelledby="mix" hidden>
-        <button type="button" class="frame zoom"><img src="/studio-assets/mixer.png" loading="lazy" alt="1take Studio · Mixer and effects returns" data-alt="1take Studio · Mikser i kanały powrotne"></button>
+        <button type="button" class="frame zoom"><img src="/studio-assets/mixer.png" width="2780" height="1620" loading="lazy" alt="1take Studio · Mixer and effects returns" data-alt="1take Studio · Mikser i kanały powrotne"></button>
         <figcaption data-pl="Zapisuj widoki miksera. Na czas nagrywania schowaj niepotrzebne kanały, zachowując ustawienia miksu.">Save mixer views. Hide channels while tracking and keep their mix settings intact.</figcaption>
       </figure>
     </section>
+    <div class="wrap jump-rail">
+      <a href="#workflow"><svg aria-hidden="true"><use href="#mic"/></svg><span data-pl="Nagrywanie">Recording</span></a>
+      <a href="#editing"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Edycja">Editing</span></a>
+      <a href="#effects"><svg aria-hidden="true"><use href="#spark"/></svg><span data-pl="Efekty">Effects</span></a>
+      <a href="#mixing"><svg aria-hidden="true"><use href="#sliders"/></svg><span data-pl="Miks">Mixing</span></a>
+      <a href="#soundstage"><svg aria-hidden="true"><use href="#cube"/></svg><span data-pl="Scena 3D">Soundstage</span></a>
+    </div>
     <section id="workflow" class="block wrap">
       <p class="eyebrow"><i></i><span data-pl="Nagrywanie wokalu">Vocal recording</span></p>
       <h2 data-pl="Od leadu do całego chóru.">From a lead to a whole choir.</h2>
@@ -98,10 +167,10 @@
             <p data-pl="Rozwiń listę przy REC i odsłuchaj kolejne podejścia solo. Kliknij ✓ przy tym, które chcesz dalej edytować.">Expand the list beside REC to audition takes in solo. Click ✓ next to the one you want to keep editing.</p></div>
           </article>
         </div>
-        <div class="product groups"><button class="zoom" type="button"><img src="/studio-assets/groups.png" loading="lazy" alt="Add tracks · production groups" data-alt="Dodawanie ścieżek · grupy produkcyjne"></button></div>
+        <div class="product groups"><button class="zoom" type="button"><img src="/studio-assets/groups.png" width="1272" height="956" loading="lazy" alt="Add tracks · production groups" data-alt="Dodawanie ścieżek · grupy produkcyjne"></button></div>
       </div>
     </section>
-    <section class="alignment">
+    <section class="alignment" id="editing">
       <div class="wrap split">
         <div>
           <p class="eyebrow"><i></i><span data-pl="Edycja klipu">Clip editing</span></p>
@@ -117,11 +186,41 @@
         </div>
       </div>
     </section>
-    <section class="block wrap">
+
+    <section class="block wrap throws" id="effects">
+      <div class="fx-heading">
+        <div>
+          <p class="eyebrow"><i></i><span data-pl="Efekty wokalne">Vocal effects</span></p>
+          <h2 data-pl="Jedna fraza. Cztery brzmienia.">One phrase. Four sounds.</h2>
+        </div>
+        <p data-pl="Zaznacz ostatnie słowo wersu i wybierz „Dodaj efekt”. Posłuchaj tej samej syntetycznej partii w czterech wersjach z 1take Studio.">Select the last word of a line and choose Add Effect. Hear four versions of the same synthetic phrase rendered in 1take Studio.</p>
+      </div>
+      <div class="fx-player" data-fx="0">
+        <div class="fx-controls">
+          <button type="button" data-variation="0" aria-pressed="true"><span>01</span><strong data-pl="Oryginał">Dry vocal</strong></button>
+          <button type="button" data-variation="1" aria-pressed="false"><span>02</span><strong>Slap Delay ⅛</strong></button>
+          <button type="button" data-variation="2" aria-pressed="false"><span>03</span><strong>Ghost Effect</strong></button>
+          <button type="button" data-variation="3" aria-pressed="false"><span>04</span><strong>Tape Stop</strong></button>
+        </div>
+        <div class="take-preview">
+          <div class="fx-now"><svg aria-hidden="true"><use href="#wave"/></svg> LEAD <span> / </span> MIDNIGHT <time id="fx-time">00:00</time></div>
+          <div class="wave-wrap"><canvas id="fxwave" aria-hidden="true"></canvas><i></i></div>
+          <div class="fx-notes">
+            <button type="button" id="play-fx" class="play" aria-pressed="false" aria-label="Play or pause · Odtwórz lub wstrzymaj"><svg aria-hidden="true"><use href="#play"/></svg></button>
+            <p data-pl="Zacznij od czystej frazy. Porównaj długość i wybrzmienie ostatniej sylaby.">Start with the dry phrase. Listen for the length and tail of the last syllable.</p>
+            <p hidden data-pl="Echo wraca co ósemkę. Oryginał zostaje na swoim miejscu.">An echo falls on every eighth note. The original stays in place.</p>
+            <p hidden data-pl="Przestrzenna warstwa zostaje w tle, gdy głos już milknie.">A distant layer hangs in the air as the voice fades away.</p>
+            <p hidden data-pl="Fraza zwalnia i obniża się, jak przy zatrzymaniu taśmy.">The phrase slows down and dips in pitch like a tape machine stopping.</p>
+          </div>
+          <p id="fx-status" class="media-status" role="status"></p>
+        </div>
+      </div>
+    </section>
+    <section class="block wrap" id="mixing">
       <p class="eyebrow"><i></i><span data-pl="Miks i efekty">Mix and effects</span></p>
       <h2 data-pl="Jedna zmiana. Osiem wokali.">One change. Eight vocals.</h2>
       <div class="split reverse">
-        <div class="product mix"><button class="zoom" type="button"><img src="/studio-assets/automix.png" alt="Auto Mix · tone and balance controls" data-alt="Automiks · barwa i balans" loading="lazy"></button></div>
+        <div class="product mix"><button class="zoom" type="button"><img src="/studio-assets/automix.png" width="1560" height="1200" alt="Auto Mix · tone and balance controls" data-alt="Automiks · barwa i balans" loading="lazy"></button></div>
         <div class="list">
           <article>
             <span class="index">01</span><div><h3 data-pl="Wspólne ustawienia, osobne sygnały.">Shared settings. Separate signals.</h3>
@@ -138,14 +237,46 @@
         </div>
       </div>
     </section>
-    <section class="stage wrap split">
+    <section class="stage wrap split" id="soundstage">
       <div>
         <p class="eyebrow"><i></i><span data-pl="Scena 3D">3D Soundstage</span></p>
         <h2 data-pl="Gdzie jest Twój głos?">Where does the vocal sit?</h2>
         <p data-pl="Naciśnij ⌥⌘1 i włącz odtwarzanie. Jasne głosy pojawią się wyżej, a głośniejsze bliżej. Położenie w poziomie odzwierciedla panoramę.">Press ⌥⌘1 and hit play. Brighter voices rise higher and louder voices move closer. The horizontal position follows the pan.</p>
         <p data-pl="Przeciągnij, żeby obrócić scenę. Wybierz wokal lub powrót efektu i porównaj energię w trzech pasmach. To wizualizacja miksu stereo.">Drag to orbit. Select a vocal or effects return to compare the energy across three frequency bands. The view reflects your stereo mix.</p>
       </div>
-      <button class="zoom frame" type="button"><img src="/studio-assets/scene.png" alt="Soundstage · frequency bands, pan and effects returns" data-alt="Scena 3D · pasma, panorama i kanały powrotne" loading="lazy"></button>
+      <div class="stage-demo">
+        <div class="stage-header"><span>Soundstage <em>3D</em></span>
+          <button class="zoom" type="button"><img src="/studio-assets/scene.png" width="2240" height="1432" alt="Soundstage · frequency bands, pan and effects returns" data-alt="Scena 3D · pasma, panorama i kanały powrotne" hidden loading="lazy"><span data-pl="Zobacz w DAW-ie">See in the DAW</span><svg aria-hidden="true"><use href="#expand"/></svg></button>
+        </div>
+        <canvas id="orbit" aria-hidden="true"></canvas>
+        <div class="stage-nav">
+          <label for="angle" data-pl="Obrót">Orbit</label><input id="angle" type="range" min="-60" max="60" step="1" value="-18">
+          <output for="angle" aria-live="off">−18°</output>
+        </div>
+        <p class="hint" data-pl="Przeciągnij, aby obrócić przykładową scenę stereo.">Drag to rotate this example of a stereo mix.</p>
+      </div>
+    </section>
+<section id="features" class="block wrap feature-index">
+<p class="eyebrow"><i></i>1take Studio · Alpha 1.1</p>
+<h2 data-pl="Od producenta dla producentów.">Built by a producer. For producers.</h2><div class="split"><div><p data-pl="Aranżacja inspirowana Ableton Live, precyzyjna edycja audio w duchu Cubase oraz personalizacja i skrypty inspirowane REAPER-em.">An arrangement inspired by Ableton Live. Detailed audio editing inspired by Cubase. Room to customize and script your workflow, inspired by REAPER.</p><img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" loading="lazy"></div><div><details><summary data-pl="Nagrywaj">Record</summary><p data-pl="Uzbrój tor REC, odsłuchaj podejścia i przeciągnij wybrane na lead, dubel lub harmonię. Wybierz metronom, bufor i częstotliwość nagrania. Tryb Recording Mix robi miejsce w słuchawkach.">Arm a dedicated REC track, audition takes, then drag each keeper onto a lead, double or harmony. Choose a click pattern, audio buffer and recording rate. Make space in the headphones with Recording Mix.</p></details>
+        <details><summary data-pl="Aranżuj i edytuj">Arrange &amp; edit</summary><p data-pl="Przeanalizuj beat, zaznacz sekcje i zapętl refren. Tnij, rozciągaj, ustawiaj przejścia, usuwaj ciszę i zmieniaj głośność klipów. Skorzystaj z piano rolla lub importuj MIDI. Renderuj klip, fragment lub całą ścieżkę.">Analyze a beat, set section markers and loop a chorus. Split, stretch, fade, clean up silence and adjust clip gain. Use the piano roll or import MIDI. Bounce a clip, range or entire track.</p></details>
+        <details><summary data-pl="Dopasuj wokale">Tighten the vocals</summary><p data-pl="Wyrównaj duble do leada, popraw timing i wysokość dźwięku, wyrównaj frazy. Otwórz zgodny edytor ARA VST3 z klipu lub ścieżki.">Match doubles to a reference, adjust timing and pitch, and level individual phrases. Open compatible ARA VST3 editors from a clip or track.</p></details>
+        <details><summary data-pl="Zbuduj łańcuch">Build a vocal chain</summary><p data-pl="Znajdź AU i VST3 przez ⌘F. Zapisuj ulubione, twórz kategorie i połącz ustawienia oddzielnych głosów. Użyj EQ, dynamiki, nasycenia, modulacji i efektów przestrzennych. Wybierz efekt na żywo lub wyrenderowany.">Find AU and VST3 inserts with ⌘F. Save favorites, make categories and link settings across separate voices. Use EQ, dynamics, saturation, modulation and spatial effects. Choose live or printed vocal throws.</p></details>
+        <details><summary data-pl="Miksuj i kieruj sygnał">Mix &amp; route</summary><p data-pl="Zacznij od Auto Mix. Obrabiaj powroty przez ALL FX, dodawaj sidechainy i sprawdzaj balans na scenie 3D. Zapisuj widoczność kanałów i przenieś mikser na drugi ekran.">Start from Auto Mix. Shape the returns through ALL FX, add sidechains and check the balance in Soundstage. Save visibility sets and move the mixer to another display.</p></details>
+        <details><summary data-pl="Dostosuj i optymalizuj">Customize &amp; optimize</summary><p data-pl="Wybieraj motywy, waveformy, skróty, skrypty i szablony. Sprawdź CPU i latencję wtyczek. Korzystaj z bypass, OFF i zamrażania całych grup.">Choose themes, waveforms, shortcuts, scripts and project templates. Inspect plug-in CPU and latency, choose bypass or off, and freeze tracks or groups.</p></details>
+        <details><summary data-pl="Wymieniaj projekty audio">Exchange audio projects</summary><p data-pl="Przenoś ścieżki audio w stałym tempie między 1take Studio, REAPER-em (RPP), Cubase 15 (DAWproject) i Live 12 (ALS, beta). Eksport ALS wymaga lokalnej instalacji Live 12. Przed przeniesieniem wyrenderuj instrumenty, automatykę i efekty.">Move fixed-tempo audio arrangements between 1take Studio, REAPER (RPP), Cubase 15 (DAWproject) and Live 12 (ALS, beta). ALS export requires Live 12 on your Mac. Render instruments, automation and effects before transfer.</p></details>
+        <details><summary data-pl="Eksportuj">Deliver</summary><p data-pl="Eksportuj WAV, MP3 z lokalnym enkoderem lub zsynchronizowane stemsy z efektami i bez nich. Sprawdź przybliżony odsłuch kodeków i normalizacji przed wysyłką.">Export WAV, MP3 with a local encoder, or aligned dry and processed stems. Audition codec and loudness approximations before delivery.</p></details></div></div>
+    </section>
+<section class="block wrap" id="connect">
+<p class="eyebrow"><i></i>1take Connect · Alpha 1.1</p><h2 data-pl="Zachowaj każdą dobrą wersję.">Keep every good idea.</h2>
+<div class="split versions-demo"><div class="history-demo"><small>Mix History · Demo</small>
+<div class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="takes"><button data-mix="0" aria-pressed="true"><em>01</em><span data-pl="Pierwszy miks">First pass</span><time>20:10</time></button><button data-mix="1" aria-pressed="false"><em>02</em><span data-pl="Głośniejszy lead">Lead up</span><time>21:11</time></button><button data-mix="2" aria-pressed="false"><em>03</em><span data-pl="Szeroki refren">Wide chorus</span><time>22:12</time></button></div></div><div><p data-pl="Kliknij wersję w przykładzie. W aplikacji na Macu naciśnij ⇧⌘H, aby porównać miksy, cofnąć jeden kanał lub odzyskać sesję. Gwiazdka chroni kopię przed rotacją.">Pick a version in the illustration. On your Mac, press ⇧⌘H to compare real mixes, recall one channel or return to an earlier session. Star a backup to keep it.</p><details><summary data-pl="Profile pracy">Work profiles</summary><p data-pl="Zmień kolory, wymiary paneli, gesty i wybrane skróty inspirowane REAPER-em, Logic Pro, Cubase i Pro Tools.">Switch colors, panel sizes, gestures and selected keys inspired by REAPER, Logic Pro, Cubase and Pro Tools.</p></details>
+        <details><summary data-pl="Studio Desk">Studio Desk</summary><p data-pl="Śledź tekst zsynchronizowany z czasem, dodawaj notatki, przywołuj edycje i porównuj głośność z referencją.">Follow timed lyrics, capture session notes, recall edits and compare loudness against a reference.</p></details>
+        <details><summary data-pl="Posłuchaj na telefonie">Listen on your phone</summary><p data-pl="Zeskanuj kod QR w zaufanej sieci lokalnej. Eksperymentalna transmisja HTTP jest nieszyfrowana.">Scan a QR code on a trusted local network to hear playback. The experimental HTTP stream is unencrypted.</p></details>
+        <details><summary data-pl="Share Mix">Share Mix</summary><p data-pl="Share Mix wymaga osobnego serwera Connect, którego nie ma w instalatorze. Śledź odsłuch, zmieniajcie razem głośność i panoramę stemów i komentujcie konkretne sekundy miksu.">Share Mix requires a separate Connect server, available only in the local preview. Follow playback, adjust stem levels and pan together, then comment on the exact moment you hear.</p></details>
+        <details><summary data-pl="W planach">On the roadmap</summary><p data-pl="Wspólna edycja aranżacji, zdalny odsłuch przez internet i izolacja wtyczek w oddzielnych procesach.">Shared arrangement editing, remote phone listening and isolated plug-in hosting.</p></details></div></div>
+</section>
+<section id="compare" class="block wrap"><p class="eyebrow"><i></i>Workflow</p><h2 data-pl="Znasz już inny DAW?">Coming from another DAW?</h2><p data-pl="Przewodnik po znanych funkcjach. Kliknij nazwę DAW-a, aby otworzyć jego dokumentację.">A guide to familiar workflows. Select a DAW to read its documentation.</p><div class="compare"><div><a href="https://www.ableton.com/en/live-manual/12/comping/" rel="noreferrer">Ableton Live ↗</a><span data-pl="Comping i ścieżki podejść">Comping and take lanes</span><b>1take Studio · <span data-pl="Tor REC i docelowe ścieżki wokalu">REC lane and vocal destinations</span></b></div><div><a href="https://www.steinberg.help/r/cubase-pro/15.0/en/cubase_nuendo/topics/parts_events/parts_and_events_tempo_matching_audio_events_aligning_t.html" rel="noreferrer">Cubase Pro ↗</a><span data-pl="Audio Alignment">Audio Alignment</span><b>1take Studio · <span data-pl="Wyrównanie dubli do leada">Align doubles to a lead</span></b></div><div><a href="https://support.apple.com/en-ae/guide/logicpro/lgcpc53e6bef/mac" rel="noreferrer">Logic Pro ↗</a><span data-pl="Flex Pitch">Flex Pitch</span><b>1take Studio · <span data-pl="Wyrównanie klipów i poziom fraz">Clip alignment and phrase gain</span></b></div><div><a href="https://www.reaper.fm/sdk/reascript/reascript.php" rel="noreferrer">REAPER ↗</a><span data-pl="Akcje ReaScript">ReaScript actions</span><b>1take Studio · <span data-pl="Skrypty miksera w JavaScript">JavaScript mixer scripts</span></b></div><div><a href="https://www.avid.com/pro-tools/user-guide/playlists" rel="noreferrer">Pro Tools ↗</a><span data-pl="Playlisty">Playlists</span><b>1take Studio · <span data-pl="Odsłuch i przenoszenie podejść">Take audition and transfer</span></b></div><div><a href="https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/plugins/Newtone.htm" rel="noreferrer">FL Studio ↗</a><span data-pl="NewTone">NewTone</span><b>1take Studio · <span data-pl="Wyrównanie wokali i ARA">Vocal alignment and ARA</span></b></div></div>
     </section>
     <section id="guide" class="guide block wrap">
       <p class="eyebrow"><i></i><span data-pl="Pierwsze kroki">Quick start</span></p>
@@ -171,14 +302,14 @@
             <div><dt data-pl="Eksport miksu">Export mix</dt><dd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd></dd></div>
             <div><dt data-pl="Eksport stemsów">Export stems</dt><dd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>⌘</kbd><kbd>E</kbd></dd></div>
           </dl>
-          <p data-pl="Własne skróty dodasz w ustawieniach pod ⌘,">Add custom shortcuts in Settings with ⌘,</p>
+          <p data-pl="Własne skróty dodasz w ustawieniach (⌘,).">Add custom shortcuts in Settings (⌘,).</p>
         </aside>
       </div>
     </section>
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.0 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.0 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Czy mogę edytować wysokość dźwięku przez ARA?">Can I edit pitch with ARA?</summary><p data-pl="W menu klipu lub ścieżki otwórz ARA i wybierz zgodną wtyczkę VST3. Przed eksportem zastosuj zmiany w edytorze. Vovious przeszedł testy. Melodyne czeka na weryfikację. Wyrównanie wokali w 1take działa też bez ARA.">Open ARA from a clip or track menu and select a compatible VST3. Apply the edits before export. Vovious passed testing. Melodyne is unverified. The built-in vocal alignment tool also works without ARA.</p></details>
         <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrania mogą mieć 44,1, 48, 88,2 lub 96 kHz. Mikser i ARA pracują wewnętrznie w 48 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording supports 44.1, 48, 88.2 and 96 kHz. The mixer and ARA run at 48 kHz internally. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
@@ -188,9 +319,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Alpha 1.0</span></h2>
-      <p data-pl="Wersja testowa. Pracuj na kopii sesji. W archiwum ZIP znajdziesz niepodpisany instalator PKG i instrukcję.">Use a copy of your session for testing. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Alpha 1.1</span></h2>
+      <p data-pl="Wersja 1.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -198,8 +329,9 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Alpha-1.0.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Alpha-1.1.zip.sha256" download>SHA-256</a>
     <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
+    <a href="mailto:contact@1take.pl?subject=1take%20Studio%20bug" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
   </footer>
   <dialog id="lightbox" aria-label="1take Studio">
