@@ -127,13 +127,6 @@
   const fxCanvas=$('#fxwave');
   const variationButtons = all('[data-variation]');
   const playButtons = {song:$('.play-song'),fx:$('#play-fx'),beat:$('#play-beat')};
-  if (location.protocol==='file:'){
-    // An unpacked copy has no Connect server associated with its origin.
-    const link=$('a[href="/"]');
-    if(link)link.hidden=true;
-    const report=$('a[href="/#report"]');
-    if(report)report.href='mailto:contact@1take.pl?subject=1take%20Studio%20bug';
-  }
   const sourceNames = ['lead','double','harmony','beat','throws','drums','bass','melody','fx'];
   const audioRoot = new URL('./', $('link[rel="icon"]').href);
   const sourceURL = i => new URL(sourceNames[i]+'.mp3', audioRoot).href;

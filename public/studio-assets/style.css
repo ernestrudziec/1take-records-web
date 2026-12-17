@@ -292,6 +292,14 @@ h3{font-weight:600;line-height:1.12}
 .alignment input,.stage-nav input{accent-color:var(--accent)}
 .alignment output{color:var(--accent)}
 #connect{--accent:#ffc990;border-top:1px solid var(--line)}
+.mix-column{align-self:start;min-width:0}
+.connect-entry{margin-top:30px}
+.connect-entry>div{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:20px}
+.connect-entry .btn{min-height:46px;padding:12px 20px;font-size:16px}
+.connect-entry .btn svg{width:17px;height:17px}
+.connect-entry small{color:var(--quiet);font-size:14px}
+.report-link{color:#ffc990;text-decoration:underline;text-underline-offset:.2em}
+.report-link:hover{color:var(--ink)}
 #compare,.stage{--accent:#abafff}
 #features,#changelog{align-items:start;border-top:1px solid var(--line);--accent:#9ce3cb}
 #changelog{--accent:#ff996d}
