@@ -1,5 +1,23 @@
 [
   {
+    "version": "1.2.2",
+    "date": "2026-12-18",
+    "changes": [
+      {
+        "pl": "Kliknij klip z aktywną wtyczką ARA. Jej edytor otworzy się pod aranżacją, w miejscu łańcucha efektów.",
+        "en": "Click a clip with an active ARA plug-in to open its editor below the arrangement, in place of the effects chain."
+      },
+      {
+        "pl": "Klikaj kolejne klipy na tym samym torze. 1take przekazuje zaznaczenie do otwartego edytora bez ponownego ładowania wtyczki.",
+        "en": "Click another clip on the same track to send the selection to the open editor without reloading the plug-in."
+      },
+      {
+        "pl": "Zmień wysokość panelu ARA niezależnie od panelu efektów. Przycisk „Wtyczki” pozwala wrócić do łańcucha. Przed eksportem kliknij „Zastosuj”, żeby zapisać korekcję.",
+        "en": "Resize the ARA panel independently of the effects rack. Click Plug-ins to return to the chain. Click Apply to save your tuning before export."
+      }
+    ]
+  },
+  {
     "version": "1.2.1",
     "date": "2026-12-18",
     "changes": [

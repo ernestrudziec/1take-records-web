@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2.1 for Apple silicon.">
-  <meta property="og:title" content="1take Studio · Alpha 1.2.1">
-  <meta property="og:description" content="Mix the beat, stack the vocals and pick up the next session by artist. Try the mixer in your browser.">
+  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2.2 for Apple silicon.">
+  <meta property="og:title" content="1take Studio · Alpha 1.2.2">
+  <meta property="og:description" content="Switch from solo vocal to layered harmonies to the full mix. Explore ARA clip editing in 1take Studio for Mac.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
@@ -67,11 +67,11 @@
     <section class="hero" aria-labelledby="headline">
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#features" class="release"><i></i><span data-pl="Alpha 1.2.1 · Wejście i wyjście audio">Alpha 1.2.1 · Audio input and output</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#ara-panel" class="release"><i></i><span data-pl="Alpha 1.2.2 · Edytor ARA pod klipem">Alpha 1.2.2 · ARA below your clips</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <h1 id="headline"><span data-pl="Twój beat.">Your beat.</span><br><span data-pl="Twój głos">Your voice</span><b>.</b></h1>
-          <p data-pl="DAW na Maca stworzony przez producenta dla producentów. Wczytaj stemy beatu, nagraj wokal i zapisz utwór w katalogu artysty.">A Mac DAW built by a producer for producers. Mix the beat from stems, stack your vocals and save the song in the artist’s library.</p>
+          <p data-pl="Nagraj lead, dołóż duble i harmonie. Kliknij klip, żeby dopracować intonację w edytorze ARA pod aranżacją. Wszystko w jednym oknie na Macu.">Record a lead, stack doubles and harmonies, then click a clip to tune it in the ARA editor below your arrangement. All in one window on your Mac.</p>
           <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2.1">Download Alpha 1.2.1</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2.2">Download Alpha 1.2.2</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
@@ -79,9 +79,9 @@
           </div>
           <a href="#alpha" class="requirements" data-pl="macOS 13+  ·  Apple silicon  ·  Instalator bez podpisu">macOS 13+  ·  Apple silicon  ·  Unsigned installer</a>
         </div>
-        <div class="instrument" aria-label="Midnight · 100 BPM">
+        <div class="instrument" aria-label="Stars · 126 BPM">
           <div class="console-depth">
-            <div class="layer-ruler" aria-hidden="true"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+            <div class="layer-ruler" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>7</span></div>
 
             <button type="button" class="layer layer-0" aria-pressed="true" data-part="0">
               <span class="track-meta"><span>01</span><strong data-pl="Lead">Lead</strong>
@@ -114,9 +114,17 @@
             <div class="heads" aria-hidden="true"><i></i></div>
           </div>
           <div class="song-meta">
-            <span class="disc-info"><svg aria-hidden="true"><use href="#wave"/></svg>Midnight <span>100 BPM</span></span>
+            <span class="disc-info"><svg aria-hidden="true"><use href="#wave"/></svg>Stars <span>126 BPM</span></span>
             <span data-pl="Klikaj ścieżki, żeby je wyciszyć">Tap a track to mute it</span>
             <output id="song-time" aria-live="off">00:00</output>
+          </div>
+          <div class="vocal-audition">
+            <div class="vocal-modes" role="group" aria-label="Vocal mix · Miks wokalu">
+              <button type="button" data-voices="1" aria-pressed="false" data-pl="Sam lead">Solo lead</button>
+              <button type="button" data-voices="3" aria-pressed="false" data-pl="Wokale">Vocals only</button>
+              <button type="button" data-voices="4" aria-pressed="true" data-pl="Pełny miks">Full mix</button>
+            </div>
+            <a class="vocal-credit" href="https://freesound.org/people/Ehved/sounds/726747/" target="_blank" rel="noopener noreferrer" data-pl="Wokal · Ehved ↗">Vocal · Ehved ↗</a>
           </div>
           <p id="song-status" class="media-status" role="status"></p>
         </div>
@@ -126,15 +134,20 @@
       <div class="gallery-bar">
         <span class="section-tag"><i></i> <span data-pl="W aplikacji">Inside the app</span></span>
         <div class="views" role="tablist" aria-label="Studio">
-          <button role="tab" id="arr" aria-selected="true" aria-controls="arr-panel"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Aranżacja">Arrangement</span></button>
+          <button role="tab" id="ara" aria-selected="true" aria-controls="ara-panel"><svg aria-hidden="true"><use href="#mic"/></svg>ARA</button>
+          <button role="tab" id="arr" aria-selected="false" aria-controls="arr-panel" tabindex="-1"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Aranżacja">Arrangement</span></button>
           <button role="tab" id="scene" aria-selected="false" aria-controls="scene-panel" tabindex="-1"><svg aria-hidden="true"><use href="#cube"/></svg><span data-pl="Scena 3D">3D scene</span></button>
           <button role="tab" id="mix" aria-selected="false" aria-controls="mix-panel" tabindex="-1"><svg aria-hidden="true"><use href="#sliders"/></svg><span data-pl="Mikser">Mixer</span></button>
           <button role="tab" id="artists" aria-selected="false" aria-controls="artists-panel" tabindex="-1"><svg aria-hidden="true"><use href="#shelf"/></svg><span data-pl="Artyści">Artists</span></button>
         </div>
         <button id="enlarge" class="icon" type="button" aria-label="Enlarge · Powiększ"><svg aria-hidden="true"><use href="#expand"/></svg></button>
       </div>
-      <figure id="arr-panel" role="tabpanel" aria-labelledby="arr">
-        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" width="3024" height="1956" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
+      <figure id="ara-panel" role="tabpanel" aria-labelledby="ara">
+        <button type="button" class="frame zoom"><img src="/studio-assets/ara-en.png" data-src-pl="/studio-assets/ara-pl.png" width="2800" height="1800" fetchpriority="high" alt="Stars · Vovious ARA editor below the selected lead clip" data-alt="Stars · edytor Vovious ARA pod zaznaczonym klipem wokalu"></button>
+        <figcaption data-pl="Sesja „Stars” z dema. Kliknij klip z ARA, żeby otworzyć edytor pod aranżacją. Tutaj używamy Vovious, wtyczki dostępnej osobno.">The “Stars” demo session. Click an ARA clip to open its editor below the arrangement. Shown with Vovious, available separately.</figcaption>
+      </figure>
+      <figure id="arr-panel" role="tabpanel" aria-labelledby="arr" hidden>
+        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" width="3024" height="1956" loading="lazy" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
         <figcaption data-pl="Przeciągnij nowe nagranie z REC na wybraną ścieżkę. Klip przyjmie jej kolor.">Drag a take from REC onto its track. The clip picks up the track color.</figcaption>
       </figure>
       <figure id="scene-panel" role="tabpanel" aria-labelledby="scene" hidden>
@@ -266,7 +279,7 @@
           <p class="eyebrow"><i></i><span data-pl="Efekty wokalne">Vocal effects</span></p>
           <h2 data-pl="Jedna fraza. Cztery brzmienia.">One phrase. Four sounds.</h2>
         </div>
-        <p data-pl="Zaznacz ostatnie słowo wersu i wybierz „Dodaj efekt”. Posłuchaj tej samej syntetycznej partii w czterech wersjach z 1take Studio.">Select the last word of a line and choose Add Effect. Hear four versions of the same synthetic phrase rendered in 1take Studio.</p>
+        <p data-pl="Posłuchaj, jak zmienia się ostatnia sylaba w „Stars”. W swojej sesji zaznacz słowo i wybierz „Dodaj efekt”, żeby przetworzyć tylko ten fragment.">Listen to the last syllable in “Stars” with each effect. In your own session, select a word and choose Add Effect to process just that part.</p>
       </div>
       <div class="fx-player" data-fx="0">
         <div class="fx-controls">
@@ -276,7 +289,7 @@
           <button type="button" data-variation="3" aria-pressed="false"><span>04</span><strong>Tape Stop</strong></button>
         </div>
         <div class="take-preview">
-          <div class="fx-now"><svg aria-hidden="true"><use href="#wave"/></svg> LEAD <span> / </span> MIDNIGHT <time id="fx-time">00:00</time></div>
+          <div class="fx-now"><svg aria-hidden="true"><use href="#wave"/></svg> LEAD <span> / </span> STARS <time id="fx-time">00:00</time></div>
           <div class="wave-wrap"><canvas id="fxwave" aria-hidden="true"></canvas><i></i></div>
           <div class="fx-notes">
             <button type="button" id="play-fx" class="play" aria-pressed="false" aria-label="Play or pause · Odtwórz lub wstrzymaj"><svg aria-hidden="true"><use href="#play"/></svg></button>
@@ -331,7 +344,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2.1</p>
+        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2.2</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -393,7 +406,8 @@
             <li data-pl="Niezależna korekta rytmu i wysokości dźwięku">Independent timing and pitch correction</li>
             <li data-pl="Zachowanie zaśpiewanych interwałów w harmoniach">Keep the intervals you sang in your harmonies</li>
             <li data-pl="Wyrównywanie poziomu fraz w zakresie ±3 dB">Phrase leveling within ±3 dB</li>
-            <li data-pl="Zgodne edytory ARA VST3 dostępne z klipu lub ścieżki">Open compatible ARA VST3 editors from a clip or track</li>
+            <li data-pl="Kliknięcie klipu z aktywnym ARA otwiera edytor VST3 pod aranżacją. Zmieniaj klipy bez zamykania wtyczki.">Click a clip with ARA enabled to open its VST3 editor below the arrangement. Switch clips without closing the plug-in.</li>
+            <li data-pl="Osobna wysokość panelu ARA, dopasowanie widoku i powrót do łańcucha efektów przyciskiem „Wtyczki”">Independent ARA panel height, zoom to fit and a Plug-ins button to return to the effects chain</li>
           </ul>
         </details>
         <details>
@@ -514,15 +528,26 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Alpha 1.2.1 ↓">Download Alpha 1.2.1 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Alpha 1.2.2 ↓">Download Alpha 1.2.2 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="1.2.1" open>
+        <details data-version="1.2.2" open>
           <summary>
-            <span class="version-name">Alpha 1.2.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Alpha 1.2.2<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-18" data-pl="18 grudnia 2026">December 18, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Kliknij klip z aktywną wtyczką ARA. Jej edytor otworzy się pod aranżacją, w miejscu łańcucha efektów.">Click a clip with an active ARA plug-in to open its editor below the arrangement, in place of the effects chain.</li>
+            <li data-pl="Klikaj kolejne klipy na tym samym torze. 1take przekazuje zaznaczenie do otwartego edytora bez ponownego ładowania wtyczki.">Click another clip on the same track to send the selection to the open editor without reloading the plug-in.</li>
+            <li data-pl="Zmień wysokość panelu ARA niezależnie od panelu efektów. Przycisk „Wtyczki” pozwala wrócić do łańcucha. Przed eksportem kliknij „Zastosuj”, żeby zapisać korekcję.">Resize the ARA panel independently of the effects rack. Click Plug-ins to return to the chain. Click Apply to save your tuning before export.</li>
+          </ul>
+        </details>
+        <details data-version="1.2.1">
+          <summary>
+            <span class="version-name">Alpha 1.2.1</span>
             <time datetime="2026-12-18" data-pl="18 grudnia 2026">December 18, 2026</time>
           </summary>
           <ul>
@@ -579,10 +604,10 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2.2 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2.2 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
-        <details><summary data-pl="Czy mogę edytować wysokość dźwięku przez ARA?">Can I edit pitch with ARA?</summary><p data-pl="W menu klipu lub ścieżki otwórz ARA i wybierz zgodną wtyczkę VST3. Przed eksportem zastosuj zmiany w edytorze. Vovious przeszedł testy. Melodyne czeka na weryfikację. Wyrównanie wokali w 1take działa też bez ARA.">Open ARA from a clip or track menu and select a compatible VST3. Apply the edits before export. Vovious passed testing. Melodyne is unverified. The built-in vocal alignment tool also works without ARA.</p></details>
+        <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately.</p></details>
         <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrywanie i miks obsługują 44,1, 48, 88,2 i 96 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording and mixing support 44.1, 48, 88.2 and 96 kHz. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
         <details><summary data-pl="Czy usłyszę dokładne brzmienie streamingu?">How close are the streaming previews?</summary><p data-pl="To lokalne przybliżenia kompresji i głośności. Ostateczne brzmienie w Spotify czy Apple Music zależy też od kodeka, urządzenia, ustawień i trybu odtwarzania albumu.">The previews approximate compression and level changes locally. Actual Spotify or Apple Music playback also depends on the codec, device, preferences and album playback mode.</p></details>
         <details>
@@ -593,9 +618,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Alpha 1.2.1</span></h2>
-      <p data-pl="Wersja 1.2.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Alpha 1.2.2</span></h2>
+      <p data-pl="Wersja 1.2.2 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2.2 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -603,7 +628,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Alpha-1.2.1.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Alpha-1.2.2.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
