@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.5",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "Przy uruchomieniu wybierz profil lub utwórz nowy. Każdy ma własną bibliotekę, ustawienia, skróty i presety pracy. Dotychczasowe projekty zostają w profilu Studio.",
+        "en": "Pick a local profile at launch or create one. Each has a library, settings, hotkeys and workflow presets. The Studio profile keeps your existing projects."
+      },
+      {
+        "pl": "Kopiuj fragmenty automatyki, sprawdzaj wartość punktu i zeruj go dwuklikiem. Włączaj przyciąganie lub rysuj LFO w rytmie utworu.",
+        "en": "Copy automation ranges, inspect each point and double-click to reset its value. Toggle snapping or draw a tempo-synced LFO."
+      },
+      {
+        "pl": "W ustawieniach siatki włącz wskazówki. Na zaznaczonym torze zobaczysz, ile milisekund dzieli wykryte początki dźwięków od najbliższego podziału.",
+        "en": "Turn on timing guides in Grid settings to see how far each detected attack on a selected track falls from the nearest division."
+      },
+      {
+        "pl": "Zgrupuj sąsiadujące wtyczki skrótem ⌘G i zapisz je w bibliotece. Podczas odsłuchu możesz zastosować sugerowaną korektę poziomu wejścia jednym kliknięciem.",
+        "en": "Group adjacent plug-ins with ⌘G and save them in the library. During playback, click a gain suggestion to adjust the insert input."
+      },
+      {
+        "pl": "Kliknij ALL VOX, ALL FX lub powrót, aby otworzyć rack i podłączyć sidechain. Przeciągaj powroty w górę lub w dół albo zwiń ich listę.",
+        "en": "Click ALL VOX, ALL FX or a return to open its rack and route a sidechain. Drag returns up or down or collapse the list."
+      },
+      {
+        "pl": "Aplikacja obsługuje język ukraiński. W Samouczku przećwicz osiem zadań bez ingerencji w nagrania.",
+        "en": "The app now supports Ukrainian. The Tutorial includes eight interactive exercises that leave your recordings untouched."
+      }
+    ]
+  },
+  {
     "version": "1.4",
     "channel": "Beta",
     "date": "2026-12-19",
