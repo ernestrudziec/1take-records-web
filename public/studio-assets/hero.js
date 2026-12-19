@@ -1,10 +1,11 @@
 (() => {
   'use strict';
   const $ = sel => document.querySelector(sel);
-  const links = Array.from(document.querySelectorAll('.tour-card,.slide-action[href*="features/"]'));
+  const links = Array.from(document.querySelectorAll('.tour-card[href*="features/"],.slide-action[href*="features/"]'));
   const hero = $('.hero');
   const player = $('.play-song');
-  const channels = Array.from(hero.querySelectorAll('.layer'));
+  const listening = $('#listen');
+  const channels = Array.from(listening.querySelectorAll('.layer'));
   const solo = $('#solo-beat');
   const on = el => el.getAttribute('aria-pressed') === 'true';
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,7 +20,7 @@
   });
   const state = new MutationObserver(() => {
     solo.setAttribute('aria-pressed', String(channels.every((ch,i) => on(ch) === (i === 3))));
-    hero.classList.toggle('on-air', on(player) && player.getAttribute('aria-busy') !== 'true');
+    listening.classList.toggle('on-air', on(player) && player.getAttribute('aria-busy') !== 'true');
   });
   for (const control of [player,...channels]) {
     state.observe(control, {attributes:true,attributeFilter:['aria-pressed','aria-busy']});
@@ -104,6 +105,128 @@
   node(env,'path',{d:path,class:'trace envelope','stroke-width':2.5});
   for (const [cx,cy] of data) node(env,'circle',{cx,cy,r:4.2,fill:'#201b24','stroke-width':2.2});
 
+  // Miniatures use the same local waveform, pan and channel colors as the demos.
+  const art = name => $('#explore .'+name+' .tour-art svg');
+  const box = (el,x,y,width,height,fill,opacity=1,rx=4) =>
+    node(el,'rect',{x,y,width,height,fill,opacity,rx,stroke:'none'});
+  const wire = (el,d,stroke='currentColor',width=1.5,opacity=1) =>
+    node(el,'path',{d,stroke,fill:'none','stroke-width':width,opacity,'stroke-linecap':'round','stroke-linejoin':'round'});
+  const dot = (el,cx,cy,r,fill='currentColor',opacity=1) => node(el,'circle',{cx,cy,r,fill,opacity,stroke:'none'});
+  const colors = ['#7abbff','#b896ff','#7be9ce','#ff9a79','#ffbd6b','#ed8abb'];
+  const takes = art('takes-card');
+  [35,69,103].forEach((cy,i) => {
+    const color=i===1 ? '#ffa477' : '#afb4d5';
+    const group=node(takes,'g',{opacity:i===1 ? 1 : .55});
+    box(group,55,cy-14,198,28,color,.13);
+    wave(group,60,cy,186,14,9+i*48,color);
+    if (i===1) {
+      dot(group,36,cy,10,color);
+      wire(group,'M31 69l3 3 6-7','#121118',2.4);
+    } else node(group,'circle',{cx:36,cy,r:8,stroke:color,fill:'none','stroke-width':1.5});
+  });
+  const align=art('align-card');
+  for(const x of [44,117,181,231]) {
+    const len = x===44?57:x===117?44:x===181?30:18;
+    wave(align,x,44,len,23,x,'#a2bbff');
+    const group=node(align,'g',{class:'timing'});
+    wave(group,x,94,len,18,x+16,'#7cdfef');
+    wire(align,'M'+(x-1)+' 18v100','#fff',1,.26);
+    dot(align,x-1,70,2.4,'#a8c1ff');
+  }
+  const pitch=art('ara-stack');
+  for(let i=0;i<6;i++)wire(pitch,'M27 '+(26+i*17)+'H253','#fff',1,.095);
+  for(const [x,y,w,c] of [[27,94,34,0],[64,77,52,1],[118,43,35,5],[156,60,42,3],[201,43,52,4]]) {
+    box(pitch,x,y-6,w,12,colors[c],.89,6);
+    box(pitch,x+3,y-4,w-6,3,'#fff',.32,1.5);
+  }
+  wire(pitch,'M24 99Q39 87 55 96C66 100 59 72 77 76S111 85 115 56S141 49 155 56S181 63 195 58S200 31 223 42S243 49 255 40','#fff',1.5,.75);
+  const throws=art('throws-card');
+  for(let i=0;i<5;i++){
+    const g=node(throws,'g',{opacity:1-i*.17,class:'echo-part'});
+    g.style.setProperty('--echo',i*95+'ms');
+    wave(g,26+47*i,69,40,52-i*8,14,'#86e9db');
+  }
+  const aux = art('aux-card');
+  [[34,0],[69,1],[104,2]].forEach(([cy,j])=>{
+    box(aux,27,cy-13,226,26,colors[j],.09);
+    wave(aux,32,cy,80,11,cy,colors[j]);
+    for(let i=0;i<6;i++)box(aux,121+16*i,cy-9,13,18,'#7fdaff',.52+i*.08,3);
+    dot(aux,234,cy,7,'#ffc471');
+    wire(aux,'M234 '+cy+'l2-4','#292136',2);
+  });
+  const send=art('parallel');
+  wire(send,'M31 49H244','#788098',1.5);
+  wire(send,'M58 49V82Q58 94 70 94H209Q221 94 221 82V49','#f8afe4',2);
+  dot(send,31,49,6,'#8587ac');dot(send,244,49,6,'#8587ac');
+  [58,221].forEach(x=>dot(send,x,49,5,'#ffb3da'));
+  box(send,87,32,105,34,'#343547');
+  wave(send,93,49,92,16,19,'#9bafff');
+  box(send,87,78,105,33,'#553852');
+  wave(send,93,94,92,13,29,'#ffc6eb');
+  const automix=art('auto-card');
+  [0,-116,44].forEach((angle,i)=>{
+    const x=65+i*75;
+    dot(automix,x,68,31,'#15141c');
+    const g=node(automix,'g',{transform:'translate('+x+' 68)'});
+    wire(g,'M-21.9 21.9a31 31 0 1 1 43.8 0','#333442',4.5);
+    wire(g,'M-21.9 21.9a31 31 0 1 1 43.8 0',colors[i+3],4.5).setAttribute('stroke-dasharray',(73+angle*.4)+' 200');
+    wire(g,'M0 -21V-10','#fff',3).setAttribute('transform','rotate('+(angle*.74)+')');
+    dot(g,0,45,2,colors[i+3]);
+  });
+  const spatial=art('spatial');
+  [1,.75,.5,.25].forEach(f=>node(spatial,'ellipse',{cx:140,cy:87,rx:103*f,ry:30*f,stroke:'#b6baff',opacity:.26}));
+  for(const [x,cy,y,r,i] of [[75,80,57,6,1],[129,97,37,11,3],[207,85,47,7,2],[169,77,55,4,0],[94,105,71,7,5]]) {
+    wire(spatial,'M'+x+' '+cy+'V'+y,colors[i],1.3,.7);
+    dot(spatial,x,cy,2,colors[i]);
+    dot(spatial,x,y,r*1.67,colors[i],.14);
+    dot(spatial,x,y,r,colors[i]);
+    dot(spatial,x-r*.24,y-r*.36,r*.32,'white',.64);
+  }
+  const master=art('ab-card');
+  for(let i=0;i<4;i++)wire(master,'M25 '+(33+23*i)+'H255','#fff',1,.14);
+  ['#ffd173','#7bbdff'].forEach((color,i)=>{
+    let d='M25 108';
+    for(let x=0;x<=230;x+=2) {
+      const curve=101-57*Math.sin(Math.PI*x/239)**.57+9*Math.sin(x*.06+i)+10*Math.sin(x*.133+i)+6*Math.cos(x*.43+i*1.5)+3*Math.cos(.92*x);
+      d+='L'+(25+x)+' '+curve.toFixed(1);
+    }
+    node(master,'path',{d:d+'V109H25Z',fill:color,opacity:.08,stroke:'none'});
+    wire(master,d,color,1.65);
+  });
+  box(master,66,21,35,90,'#ffd174',.14,0);
+  const history=art('history-card');
+  for(let i=0;i<3;i++) {
+    const tone=colors[i],x=35+i*73;
+    box(history,x,31,64,76,tone,.12,7);
+    const g=node(history,'g',{class:'bank'});
+    for(let j=0;j<5;j++) {
+      const h=14+Math.round(34*Math.abs(Math.cos(i+j*.44)));
+      box(g,x+10+j*9,88-h,7,h,tone,.82,2);
+    }
+    box(history,x+10,95,20,3,tone,.5,1.5);
+  }
+  const channelsArt=art('listening-card');
+  [3,5,0,2].forEach((c,i)=>{
+    const cy=31+25*i;
+    box(channelsArt,30,cy-10,220,20,colors[c],.11);
+    dot(channelsArt,43,cy,4,colors[c]);
+    wave(channelsArt,57,cy,185,10,9*i,colors[c]);
+  });
+  const collabo=art('collab-card');
+  for(let x=34;x<254;x+=24)wire(collabo,'M'+x+' 26V110','#fff',1,.13);
+  box(collabo,33,42,144,24,'#4783d5',.65);
+  box(collabo,94,71,155,25,'#4acea5',.56);
+  wave(collabo,99,83,145,11,66,'#072d27');
+  wave(collabo,39,54,132,11,99,'#142043');
+  [0,1].forEach(i=>{
+    const g=node(collabo,'g',{transform:i ? 'translate(170 75)' : 'translate(69 22)'});
+    const color=i?'#80ffca':'#ff85b4';
+    const pointer=node(g,'g',{class:i?'pointer-2':'pointer-1'});
+    node(pointer,'path',{d:'M0 0L9 25 14 14 25 9Z',fill:color,stroke:'#fff8','stroke-width':1.4});
+    box(pointer,17,17,46,16,color,1,7);
+    box(pointer,24,24,22,2,'#262531',.8);
+  });
+
   // Timings are release data. Keep one scale across all gestures and both builds.
   function benchmark(lang) {
     const rows = [...document.querySelectorAll('[data-gesture]')];
@@ -115,7 +238,9 @@
     for (const row of rows) {
       const {before,after} = row.dataset;
       const change = Math.round((after/before-1)*100);
-      row.firstElementChild.dataset.change = compared ? (change > 0 ? '+' : '') + change + '%' : '';
+      const delta = Number(after) - Number(before);
+      const sign = delta > 0 ? '+' : '';
+      row.firstElementChild.dataset.change = compared ? sign + number.format(delta) + ' ms · ' + sign + change + '%' : '';
       row.querySelectorAll('p').forEach(p => p.remove());
       (compared ? [before,after] : [before]).forEach((value,i) => {
         const label = number.format(value) + ' ms';
@@ -158,7 +283,63 @@
     $('#aux-count').textContent = localFx.length * (cached ? 1 : inserts.length+1);
   });
 
-  // One carousel, one transport. Swiping away stops the mix and cancels autoplay.
+  // 120 peak bins per local split-*.mp3, scaled per file (amplitude ^ .67).
+  // Browsing the slides incurs no audio fetch or decoder startup.
+  const peaks = [
+    '5666b98defdbdb3cdc6bb9aceced75deeddcb8bbbbbbbaaacbbbaaaa43336766cbaefedfddedeeddccbdfdc5444bbddeeddbdbacccbbaaa888845321',
+    'b4498a8c4abb554f668549c4a476b9c6486a9c64b6444b44754442b43223b44954a74b685a6b6675b5375a7444b44763443b5934bb44749842a28110',
+    'eeb9877649cb997fea8869c7eecabbabb986ba5acdb97eeba96663aa7421da8986ab7bc98abccaa86ba4aacaa6fea987664eec98cfeba95c95aa7410',
+    '5656adb545996655678645565677dc878778afc767666997755887777555674555676798998898788777778887677788888877788887687875565531'
+  ];
+  let audition;
+  function stopStem() {
+    if (!audition) return;
+    const {button,sound} = audition;
+    audition = null;
+    sound.pause();
+    button.setAttribute('aria-pressed','false');
+    button.querySelector('use').setAttribute('href','#play');
+    button.style.removeProperty('--progress');
+  }
+  document.addEventListener('local-send-play',stopStem);
+  document.addEventListener('studio-demo-play',stopStem);
+  window.addEventListener('pagehide',stopStem);
+  document.addEventListener('visibilitychange',() => { if (document.hidden) stopStem(); });
+  hero.querySelectorAll('[data-preview]').forEach((button,i) => {
+    const d = [...peaks[i]].map((bin,x) => {
+      const height = 1+parseInt(bin,16)*1.3;
+      return 'M'+(3*x+1)+' '+(22-height).toFixed(1)+'v'+(height*2).toFixed(1);
+    }).join('');
+    node(button.querySelector('.stem-art'),'path',{d});
+    button.addEventListener('click',async () => {
+      const pressed = on(button);
+      stopStem();
+      if (pressed) return;
+      document.dispatchEvent(new Event('studio-demo-play'));
+      document.dispatchEvent(new Event('stem-preview-play'));
+      const sound = new Audio(button.dataset.preview);
+      audition = {button,sound};
+      $('.stem-error').hidden = true;
+      button.setAttribute('aria-pressed','true');
+      button.querySelector('use').setAttribute('href','#pause');
+      sound.onended = () => { if (audition?.sound === sound) stopStem(); };
+      sound.ontimeupdate = () => {
+        if (audition?.sound === sound && sound.duration > 0) {
+          button.style.setProperty('--progress',sound.currentTime / sound.duration);
+        }
+      };
+      try { await sound.play(); }
+      catch {
+        if (audition?.sound !== sound) return;
+        stopStem();
+        $('.stem-error').hidden = false;
+      }
+    });
+  });
+  document.querySelectorAll('a[href="#ara-panel"]').forEach(link => {
+    link.addEventListener('click',() => $('#ara').click());
+  });
+
   const picks = [...hero.querySelectorAll('.scene-picker button')];
   const actions = [...hero.querySelectorAll('.slide-action')];
   const panels = ['#headline > span','.slide-lines p','.scene-slide'].map(sel => hero.querySelectorAll(sel));
@@ -182,7 +363,7 @@
   }
   function select(next) {
     const goal = (next+picks.length)%picks.length;
-    if (index === 1 && goal !== 1 && on(player)) player.click();
+    if (index !== goal) stopStem();
     hero.style.setProperty('--direction',next < index ? '-24px' : '24px');
     index = goal;
     hero.dataset.slide = index;
@@ -191,22 +372,20 @@
       pick.setAttribute('aria-pressed',String(i===index));
       for (const panel of panels) panel[i].hidden = i !== index;
     });
-    player.hidden = index > 1;
-    actions.forEach((link,i) => link.hidden = i+2 !== index);
+    actions.forEach((link,i) => link.hidden = i !== index);
     schedule();
   }
   auto.addEventListener('click',() => {
-    if (!playing && on(player)) player.click();
+    stopStem();
     playing = !playing;
     schedule();
   });
   picks.forEach((pick,i) => pick.addEventListener('click',() => select(i)));
   $('#scene-next').addEventListener('click',() => select(index+1));
   $('#scene-prev').addEventListener('click',() => select(index-1));
-  player.addEventListener('click',() => { if (!index) select(1); });
   $('#open-freeze').addEventListener('click',() => {
     stop();
-    select(3);
+    select(picks.findIndex(button=>button.getAttribute('aria-controls')==='slide-aux'));
     hero.scrollIntoView();
     freeze.focus({preventScroll:true});
   });
@@ -226,7 +405,7 @@
   let contact, suppressUntil = 0;
   const viewport = $('.scene-viewport');
   viewport.addEventListener('pointerdown', e => {
-    contact = e.isPrimary && e.pointerType !== 'mouse' ? e : null;
+    contact = e.isPrimary && e.pointerType !== 'mouse' && !e.target.closest('.stage-demo') ? e : null;
   });
   viewport.addEventListener('pointercancel',() => contact = null);
   viewport.addEventListener('pointerup', e => {
@@ -253,6 +432,7 @@
         if (entry.target === hero) {
           hero.classList.toggle('in-view',entry.isIntersecting);
           visible = entry.isIntersecting;
+          if (!visible) stopStem();
           schedule();
         }
         else if (entry.isIntersecting) {
@@ -262,7 +442,7 @@
       }
     });
     observe.observe(hero);
-    document.querySelectorAll('.tour-card').forEach((link,i)=>link.style.setProperty('--delay',(i*74)+'ms'));
+    document.querySelectorAll('.tour-card').forEach((link,i)=>link.style.setProperty('--delay',(i%4*72)+'ms'));
     document.querySelectorAll('.tour-card,.block h2,.stage h2,.gallery,.speed-data').forEach(el => observe.observe(el));
   }
   const wrapper = $('.instrument');

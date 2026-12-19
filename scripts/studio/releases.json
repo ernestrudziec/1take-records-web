@@ -1,5 +1,32 @@
 [
   {
+    "version": "2.0.2",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "REC i tory bez grupy trafiają prosto na Master. Własną grupę wokali utworzysz przez ⌘G. Używana w starszym projekcie suma ALL VOX otworzy się jako zwykła, edytowalna grupa.",
+        "en": "REC and ungrouped tracks go straight to Master. Press ⌘G to make your own vocal group. Existing ALL VOX processing reopens as an ordinary editable group."
+      },
+      {
+        "pl": "Czerwony tor REC ma biały napis i kropkę, która miga podczas nagrywania. Obserwuj falę w aranżacji i ostatnie cztery sekundy nagrania w mikserze.",
+        "en": "The red REC track has a white label and a dot that blinks during recording. Follow the live waveform in the arrangement and the last four seconds in the mixer."
+      },
+      {
+        "pl": "Najedź na krawędź przeglądarki, racka, ścieżki, kanału miksera lub sekcji. Strzałki pokazują, w którą stronę możesz zmienić rozmiar.",
+        "en": "Hover over a browser, device panel, track, mixer channel or song section edge. Arrows show which way to resize it."
+      },
+      {
+        "pl": "Nowa ikona 1take Studio łączy symbol odtwarzania z wyciętą jedynką.",
+        "en": "A new 1take Studio icon combines a play symbol with a cut-out numeral one."
+      },
+      {
+        "pl": "Bezpłatny test tej wersji trwa 24 godziny od pierwszego uruchomienia. Nie wymaga karty i nie uruchamia płatnej subskrypcji.",
+        "en": "This build includes a free 24-hour trial starting at first launch. No card is required and no subscription starts automatically."
+      }
+    ]
+  },
+  {
     "version": "2.0.1",
     "channel": "Beta",
     "date": "2026-12-19",

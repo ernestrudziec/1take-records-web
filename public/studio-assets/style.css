@@ -180,11 +180,6 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font:24px var(--mono);color:#cac8c5}
 details[open] summary:after{content:"−";color:var(--hot)}
 details p{padding:0 24px 24px 0}
-.get{text-align:center;background:radial-gradient(ellipse at 50% 40%,#fe4d1f24,transparent 64%),#0f0f0f;padding:90px 5%;border-block:1px solid var(--line)}
-.get img{margin:0 auto 34px}
-.get h2 span{color:var(--hot);white-space:nowrap}
-.get p{max-width:610px;text-wrap:balance;margin:22px auto 28px;color:#cec9c6;font-size:17px}
-.get p.note{font-size:13px;max-width:680px;color:#aaa5a2;margin-bottom:0}
 footer{padding-block:34px;gap:28px;font-size:14px}
 footer .brand{margin-right:auto;font-size:18px}
 dialog{background:transparent;color:inherit;border:0;padding:0;max-width:98vw;max-height:98dvh;overflow:auto}
@@ -242,7 +237,6 @@ body:has(dialog[open]){overflow:hidden}
   footer{gap:10px;justify-content:space-between;flex-wrap:wrap;font-size:13px}
   footer .brand{font-size:16px}
   footer a[href="#guide"]{display:none}
-  .get{padding-block:58px}.get h2 span{display:block}
   dialog img{max-width:none;max-height:none;min-width:150vw;width:auto}
 }
 @media(max-width:354px){.views button{padding-inline:7px}.brand{font-size:16px}.wrap{width:94%}h2{font-size:36px}}

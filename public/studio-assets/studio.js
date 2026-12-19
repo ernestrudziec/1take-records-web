@@ -15,7 +15,20 @@
 
   const mixLevels = [[77,61,51,43,32,28,47,38,76],[94,55,49,35,33,23,36,29,74],[78,80,81,69,67,48,68,60,78]];
   const mixColors = ['#7abbff','#5b93ff','#659dff','#3edac9','#53ddc3','#f290cd','#b380ff','#ffa845','#ffffff'];
+  // Both snapshots share the same nine faders. The hero changes the view
+  // without interrupting an audio example the visitor is already playing.
+  const snapshot = $('.snapshot-faders');
+  mixColors.forEach((color,i) => {
+    const strip = document.createElement('span');
+    strip.style.setProperty('--color',color);
+    strip.innerHTML = '<i></i><b></b><small>0'+(i+1)+'</small>';
+    snapshot.append(strip);
+  });
   function demoMix(n) {
+    all('[data-scene-mix]').forEach((btn,i) => btn.setAttribute('aria-pressed',String(i===n)));
+    all('.snapshot-faders span').forEach((bar,i) => {
+      bar.style.setProperty('--level',mixLevels[n][i]+'%');
+    });
     all('[data-mix]').forEach((btn,i) => btn.setAttribute('aria-pressed',String(i===n)));
     all('.levels i').forEach((bar,i) => {
       bar.style.setProperty('--level',mixLevels[n][i]+'%');
@@ -23,6 +36,7 @@
     });
   }
   all('[data-mix]').forEach((btn,n)=>btn.addEventListener('click',()=>demoMix(n)));
+  all('[data-scene-mix]').forEach((btn,n)=>btn.addEventListener('click',()=>demoMix(n)));
   demoMix(0);
   const controls = all('[data-lang]');
   const labels = all('[data-pl]').map(node => ({node, en:node.textContent, pl:node.dataset.pl}));
@@ -32,7 +46,8 @@
   function setLanguage(next) {
     language = next === 'pl' ? 'pl' : 'en';
     document.documentElement.lang = language;
-    document.title = language === 'pl' ? '1take Studio — Wokale i beaty na Macu' : '1take Studio — Vocals and beats on Mac';
+    all('[data-service-page]').forEach(a => a.setAttribute('href', a.dataset.servicePage + '.html?lang=' + language));
+    document.title = language === 'pl' ? '1take Studio — Nagrywaj, produkuj i miksuj na Macu' : '1take Studio — Record, produce and mix on Mac';
     labels.forEach(label => { label.node.textContent = label[language]; });
     images.forEach(image => { image.node.alt = image[language]; });
     previews.forEach(img=>{ if (img.node.getAttribute('src')!==img[language]) img.node.src=img[language]; });
@@ -413,6 +428,7 @@
     }
   }
   document.addEventListener('local-send-play',()=>stopAudio());
+  document.addEventListener('stem-preview-play',()=>stopAudio());
   async function playAudio(mode,restart=false) {
     document.dispatchEvent(new Event('studio-demo-play'));
     const pause=active?.mode===mode && !restart;
@@ -540,9 +556,13 @@
   window.addEventListener('pagehide',()=>stopAudio(true));
 
   // Stereo stage projection. Rotate points and the floor grid around the same vertical axis.
-  const orbit=$('#orbit');
-  const angle=$('#angle');
+  const stages = [$('#orbit'),$('#preview-orbit')];
   function drawStage(){
+    stages.forEach(renderStage);
+  }
+  function renderStage(orbit){
+    if (!orbit.clientWidth) return;
+    const angle = orbit.parentElement.querySelector('input');
     const frame=canvas(orbit);
     if (!frame)return;
     const {ctx,width:w,height:h}=frame;
@@ -598,28 +618,38 @@
       ctx.textAlign='center';
       const half=ctx.measureText(title).width/2+4;
       const x=Math.min(w-half,Math.max(half,pos.x));
-      let y=pos.y-radius-9;
-      while(y>size+20&&labels.some(label=>Math.abs(label.y-y)<size+5&&Math.abs(label.x-x)<half+label.half))y-=size+6;
-      labels.push({title,half,x,y:Math.max(size+1,y)});
+      // A low viewport can leave no room above two overlapping voices.
+      // Try below the orb if the earlier labels already occupy its top edge.
+      const collides=y=>labels.some(label=>Math.abs(label.y-y)<size+5&&Math.abs(label.x-x)<half+label.half);
+      let y=Math.max(size+1,pos.y-radius-9);
+      while(y>size+20 && collides(y))y-=size+6;
+      if(collides(y)){
+        y=pos.y+radius+size+4;
+        while(y<h-size-8 && collides(y))y+=size+6;
+      }
+      labels.push({title,half,x,y});
     }
     for(const label of labels){
       ctx.shadowColor='#080812';ctx.shadowBlur=6;ctx.fillStyle='#f8f6ff';
       ctx.fillText(label.title,label.x,label.y);
     }
-    $('output[for="angle"]').textContent=angle.value+'°';
+    orbit.parentElement.querySelector('output').textContent=angle.value+'°';
   }
-  let drag;
-  orbit.addEventListener('pointerdown',e=>{
-    drag={x:e.clientX,start:Number(angle.value)};
-    orbit.setPointerCapture(e.pointerId);
+  stages.forEach(orbit => {
+    const angle = orbit.parentElement.querySelector('input');
+    let drag;
+    orbit.addEventListener('pointerdown',e=>{
+      drag={x:e.clientX,start:Number(angle.value)};
+      orbit.setPointerCapture(e.pointerId);
+    });
+    orbit.addEventListener('pointermove',e=>{
+      if(!drag||!orbit.hasPointerCapture(e.pointerId))return;
+      angle.value=String(drag.start+(e.clientX-drag.x)*154/orbit.clientWidth);
+      renderStage(orbit);
+    });
+    orbit.addEventListener('lostpointercapture',()=>{drag=null});
+    angle.addEventListener('input',()=>renderStage(orbit));
   });
-  orbit.addEventListener('pointermove',e=>{
-    if(!drag||!orbit.hasPointerCapture(e.pointerId))return;
-    angle.value=String(drag.start+(e.clientX-drag.x)*154/orbit.clientWidth);
-    drawStage();
-  });
-  orbit.addEventListener('lostpointercapture',()=>{drag=null});
-  angle.addEventListener('input',drawStage);
 
   const menu=$('#nav-toggle');
   function toggleNav(open){
@@ -699,13 +729,13 @@
   if ('ResizeObserver' in window) {
     const observer = new ResizeObserver(items => {
       for (const {target} of items) {
-        if(target===orbit)drawStage();
+        if(stages.includes(target))renderStage(target);
         else if(target===fxCanvas)drawFX();
         else if(target===instrument)drawTracks();
         else drawAlignment();
       }
     });
-    [orbit,fxCanvas,instrument,$('#alignment')].forEach(node=>observer.observe(node));
+    [...stages,fxCanvas,instrument,$('#alignment')].forEach(node=>observer.observe(node));
   } else {
     window.addEventListener('resize',()=>{drawTracks();drawFX();drawAlignment();drawStage()});
   }
