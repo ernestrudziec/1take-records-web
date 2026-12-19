@@ -1,5 +1,36 @@
 [
   {
+    "version": "2.0",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "Przełącz sposób edycji między pięcioma narzędziami a pojedynczą strzałką. Klawisze 1–5 wybierają obiekt, zakres, nożyczki, klejenie i gumkę. Ustaw przyciąganie, kontrast i gęstość siatki.",
+        "en": "Choose between five editing tools and a single pointer. Keys 1–5 select Object, Range, Split, Glue and Erase. Adjust snapping, grid contrast and detail."
+      },
+      {
+        "pl": "Na Masterze dodaj własny łańcuch i sprawdź głośność. Porównaj miks z własnym plikiem w wybranych pasmach. Linki do serwisów muzycznych służą do osobnego odsłuchu.",
+        "en": "Add a Master chain and monitor loudness. Compare your mix with a local reference file in selected bands. Music service links open separate players for listening."
+      },
+      {
+        "pl": "Połącz ścieżki z AUX i dodaj osobne efekty za wspólnym łańcuchem. Grupuj, kopiuj, przenoś i zapisuj wtyczki. Wypróbuj nowe presety i monofoniczny bas w Utility.",
+        "en": "Link tracks to an AUX and add individual effects after the shared chain. Group, copy, move and save inserts. Try new presets and Bass Mono in Utility."
+      },
+      {
+        "pl": "ALL VOX przewija się ze ścieżkami. Twórz foldery skrótem ⇧⌘G, odsłuchuj podejścia przy nazwach ścieżek i nagraj wybrany tor jako nowe podejście przez Resample.",
+        "en": "ALL VOX scrolls with the tracks. Create a folder with ⇧⌘G, audition takes in track headers and resample a source to a new take."
+      },
+      {
+        "pl": "Odsłuchuj pobrane sample z folderu Splice, przeciągaj je do aranżacji i edytuj nuty w nowym Piano Roll. Syntezator Luma ma 16 brzmień startowych.",
+        "en": "Preview samples from your local Splice folder, drag them into the arrangement and edit notes in the updated Piano Roll. The Luma synth includes 16 starting sounds."
+      },
+      {
+        "pl": "Zmieniaj nazwy i przenoś zamknięte projekty z biblioteki do Kosza. Przenieś ustawienia przez plik, wybierz widoczne kontrolki i otwieraj Collabo z lewego panelu.",
+        "en": "Rename songs and move closed library projects to the Trash. Transfer preferences via file, choose visible controls and open Collabo from the sidebar."
+      }
+    ]
+  },
+  {
     "version": "1.6",
     "channel": "Beta",
     "date": "2026-12-19",

@@ -244,6 +244,109 @@
     }
     return cache.get(index);
   }
+  // Two mixes of the existing Stars stems. Levels and spectral envelopes
+  // are for the unfiltered 48 kHz mixes (FFmpeg ebur128, sample peaks,
+  // and a 32768-sample Hann FFT summed into eighth octaves). The browser
+  // recreates the mix from those stems only after a listener presses Play.
+  function masterComparison() {
+    const play=$('#ab-play'), match=$('#ab-match');
+    if(!play)return;
+    const pair=all('.ab-pair button'), bands=all('.ab-zones button');
+    const inputs=[[.9,.5,.6,.5],[.84,.672,.588,1.33]];
+    const ranges=[[0,24000],[0,70],[70,180],[180,500],[500,2000],[2000,6000],[6000,24000]];
+    const delta=[2.9,8.5,8.47,.89,.2,1.21,1.62];
+    const curves=[
+      [-63,-59,-56,-51,-37,-39,-36,-31,-30,-33,-34,-36,-38,-39,-38,-38,-39,-41,-39,-41,-40,-43,-42,-40,-37,-31,-26,-31,-29,-33,-38,-36,-39,-35,-27,-32,-35,-37,-37,-37,-37,-32,-36,-45,-40,-47,-47,-49,-48,-48,-48,-43,-49,-46,-49,-49,-48,-47,-50,-49,-49,-49,-46,-44,-43,-43,-44,-46,-45,-46,-47,-49,-51,-53,-55,-57,-59,-80,-80,-80],
+      [-54,-50,-47,-42,-29,-31,-28,-23,-22,-24,-26,-27,-30,-31,-29,-30,-30,-32,-31,-32,-32,-35,-34,-33,-33,-30,-26,-31,-28,-33,-34,-33,-37,-33,-28,-32,-34,-37,-36,-37,-37,-32,-36,-44,-40,-46,-45,-47,-47,-47,-47,-43,-48,-46,-48,-48,-46,-46,-48,-47,-47,-47,-45,-43,-42,-43,-43,-44,-44,-44,-46,-47,-48,-50,-51,-52,-79,-80,-80]
+    ];
+    let selected=0, zone=0, session;
+    const position=hz=>Math.min(480,480*Math.log2(Math.max(25,hz)/25)*8/79);
+    function apply() {
+      const [lo,hi]=ranges[zone];
+      const trim=match.checked?-2.9:0;
+      const windowRect=$('#ab-window');
+      windowRect.setAttribute('x',position(lo));
+      windowRect.setAttribute('width',position(hi)-position(lo));
+      bands.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===zone)));
+      pair.forEach((button,i)=>{
+        const curve=i?$('#ab-b'):$('#ab-a');
+        button.setAttribute('aria-pressed',String(i===selected));
+        curve.style.opacity=i===selected?1:.4;
+        curve.setAttribute('d',curves[i].map((db,j)=>{
+          const y=Math.min(156,(-db-(i?trim:0)-16)*3.25);
+          return (j?'L':'M')+(480*j/79).toFixed(2)+' '+y.toFixed(2);
+        }).join(' '));
+      });
+      const d=delta[zone]+trim;
+      $('#ab-delta').textContent='B − A  '+(d>0?'+':'')+d.toFixed(1)+(zone?' dB':' LU');
+      if(!session?.voices)return;
+      const now=context.currentTime;
+      session.voices.forEach(({gain},i)=>{
+        gain.gain.setTargetAtTime(inputs[selected][i]*10**((selected?trim:0)/20),now,.012);
+      });
+      session.high.frequency.setTargetAtTime(Math.max(10,lo),now,.008);
+      session.low.frequency.setTargetAtTime(Math.min(context.sampleRate*.49,hi),now,.008);
+    }
+    function stop() {
+      if(!session)return;
+      const current=session;session=null;
+      if(current.voices){
+        current.out.gain.setTargetAtTime(0,context.currentTime,.008);
+        current.voices.forEach(({source})=>source.stop(context.currentTime+.05));
+        setTimeout(()=>current.out.disconnect(),120);
+      }
+      play.setAttribute('aria-pressed','false');
+      play.setAttribute('aria-busy','false');
+      play.querySelector('use').setAttribute('href','#play');
+      play.children[1].hidden=false;play.children[2].hidden=true;
+    }
+    async function start() {
+      if(session)return stop();
+      if(nativeAudio){$('#ab-unavailable').hidden=false;return;}
+      document.dispatchEvent(new Event('studio-demo-play'));
+      stopAudio();
+      const request=session={};
+      $('#ab-unavailable').hidden=true;
+      play.setAttribute('aria-pressed','true');
+      play.setAttribute('aria-busy','true');
+      play.querySelector('use').setAttribute('href','#pause');
+      play.children[1].hidden=true;play.children[2].hidden=false;
+      try{
+        context??=new (window.AudioContext||window.webkitAudioContext)();
+        await context.resume();
+        const files=await Promise.all([0,1,2,3].map(loadBuffer));
+        if(request!==session)return;
+        request.high=context.createBiquadFilter();request.high.type='highpass';
+        request.low=context.createBiquadFilter();request.low.type='lowpass';
+        request.high.Q.value=request.low.Q.value=-3;
+        request.out=context.createGain();request.out.gain.value=.78;
+        request.high.connect(request.low).connect(request.out).connect(context.destination);
+        const when=context.currentTime+.06;
+        request.voices=files.map(buffer=>{
+          const source=context.createBufferSource(), gain=context.createGain();
+          source.buffer=buffer;
+          source.connect(gain).connect(request.high);
+          source.start(when);
+          return {source,gain};
+        });
+        request.voices[0].source.onended=()=>{if(request===session)stop()};
+        play.setAttribute('aria-busy','false');
+        apply();
+      }catch{
+        if(request===session){stop();$('#ab-unavailable').hidden=false;}
+      }
+    }
+    pair.forEach((button,i)=>button.addEventListener('click',()=>{selected=i;apply()}));
+    bands.forEach((button,i)=>button.addEventListener('click',()=>{zone=i;apply()}));
+    match.addEventListener('change',apply);
+    play.addEventListener('click',start);
+    document.addEventListener('studio-demo-play',stop);
+    document.addEventListener('local-send-play',stop);
+    window.addEventListener('pagehide',stop);
+    apply();
+  }
+  masterComparison();
+
   // Each channel and the group are independent. All four stems start on
   // one Web Audio clock and loop over the same eight bars, even while muted.
   const strips=all('#strips .stem').map(element=>({

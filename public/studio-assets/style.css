@@ -665,3 +665,46 @@ h3{font-weight:600;line-height:1.12}
 }
 @media(max-width:410px){.views button{padding-inline:6px;font-size:11px}}
 @media(max-width:376px){.gallery-bar{padding-right:0}.gallery-bar #enlarge{display:none}}
+
+/* Master A/B uses the same local multi-track recording as the hero. */
+.ab-rack{
+  --ab-a:#71ead9;--ab-b:#fbb76d;--ab-edge:#ffffff1a;
+  background:radial-gradient(ellipse at 2% 2%,#233632,transparent 58%),linear-gradient(125deg,#181a1b,#121315);
+  border-radius:22px;border:1px solid #ffffff24;padding:clamp(16px,2.4vw,36px);
+  display:grid;gap:16px;box-shadow:0 22px 75px #0007;min-width:0;
+}
+.ab-head,.ab-foot,.ab-pair button,.ab-foot label,#ab-play{display:flex;align-items:center;gap:10px}
+.ab-head,.ab-foot{justify-content:space-between}
+.ab-head,.ab-plot div,.ab-zones button,.ab-pair button span:last-child,.ab-foot output{font:500 12px var(--mono)}
+.ab-head{color:#c3c6c6}.ab-head b{color:#667373}
+.ab-pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ab-pair button{--tone:var(--ab-a);font-size:14px;border:1px solid var(--ab-edge);border-radius:11px;padding:12px;background:#07080991}
+.ab-pair button:last-child{--tone:var(--ab-b)}
+.ab-pair button[aria-pressed=true]{border-color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,#111)}
+.ab-pair button strong{color:var(--tone);font-weight:700;font-size:18px}
+.ab-pair button span:last-child{margin-left:auto;font-size:16px;font-variant-numeric:tabular-nums;color:var(--tone)}
+.ab-plot{background:#090c0d;border:1px solid var(--ab-edge);border-radius:10px;padding:8px}
+.ab-plot svg{display:block;width:100%;height:clamp(130px,13vw,186px)}
+.ab-plot rect,.ab-trace{stroke:none}
+.ab-trace{transition:opacity .2s ease;stroke-width:2;vector-effect:non-scaling-stroke}
+#ab-a{stroke:var(--ab-a)}#ab-b{stroke:var(--ab-b)}
+.ab-plot div{color:#98a3a2;display:grid;grid-template-columns:23% 34% 34% auto auto;font-size:10px}
+.ab-plot span:last-child{text-align:right}
+.ab-zones{display:flex;gap:4px;flex-wrap:wrap}
+.ab-zones button{flex:1 0 auto;padding:10px 6px;border-radius:6px;color:#ccc;background:#ffffff0c;white-space:nowrap}
+.ab-zones button[aria-pressed=true]{color:#111;background:#e6eeed}
+.ab-foot{font-size:13px;flex-wrap:wrap}.ab-foot label{cursor:pointer;gap:5px}
+.ab-foot input{accent-color:var(--ab-a);width:16px;height:16px}
+#ab-play{padding:10px 15px;border-radius:24px;color:#0b0e0e;background:var(--ab-a);font-weight:620}
+#ab-play svg{width:15px;height:15px;fill:currentColor}
+#ab-play[aria-busy=true]{cursor:progress;opacity:.7}
+.ab-rack button:hover{filter:brightness(1.22)}
+.local-send .ab-rack p:not(.eyebrow){font-size:12px;color:#a7afad;margin-top:0}
+@media(max-width:480px){
+  .ab-pair button{font-size:12px;padding:9px;gap:5px}
+  .ab-pair button span:last-child{font-size:13px}
+  .ab-zones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ab-zones button{padding:9px 2px;font-size:11px}
+  .ab-zones button:first-child{grid-column:span 2}
+  .ab-foot output{flex-basis:100%}
+}
