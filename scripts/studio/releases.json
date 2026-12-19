@@ -1,5 +1,28 @@
 [
   {
+    "version": "2.0.1",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "Przewijaj aranżację i zmieniaj powiększenie płynniej. Program ponownie wykorzystuje nagłówki ścieżek, warstwy klipów i etykiety, kiedy ich zawartość się nie zmienia.",
+        "en": "Scroll and zoom through arrangements more smoothly. Studio reuses track headers, clip layers and labels when their content stays the same."
+      },
+      {
+        "pl": "Zamroź AUX osobno dla każdego podpiętego głosu. Nadal możesz zmieniać efekty za AUX-em, automatykę i wysyłki. Efekty sterowane zewnętrznym sidechainem pozostają aktywne.",
+        "en": "Freeze the shared AUX separately for each linked voice. Keep editing local inserts, automation and sends. Externally sidechained effects stay live."
+      },
+      {
+        "pl": "W łańcuchach stereo VST3 i efektów wbudowanych pomiar poziomu wymaga mniej dodatkowych modułów. Zmiany głośności, panoramy i wysyłek zachowują przygotowane wtyczki do kolejnego odtworzenia.",
+        "en": "Stereo VST3 and built-in chains use fewer extra units for metering. Volume, pan and send edits keep prepared plug-ins ready for the next playback."
+      },
+      {
+        "pl": "Przeglądarka wtyczek rzadziej przelicza listę podczas pracy suwakiem miksera, także w dużych bibliotekach.",
+        "en": "The browser does less work while you ride a mixer fader, even with a large plug-in collection."
+      }
+    ]
+  },
+  {
     "version": "2.0",
     "channel": "Beta",
     "date": "2026-12-19",

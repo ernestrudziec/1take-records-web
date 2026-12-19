@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive demo and explore Beat Lab, Stem Splitter and automation in Beta 2.0.">
-  <meta property="og:title" content="1take Studio · Beta 2.0">
-  <meta property="og:description" content="Start in Beat Lab. Record a vocal, split a sample into stems and automate the chorus in one Mac DAW.">
+  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive mix, explore Freeze AUX and see the performance results for Beta 2.0.1.">
+  <meta property="og:title" content="1take Studio · Beta 2.0.1">
+  <meta property="og:description" content="Mix eight vocal tracks with one shared chain. Hear the demo and see how Freeze AUX keeps your local effects live.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
@@ -50,10 +50,10 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="38" height="38" alt="">1take Studio</a>
     <nav id="primary">
       <a href="#overview" data-pl="Podgląd">Overview</a>
-      <a href="#effects" data-pl="Posłuchaj">Listen</a>
+      <a href="#performance" data-pl="Wydajność">Performance</a>
+      <a href="#master" data-pl="Odsłuch A/B">Listen A/B</a>
       <a href="#features" data-pl="Funkcje">Features</a>
       <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
-      <a href="#collabo">Collabo</a>
       <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     </nav>
     <div class="actions">
@@ -68,35 +68,61 @@
     <div class="scroll-progress"></div>
   </header>
   <main id="main">
-    <section class="hero" aria-labelledby="headline">
+    <section class="hero" id="showcase" aria-label="1take Studio" aria-roledescription="carousel" data-slide="0">
       <div class="sound-field" aria-hidden="true">
-        <svg viewBox="0 0 1600 850" preserveAspectRatio="none" focusable="false">
+        <svg viewBox="0 0 1600 600" preserveAspectRatio="none" focusable="false">
           <defs>
             <linearGradient id="timbre">
-              <stop stop-color="#ff6a30"/>
-              <stop offset=".37" stop-color="#ff847f"/>
-              <stop offset=".66" stop-color="#bc6bff"/>
-              <stop offset="1" stop-color="#78c4ff"/>
+              <stop stop-color="#ff7036"/>
+              <stop offset=".18" stop-color="#ff8988"/>
+              <stop offset=".38" stop-color="#ca82ff"/>
+              <stop offset=".65" stop-color="#805dff"/>
+              <stop offset=".86" stop-color="#4893ff"/>
+              <stop offset="1" stop-color="#72f5ee"/>
             </linearGradient>
           </defs>
           <g class="ridges" stroke="url(#timbre)"></g>
         </svg>
       </div>
-      <div class="wrap hero-layout">
-        <div class="copy">
-          <a href="#changelog" class="release"><i></i><span data-pl="Beta 2.0 · Master + AUX">Beta 2.0 · Master + AUX</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <h1 id="headline"><span data-pl="Zrób beat.">Make a beat.</span><br><span data-pl="Dodaj głos.">Add vocals.</span></h1>
-          <p data-pl="Ułóż rytm we wbudowanym Beat Lab, nagraj wokale i podbij refren automatyką. Wszystko w jednym projekcie w 1take Studio na Macu.">Sketch a groove in the built-in Beat Lab, stack your vocals and ride the levels into the chorus. One project in 1take Studio for Mac.</p>
-          <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Beta 2.0">Download Beta 2.0</span></a>
+      <div class="showcase-title wrap">
+        <a href="#changelog" class="release"><i></i><span data-pl="Beta 2.0.1 · Apple silicon">Beta 2.0.1 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <h1 id="headline" aria-live="off">
+          <span>1take <em>Studio</em></span>
+          <span hidden><b data-pl="Twój">Your</b> <em data-pl="wokal.">vocals.</em></span>
+          <span hidden>Beat <em>Lab.</em></span>
+          <span hidden>Freeze <em>AUX.</em></span>
+          <span hidden><b data-pl="Sesja">Collabo</b> <em data-pl="Collabo.">Session.</em></span>
+        </h1>
+        <div class="slide-lines">
+          <p data-pl="Nagraj wokale, stwórz beat i dopracuj miks. DAW na Maca od producenta dla producentów.">Track vocals, build beats and finish the mix. A Mac DAW made by a producer for producers.</p>
+          <p hidden data-pl="Włącz sam lead, dodaj duble i harmonie. Posłuchaj, jak z czterech ścieżek powstaje „Stars”.">Start with the lead. Bring in doubles and harmonies. Hear four tracks become “Stars”.</p>
+          <p hidden data-pl="Rozpisz rytm na 16 krokach. Dołóż bas i przenieś każdą partię na własną ścieżkę.">Build a 16-step groove, add a bass line and drop each part onto its own track.</p>
+          <p hidden data-pl="Osiem głosów. Na każdym osiem efektów AUX i jeden lokalny. Zamroź AUX i sprawdź wynik.">Eight vocals, each with eight AUX effects and one local insert. Freeze the AUX to see what stays live.</p>
+          <p hidden data-pl="Dwie osoby, dwa kursory. Wskaż konkretny takt w projekcie i połączcie odsłuch przez Connect.">Two people, two cursors. Point to a specific bar and sync playback through Connect.</p>
+        </div>
+        <div class="ctas">
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Beta 2.0.1">Download Beta 2.0.1</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
             </button>
+            <a class="slide-action" hidden href="/features/beat-lab?lang=en"><span data-pl="Ułóż rytm">Try the pads</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="slide-action" hidden href="#performance"><span data-pl="Wydajność">Performance</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="slide-action" hidden href="#collabo"><span data-pl="Połącz sesję">Connect a session</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
-          <a href="#alpha" class="requirements" data-pl="macOS 13+  ·  Apple silicon  ·  Instalator bez podpisu">macOS 13+  ·  Apple silicon  ·  Unsigned installer</a>
+          <a href="#alpha" class="requirements" data-pl="macOS 13+  ·  Instalator bez podpisu">macOS 13+  ·  Unsigned installer</a>
         </div>
-        <div class="instrument" aria-label="Stars · 126 BPM">
+      <div class="stage-shell">
+        <div class="scene-viewport">
+          <div class="scene-slide" id="slide-studio">
+            <button type="button" class="notebook zoom">
+              <span class="display-lid"><img src="/studio-assets/studio.png" width="3024" height="1956" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"><i></i></span>
+              <span class="enlarge-hint" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+              <span class="display-base" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="scene-slide" id="slide-vocal" hidden>
+            <div class="instrument" aria-label="Stars · 126 BPM">
           <div class="console-depth">
             <div class="session-label" aria-hidden="true"><i></i> STARS <span>126 BPM</span> <b>4/4</b></div>
             <div class="layer-ruler" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>7</span></div>
@@ -146,6 +172,88 @@
             <a class="vocal-credit" href="https://freesound.org/people/Ehved/sounds/726747/" target="_blank" rel="noopener noreferrer" data-pl="Wokal · Ehved ↗">Vocal · Ehved ↗</a>
           </div>
           <p id="song-status" class="media-status" role="status"></p>
+        </div>
+          </div>
+          <div class="scene-slide" id="slide-beat" hidden>
+            <button type="button" class="beat-screen zoom">
+              <img src="/studio-assets/guide-beat-lab.png" data-src-pl="/studio-assets/guide-beat-lab-pl.png" loading="lazy" alt="Beat Lab · 16-step sequencer" data-alt="Beat Lab · sekwencer 16-krokowy">
+              <span class="enlarge-hint" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+            </button>
+            <div class="beat-keyboard" aria-hidden="true"><div class="step-lights"></div></div>
+          </div>
+          <div class="scene-slide" id="slide-aux" hidden>
+            <div class="freeze-graph">
+              <div class="aux-head">
+                <span>LEAD&nbsp; <b>× 8</b></span>
+                <span>AUX&nbsp; × 8</span>
+                <span data-pl="Lokalne FX">Local FX</span>
+              </div>
+              <div class="aux-traces" aria-hidden="true"></div>
+              <div class="aux-foot">
+                <button id="freeze-switch" type="button" aria-pressed="false">
+                  <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9 4l3 3 3-3M9 20l3-3 3 3M5 11l2-4-2-2M19 11l-2-4 2-2M5 13l2 4-2 2M19 13l-2 4 2 2"/></svg>
+                  <span data-pl="Zamroź AUX">Freeze AUX</span><span hidden data-pl="Odmroź AUX">Unfreeze AUX</span>
+                </button>
+                <div><small data-pl="Aktywne instancje">Active instances</small><strong id="aux-count" aria-live="polite">72</strong></div>
+              </div>
+            </div>
+          </div>
+          <div class="scene-slide" id="slide-connect" hidden>
+            <button type="button" class="connect-screen zoom">
+              <img src="/studio-assets/collabo-room-en.png" data-src-pl="/studio-assets/collabo-room-pl.png" loading="lazy" alt="Collabo · shared pointers" data-alt="Collabo · wspólne kursory">
+              <span class="enlarge-hint" aria-hidden="true"><svg><use href="#expand"/></svg></span>
+            </button>
+          </div>
+        </div>
+        <button class="scene-step" id="scene-prev" type="button" aria-label="Previous · Poprzedni"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button class="scene-step" id="scene-next" type="button" aria-label="Next · Następny"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
+      </div>
+      <div class="scene-rail">
+        <div class="scene-picker" role="group" aria-label="Slides · Slajdy">
+          <button type="button" aria-pressed="true" aria-controls="slide-studio"><span>Studio</span></button>
+          <button type="button" aria-pressed="false" aria-controls="slide-vocal"><span data-pl="Wokal">Vocals</span></button>
+          <button type="button" aria-pressed="false" aria-controls="slide-beat"><span>Beat Lab</span></button>
+          <button type="button" aria-pressed="false" aria-controls="slide-aux"><span>AUX</span></button>
+          <button type="button" aria-pressed="false" aria-controls="slide-connect"><span>Collabo</span></button>
+        </div>
+        <button id="scene-auto" type="button" aria-pressed="false" aria-label="Auto slide · Automatyczne przewijanie"><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+    </section>
+    <section id="performance" aria-labelledby="speed-title">
+      <div class="wrap speed-inner">
+        <div class="speed-intro">
+          <p class="eyebrow"><i></i><span data-pl="Wydajność na Macu">Mac performance</span></p>
+          <h2 id="speed-title"><span data-pl="1 152 klipy.">1,152 clips.</span> <em data-pl="Jeden gest.">One gesture.</em></h2>
+          <p data-pl="Chcemy stworzyć najwydajniejszy DAW na Maca. W tej becie mierzymy czas reakcji aranżacji i miksera podczas odtwarzania 24 ścieżek.">Our goal is to build the most efficient DAW on Mac. For this beta we timed the arrangement and mixer while playing 24 tracks.</p>
+        </div>
+        <div class="speed-data">
+          <div class="speed-key"><span data-pl="Czas aktualizacji">Layout time</span><span>2.0</span><span hidden>2.0.1</span></div>
+          <div data-gesture="scroll" data-before="14.82" data-after="13.16"><div data-pl="Przewijanie w pionie">Vertical scroll</div></div>
+          <div data-gesture="zoom" data-before="10.84" data-after="9.11"><div data-pl="Przybliżanie">Zoom</div></div>
+          <div data-gesture="pan" data-before="10.83" data-after="9.33"><div data-pl="Przesuwanie osi czasu">Timeline pan</div></div>
+          <div data-gesture="fader" data-before="14.92" data-after="11.16"><div data-pl="Suwak miksera">Mixer fader</div></div>
+          <details>
+            <summary data-pl="Jak testowaliśmy">How we tested</summary>
+            <p data-pl="Każda wersja działała na tym samym Macu z układem Apple M2 Pro i systemem macOS 26.5.2. Projekt testowy 48 kHz zawierał 24 ścieżki po 48 klipów z syntetycznym audio, bez efektów, z wyciszoną sumą. Widok miał 2780 × 1620 px. Po rozgrzewce zmierzyliśmy 36 aktualizacji na gest. Wykres przedstawia medianę z median trzech przebiegów, od zmiany widoku do zatwierdzenia układu. Niższa wartość oznacza szybszą reakcję interfejsu. Wynik nie określa liczby klatek na sekundę ani limitu wtyczek.">Both builds ran on the same Mac (Apple M2 Pro, macOS 26.5.2) with 24 tracks of 48 synthetic clips each at 48 kHz, no effects, a muted Master and a 2780 × 1620 px viewport. We timed 36 updates per gesture after warm-up. Bars show the median of three run medians from input update to layout commit. Lower is faster. This measures layout time only. Frame rate and plug-in capacity vary by session.</p>
+            <p data-pl="Najwolniejsze gesty nadal wymagają pracy. Przy przewijaniu w pionie 95. percentyl czasu aktualizacji wzrósł z 23,85 do 25,16 ms. Przy zoomie spadł z 13,99 do 11,35 ms. Czas odświeżenia podczas samego odtwarzania wzrósł z 0,29 do 0,71 ms (mediana).">There is still work to do on the slowest updates. For vertical scrolling the 95th percentile rose from 23.85 to 25.16 ms. For zoom it fell from 13.99 to 11.35 ms. Median update time during playback without gestures rose from 0.29 to 0.71 ms.</p>
+          </details>
+        </div>
+      </div>
+      <div class="wrap speed-tips">
+        <div class="instance-test">
+          <span>72 → 8</span>
+          <h3 data-pl="Aktywne wtyczki po Freeze AUX">Active inserts with Freeze AUX</h3>
+          <p data-pl="W teście każdy z ośmiu torów miał osiem instancji Utility na AUX-ie i jedną lokalną. Freeze AUX zapisał osiem plików 32-bitowych. W czasie rzeczywistym działało już tylko osiem lokalnych wtyczek.">Our test used eight tracks, each with eight shared Utility inserts and one local Utility. Freeze AUX cached eight 32-bit files. Only the eight local inserts kept processing live audio.</p>
+          <button id="open-freeze" type="button"><span data-pl="Zobacz przykład">See an example</span><svg aria-hidden="true"><use href="#arrow"/></svg></button></div>
+        <div class="instance-test">
+          <span>32 VST3</span>
+          <h3 data-pl="16 ścieżek stereo przy 48 kHz">16 stereo tracks at 48 kHz</h3>
+          <p data-pl="W trzech krótkich próbach na wersji testowej silnika wszystkie 32 instancje ValhallaSupermassive przetwarzały sygnał. Po przesunięciu kursora oraz zmianach głośności i panoramy silnik użył ich ponownie. To przykład sesji, nie limit.">Across three short runs in a debug build, all 32 ValhallaSupermassive instances processed audio. The engine reused them after a seek and changes to gain and pan. Plug-in capacity varies by session.</p>
+        </div>
+        <div class="instance-test">
+          <span>OFF</span>
+          <h3 data-pl="Zostaw miejsce na nagranie">Make room to record</h3>
+          <p data-pl="Sprawdź obciążenie CPU i opóźnienie na karcie wtyczki. Przełącz nieużywane efekty na OFF. Ich ustawienia zostaną w sesji, a procesor przestanie przetwarzać ich dźwięk.">Check CPU load and latency on each insert card. Switch unused plug-ins to OFF to free their processing time. Their settings stay in the session for your next mix pass.</p>
         </div>
       </div>
     </section>
@@ -517,7 +625,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Beta 2.0</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 2.0.1</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -551,7 +659,7 @@
         <details>
           <summary data-pl="AUX, rack i gotowe łańcuchy">AUX links, racks and studio chains</summary>
           <ul>
-            <li data-pl="Podepnij jeden AUX do kilku leadów. Każdy głos przechodzi przez osobną instancję wtyczek ze wspólnymi ustawieniami. Dodaj własny efekt za AUX tylko na wybranym torze. Freeze oszczędza CPU, zapisując osobny wynik dla każdego głosu.">Link one AUX to several leads. Each voice runs its own processors with shared settings. Place individual effects after the AUX on just one lead. Freeze saves CPU by caching each voice separately.</li>
+            <li data-pl="Podepnij jeden AUX do kilku leadów. Każdy głos przechodzi przez osobną instancję wtyczek ze wspólnymi ustawieniami. Dodaj własny efekt za AUX tylko na wybranym torze. Zamroź sam AUX, by zapisać osobny plik 32-bitowy dla każdego głosu. Nadal możesz regulować głośność, wysyłki i własne efekty za AUX.">Link one AUX to several leads. Each voice runs its own processors with shared settings. Place individual effects after the AUX on just one lead. Freeze just the AUX to cache a separate 32-bit file for each voice. Faders, sends and local effects after the AUX stay live.</li>
             <li data-pl="Otwórz All Plugins, żeby wybrać kategorię lub utworzyć własną. W racku użyj ⌘C, ⌘X i ⌘V. Kliknij ×, żeby usunąć efekt. Zasilanie i bypass znajdziesz po lewej od nazwy. Wyłączony efekt szarzeje.">Choose or create a category in All Plugins. In the rack, use ⌘C, ⌘X and ⌘V or click × to remove an insert. Power and bypass sit beside the name. Powered-off inserts turn gray.</li>
             <li data-pl="Połącz wtyczki w grupę, żeby razem je przenosić, kopiować, wyłączać lub zapisywać. W edytorze wtyczki możesz zapisać, wczytać lub usunąć własny preset.">Group inserts to move, copy, disable or save them together. In the plug-in editor, save, load or delete your own presets.</li>
             <li data-pl="Wypróbuj jeden z 18 łańcuchów do wokalu, adlibów, perkusji, 808 i masteringu. Studio pokazuje brakujące wtyczki. Efekty wbudowane mają gotowe ustawienia, a zgodne zewnętrzne startują z ustawieniami producenta.">Try 18 chains for vocals, ad-libs, drums, 808s and mastering. Studio lists missing plug-ins. Built-in devices have tailored settings. Compatible third-party devices start at factory defaults.</li>
@@ -849,15 +957,27 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Beta 2.0 ↓">Download Beta 2.0 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 2.0.1 ↓">Download Beta 2.0.1 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="2.0" open>
+        <details data-version="2.0.1" open>
           <summary>
-            <span class="version-name">Beta 2.0<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 2.0.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Przewijaj aranżację i zmieniaj powiększenie płynniej. Program ponownie wykorzystuje nagłówki ścieżek, warstwy klipów i etykiety, kiedy ich zawartość się nie zmienia.">Scroll and zoom through arrangements more smoothly. Studio reuses track headers, clip layers and labels when their content stays the same.</li>
+            <li data-pl="Zamroź AUX osobno dla każdego podpiętego głosu. Nadal możesz zmieniać efekty za AUX-em, automatykę i wysyłki. Efekty sterowane zewnętrznym sidechainem pozostają aktywne.">Freeze the shared AUX separately for each linked voice. Keep editing local inserts, automation and sends. Externally sidechained effects stay live.</li>
+            <li data-pl="W łańcuchach stereo VST3 i efektów wbudowanych pomiar poziomu wymaga mniej dodatkowych modułów. Zmiany głośności, panoramy i wysyłek zachowują przygotowane wtyczki do kolejnego odtworzenia.">Stereo VST3 and built-in chains use fewer extra units for metering. Volume, pan and send edits keep prepared plug-ins ready for the next playback.</li>
+            <li data-pl="Przeglądarka wtyczek rzadziej przelicza listę podczas pracy suwakiem miksera, także w dużych bibliotekach.">The browser does less work while you ride a mixer fader, even with a large plug-in collection.</li>
+          </ul>
+        </details>
+        <details data-version="2.0">
+          <summary>
+            <span class="version-name">Beta 2.0</span>
             <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
           </summary>
           <ul>
@@ -996,7 +1116,7 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 2.0 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 2.0 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 2.0.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 2.0.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno. Po zapisaniu pierwszego etapu użyj polecenia ARA Stack → Dodaj kolejny etap ARA.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately. Once you apply the first edit, choose ARA Stack → Add next ARA stage.</p></details>
@@ -1010,9 +1130,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Beta 2.0</span></h2>
-      <p data-pl="Wersja 2.0 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 2.0 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Beta 2.0.1</span></h2>
+      <p data-pl="Wersja 2.0.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 2.0.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -1020,7 +1140,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Beta-2.0.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-2.0.1.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
