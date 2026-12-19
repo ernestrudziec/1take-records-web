@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.4",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "W ciemnym oknie wtyczki masz zasilanie, bypass, wybór sidechainu i pomiar wejścia i wyjścia. Widok w racku zapamiętuje miniaturę po otwarciu zgodnego edytora.",
+        "en": "The dark plug-in window brings power, bypass, sidechain routing and input and output levels together. The rack remembers a thumbnail after a compatible editor opens."
+      },
+      {
+        "pl": "Przeciągnij wtyczkę z biblioteki między inserty. Chwyć jej nagłówek, aby zmienić kolejność. Zaznacz sąsiadujące efekty i wybierz lokalną wysyłkę, aby domieszać je równolegle.",
+        "en": "Drop a plug-in from the browser between inserts or grab its header to reorder. Select adjacent effects and create a Local Send to blend them in parallel."
+      },
+      {
+        "pl": "Porównaj poziomy RMS i szczyty przed i po efekcie. Dopasuj poziom wejściowy z zapasem na transjenty.",
+        "en": "Compare RMS and peak levels before and after processing. Trim the input to a reference level with room for transients."
+      },
+      {
+        "pl": "Wybierz dwie ścieżki lub grupy i porównaj częstotliwości w stereo, w środku i po bokach. Analizuj cały utwór lub zaznaczony czas.",
+        "en": "Compare two tracks or groups in Stereo, Mid and Side. Inspect simultaneous energy across the song or in a time selection."
+      },
+      {
+        "pl": "Ustaw tonację projektu, synchronizuj zgodne wtyczki wokalne i przelicz tempo na czasy pogłosu, echa i kompresji. Bezpośrednie sterowanie zależy od parametrów udostępnionych przez wtyczkę.",
+        "en": "Set the project key, sync compatible vocal tuners and convert project tempo into reverb, delay and compressor times. Direct control depends on the parameters each plug-in exposes."
+      },
+      {
+        "pl": "Kliknij przycisk W na pasku, aby nagrać zmiany głośności, balansu lub szerokości stereo. Dopasuj widok siatki, znajdź skrót po opisie i przypisz własną kombinację.",
+        "en": "Click the W button in the top bar to record volume, balance or stereo width moves. Customize the grid, look up shortcuts by description and assign your own keys."
+      }
+    ]
+  },
+  {
     "version": "1.3",
     "channel": "Beta",
     "date": "2026-12-19",

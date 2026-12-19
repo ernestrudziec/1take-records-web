@@ -84,7 +84,6 @@
     });
   });
 
-  $('.release').addEventListener('click', () => chooseTab($('#ara')));
   const dialog = $('#lightbox');
   const image = $('#lightbox img');
   function openImage(img) {
@@ -302,7 +301,9 @@
       meter.bar.style.transform='scaleY('+level+')';
     }
   }
+  document.addEventListener('local-send-play',()=>stopAudio());
   async function playAudio(mode,restart=false) {
+    document.dispatchEvent(new Event('studio-demo-play'));
     const pause=active?.mode===mode && !restart;
     if(active)stopAudio(restart);
     if(pause)return;
