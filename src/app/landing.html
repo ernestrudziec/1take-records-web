@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="1take Studio is a Mac DAW for recording vocals and mixing beats. Try the interactive stem mixer and download Alpha 1.2.2 for Apple silicon.">
-  <meta property="og:title" content="1take Studio · Alpha 1.2.2">
-  <meta property="og:description" content="Switch from solo vocal to layered harmonies to the full mix. Explore ARA clip editing in 1take Studio for Mac.">
+  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive demo and explore Beat Lab, Stem Splitter and automation in Beta 1.3.">
+  <meta property="og:title" content="1take Studio · Beta 1.3">
+  <meta property="og:description" content="Start in Beat Lab. Record a vocal, split a sample into stems and automate the chorus in one Mac DAW.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
@@ -16,7 +16,9 @@
   <title>1take Studio — Vocals and beats on Mac</title>
   <link rel="icon" type="image/png" href="/studio-assets/icon.png">
   <link rel="stylesheet" href="/studio-assets/style.css">
+  <link rel="stylesheet" href="/studio-assets/hero.css">
   <script defer src="/studio-assets/studio.js"></script>
+  <script defer src="/studio-assets/hero.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-pl="Przejdź do treści">Skip to content</a>
@@ -65,13 +67,26 @@
   </header>
   <main id="main">
     <section class="hero" aria-labelledby="headline">
+      <div class="sound-field" aria-hidden="true">
+        <svg viewBox="0 0 1600 850" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="timbre">
+              <stop stop-color="#ff6a30"/>
+              <stop offset=".37" stop-color="#ff847f"/>
+              <stop offset=".66" stop-color="#bc6bff"/>
+              <stop offset="1" stop-color="#78c4ff"/>
+            </linearGradient>
+          </defs>
+          <g class="ridges" stroke="url(#timbre)"></g>
+        </svg>
+      </div>
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#ara-panel" class="release"><i></i><span data-pl="Alpha 1.2.2 · Edytor ARA pod klipem">Alpha 1.2.2 · ARA below your clips</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          <h1 id="headline"><span data-pl="Twój beat.">Your beat.</span><br><span data-pl="Twój głos">Your voice</span><b>.</b></h1>
-          <p data-pl="Nagraj lead, dołóż duble i harmonie. Kliknij klip, żeby dopracować intonację w edytorze ARA pod aranżacją. Wszystko w jednym oknie na Macu.">Record a lead, stack doubles and harmonies, then click a clip to tune it in the ARA editor below your arrangement. All in one window on your Mac.</p>
+          <a href="#explore" class="release"><i></i><span data-pl="Beta 1.3 · Poznaj Beat Lab">Beta 1.3 · Discover Beat Lab</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <h1 id="headline"><span data-pl="Zrób beat.">Make a beat.</span><br><span data-pl="Dodaj głos.">Add vocals.</span></h1>
+          <p data-pl="Ułóż rytm we wbudowanym Beat Lab, nagraj wokale i podbij refren automatyką. Wszystko w jednym projekcie w 1take Studio na Macu.">Sketch a groove in the built-in Beat Lab, stack your vocals and ride the levels into the chorus. One project in 1take Studio for Mac.</p>
           <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Alpha 1.2.2">Download Alpha 1.2.2</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-1.3.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Beta 1.3">Download Beta 1.3</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
@@ -81,6 +96,7 @@
         </div>
         <div class="instrument" aria-label="Stars · 126 BPM">
           <div class="console-depth">
+            <div class="session-label" aria-hidden="true"><i></i> STARS <span>126 BPM</span> <b>4/4</b></div>
             <div class="layer-ruler" aria-hidden="true"><span>1</span><span>3</span><span>5</span><span>7</span></div>
 
             <button type="button" class="layer layer-0" aria-pressed="true" data-part="0">
@@ -114,20 +130,49 @@
             <div class="heads" aria-hidden="true"><i></i></div>
           </div>
           <div class="song-meta">
-            <span class="disc-info"><svg aria-hidden="true"><use href="#wave"/></svg>Stars <span>126 BPM</span></span>
+            <span class="disc-info"><svg aria-hidden="true"><use href="#wave"/></svg><span data-pl="Miks demo">Demo mix</span></span>
             <span data-pl="Klikaj ścieżki, żeby je wyciszyć">Tap a track to mute it</span>
             <output id="song-time" aria-live="off">00:00</output>
           </div>
           <div class="vocal-audition">
             <div class="vocal-modes" role="group" aria-label="Vocal mix · Miks wokalu">
-              <button type="button" data-voices="1" aria-pressed="false" data-pl="Sam lead">Solo lead</button>
-              <button type="button" data-voices="3" aria-pressed="false" data-pl="Wokale">Vocals only</button>
+              <button type="button" id="solo-beat" aria-pressed="false" data-pl="Beat">Beat</button>
+              <button type="button" data-voices="1" aria-pressed="false" data-pl="Lead">Lead</button>
+              <button type="button" data-voices="3" aria-pressed="false" data-pl="Wokale">Vocals</button>
               <button type="button" data-voices="4" aria-pressed="true" data-pl="Pełny miks">Full mix</button>
             </div>
             <a class="vocal-credit" href="https://freesound.org/people/Ehved/sounds/726747/" target="_blank" rel="noopener noreferrer" data-pl="Wokal · Ehved ↗">Vocal · Ehved ↗</a>
           </div>
           <p id="song-status" class="media-status" role="status"></p>
         </div>
+      </div>
+    </section>
+    <section id="explore" class="wrap" aria-labelledby="guides-title">
+      <div class="tour-head">
+        <h2 id="guides-title" data-pl="Od rytmu po refren.">From loop to hook.</h2>
+        <a href="#features"><span data-pl="Pełny spis funkcji">All features</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="guide-grid">
+        <a class="tour-card pads" href="/features/beat-lab?lang=en">
+          <span class="tour-art" aria-hidden="true"><svg viewBox="0 0 280 137" focusable="false"></svg></span>
+          <h3><span data-pl="Beat Lab">Beat Lab</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-pl="Ułóż rytm na 16 krokach. Dodaj bas z syntezatora i wstaw partie do aranżacji.">Program 16 steps. Dial in a synth bass and send each part to the arrangement.</p>
+        </a>
+        <a class="tour-card split-stems" href="/features/stem-splitter?lang=en">
+          <span class="tour-art" aria-hidden="true"><svg viewBox="0 0 280 137" focusable="false"></svg></span>
+          <h3><span data-pl="Stem Splitter">Stem Splitter</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-pl="Wyodrębnij wokal, perkusję i bas z nagrania na Macu. Oryginał zostaje w sesji.">Separate vocals, drums and bass on your Mac. Keep the original in your session.</p>
+        </a>
+        <a class="tour-card voices" href="/features/vocals?lang=en">
+          <span class="tour-art" aria-hidden="true"><svg viewBox="0 0 280 137" focusable="false"></svg></span>
+          <h3><span data-pl="Wokale">Vocals</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-pl="Nagraj lead, wybierz najlepsze podejście i dopasuj rytm dubli do głównego wokalu.">Record a lead, choose your best take and lock your doubles to the same timing.</p>
+        </a>
+        <a class="tour-card curves" href="/features/automation?lang=en">
+          <span class="tour-art" aria-hidden="true"><svg viewBox="0 0 280 137" focusable="false"></svg></span>
+          <h3><span data-pl="Automatyka">Automation</span><svg aria-hidden="true"><use href="#arrow"/></svg></h3>
+          <p data-pl="Podnieś poziom leada w zwrotce i poszerz harmonie w refrenie. Naciśnij ⇧A, żeby narysować krzywe.">Lift the verse and widen the harmonies in the chorus. Press ⇧A to draw the curves.</p>
+        </a>
       </div>
     </section>
     <section class="gallery wrap" id="overview" aria-label="1take Studio">
@@ -344,7 +389,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Alpha 1.2.2</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 1.3</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -363,6 +408,24 @@
             <li data-pl="Wybierz kanał mono z podłączonym mikrofonem. 1take zapamięta go dla tego urządzenia.">Pick the mono channel your mic is plugged into. 1take remembers it for that device.</li>
             <li data-pl="Sprawdź odsłuch dwoma krótkimi dźwiękami bez włączania mikrofonu.">Test the output with two short tones without activating the mic.</li>
             <li data-pl="Skalibruj opóźnienie nagrania dla wybranej pary urządzeń, kanału wejściowego, częstotliwości i bufora.">Calibrate recording offsets for each device pair, input channel, sample rate and buffer size.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Beat Lab w 1take Studio">Beat Lab inside 1take Studio</summary>
+          <ul>
+            <li data-pl="W menu Produkcja wybierz Beat Lab. Sekwencer ma 8 torów, 16 kroków i 6 wzorów rytmu na start.">Open Production → Beat Lab for eight lanes, 16 steps and six starter grooves.</li>
+            <li data-pl="Przeciągnij krok w pionie, żeby zmienić siłę uderzenia. Kliknij prawym, aby dodać powtórki. Wypełnij rozmieszcza uderzenia na torze.">Drag a step vertically for velocity, right-click for rolls or choose Fill to distribute hits across a lane.</li>
+            <li data-pl="Sampler odtwarza do 12 sekund mono. Analiza do 60 sekund klipu lub pliku podpowiada tempo, tonację i dominujący dźwięk.">Play up to 12 seconds of mono audio in the sampler. Estimate tempo, key and dominant note from up to 60 seconds of a clip or file.</li>
+            <li data-pl="Syntezator wavetable z regulacją kształtu fali, filtra, obwiedni i rozstrojenia. Wpisuj nuty z klawiatury ekranowej.">Shape a wavetable synth with detune, filter and envelope controls. Step-enter notes on the on-screen keyboard.</li>
+            <li data-pl="Zapisz w projekcie jeden edytowalny takt 4/4. Wstaw go jako WAV na kursorze albo wyślij partie na osobne tory perkusji, basu i melodii.">Save one editable 4/4 bar per project. Print a WAV at the cursor or split the parts into drum, bass and melody tracks.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Stem Splitter">Stem Splitter</summary>
+          <ul>
+            <li data-pl="Wybierz Plik → Stem Splitter lub kliknij prawym na ścieżce, klipie albo zaznaczeniu. Uzyskasz grupę 2, 3 lub 4 zsynchronizowanych ścieżek.">Open File → Stem Splitter or right-click a track, clip or selection. Get two, three or four aligned tracks in a new group.</li>
+            <li data-pl="Podział działa przed insertami. Oryginał zostaje w podejściach. Zmianę cofniesz przez ⌘Z.">Split the audio before inserts. Keep the original take and undo the split with ⌘Z.</li>
+            <li data-pl="Wbudowany algorytm działa lokalnie i może pozostawić przesłuchy. Opcjonalny Demucs 4 wymaga osobnej instalacji i może pobrać model przy pierwszym użyciu.">Built-in separation runs locally and can leave some bleed. Optional Demucs 4 requires a separate installation and may download its model on first use.</li>
           </ul>
         </details>
         <details>
@@ -392,11 +455,22 @@
         <details>
           <summary data-pl="Aranżacja i montaż">Arrangement &amp; editing</summary>
           <ul>
+            <li data-pl="Przeciągnij klip poniżej ostatniej ścieżki, aby zobaczyć podgląd nowego toru. Przytrzymaj ⌥, żeby skopiować klip.">Drag a clip below the last track to preview a new lane. Hold ⌥ to copy.</li>
+            <li data-pl="Przeciągnij krawędź z ⇧, żeby rozciągnąć klip. Przewijaj w pionie z ⌘⇧, żeby zmienić wysokość torów.">Shift-drag a clip edge to stretch it. Scroll vertically with ⌘⇧ to resize track heights.</li>
+            <li data-pl="Przeciągnij wartość dB w poziomie, aby zmienić głośność toru. Przytrzymaj ⇧, aby zwiększyć precyzję.">Drag a track’s dB value horizontally for volume and hold ⇧ for fine control.</li>
             <li data-pl="Wykrywanie stałego tempa w 4/4 i znaczniki sekcji">Tempo detection for steady 4/4 beats and section markers</li>
             <li data-pl="Cięcie, płynne przejścia i rozciąganie bez zmiany wysokości dźwięku">Clip splitting, crossfades and pitch-preserving time stretch</li>
             <li data-pl="Usuwanie ciszy i zmiana głośności pojedynczych słów">Silence removal and gain adjustments for individual words</li>
             <li data-pl="Piano Roll i import nut MIDI z kwantyzacją do szesnastek">Piano roll and MIDI note import with 16th-note quantization</li>
             <li data-pl="Renderowanie klipu, zaznaczenia lub całej ścieżki">Bounce a clip, selection or entire track</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Automatyka">Automation</summary>
+          <ul>
+            <li data-pl="⇧A pokazuje krzywe głośności, balansu i szerokości stereo na ścieżkach i grupach. W Ustawienia → Narzędzia wybierz nakładkę lub osobne pasy.">Press ⇧A for volume, balance and stereo width curves on tracks and groups. Pick overlays or separate lanes in Settings → Tools.</li>
+            <li data-pl="Kliknij, żeby dodać punkt. Przeciągnij z ⌘ poza siatką albo kliknij z ⌥, aby usunąć punkt.">Click to add a point. Hold ⌘ while dragging to ignore the grid or ⌥-click to remove the point.</li>
+            <li data-pl="Ukryte krzywe nadal działają. Menu krzywej pozwala pominąć automatykę toru, a fader reguluje poziom niezależnie.">Hidden curves keep playing. Bypass track automation from the curve menu and adjust the fader independently.</li>
           </ul>
         </details>
         <details>
@@ -416,6 +490,7 @@
             <li data-pl="14 wbudowanych efektów i 28 presetów, od EQ po pogłos">14 built-in effects and 28 presets, from EQ to reverb</li>
             <li data-pl="Przeciąganie wtyczek na ścieżki, grupy i powroty">Drag plug-ins onto tracks, groups and returns</li>
             <li data-pl="Wtyczki AU i VST3 pod ⌘F. Obsługa VST3 jest eksperymentalna.">Find AU and VST3 effects with ⌘F. VST3 support is experimental.</li>
+            <li data-pl="Miniatury VST3 powstają lokalnie z widoku edytora. Gdy wtyczka na to nie pozwala, zobaczysz gradient.">Local VST3 thumbnails show the editor when available and a gradient otherwise.</li>
             <li data-pl="Wspólne ustawienia łańcucha, osobne przetwarzanie głosów">Shared chain settings with separate processing for each voice</li>
             <li data-pl="Efekt na jednym słowie, np. delay na żywo lub wyrenderowany Tape Stop">Single-word effects such as live delay or a rendered Tape Stop</li>
           </ul>
@@ -432,6 +507,8 @@
         <details>
           <summary data-pl="Sesje i odsłuch miksu">Sessions &amp; mix review</summary>
           <ul>
+            <li data-pl="Po nieoczekiwanym zamknięciu przywróć sesję z kopii zapasowej. Dziennik diagnostyczny na Macu otworzysz z okna błędu.">After an unexpected exit, restore the session from a backup. Open the local diagnostic log from the error dialog.</li>
+            <li data-pl="W 1take Connect założysz konto bez zaproszenia. Każdy otwiera tę samą wersję miksu u siebie, a pokój synchronizuje transport, kursory i komentarze.">Join 1take Connect without an invite. Open the same mix locally on each device to share playback, cursors and comments.</li>
             <li data-pl="Historia miksów z nazwami wersji i wyrównaniem głośności przy porównaniu">Named versions and level-matched comparisons in Mix History</li>
             <li data-pl="Autozapis i ochrona wersji oznaczonych gwiazdką">Autosave and protection for starred versions</li>
             <li data-pl="Tekst utworu i notatki przypisane do czasu w Studio Desk">Timed lyrics and session notes in Studio Desk</li>
@@ -442,6 +519,8 @@
         <details>
           <summary data-pl="Układ i wydajność">Workspace &amp; performance</summary>
           <ul>
+            <li data-pl="W Ustawienia → Narzędzia włącz Tryb artysty do nagrywania bez racka, przeglądarki i powrotów. Narzędzia do beatów można też ukryć osobno.">Enable Artist mode in Settings → Tools to record with the rack, browser and returns hidden. You can also hide the beat tools separately.</li>
+            <li data-pl="Włącz lub wyłącz codzienne sprawdzanie wersji. Opcja Sprawdź teraz działa na żądanie. Pobieranie i instalacja są ręczne.">Choose daily update checks or Check Now. Download and install new versions manually.</li>
             <li data-pl="Profile pracy, motywy i własne skróty klawiaturowe">Workflow profiles, themes and custom keyboard shortcuts</li>
             <li data-pl="Szablony sesji i skrypty miksera w JavaScript">Session templates and JavaScript mixer scripts</li>
             <li data-pl="Zestawy widocznych kanałów i mikser na drugim ekranie">Channel visibility sets and a mixer for your second display</li>
@@ -480,7 +559,7 @@
     <h3 data-pl="Posłuchajcie miksu razem.">Listen to the mix together.</h3>
     <p data-pl="Otwórzcie ten sam plik na swoich urządzeniach. Connect synchronizuje odsłuch, a komentarze możecie dodać w dowolnym miejscu utworu. Nagranie zostaje u Was.">Open the same file on each device. Connect keeps playback in sync so you can leave comments at any point in the song. Audio stays on your devices.</p>
     <div><a class="btn primary" href="https://onetake-connect-oct9.onrender.com/"><span data-pl="Otwórz Connect">Open Connect</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
-      <small data-pl="Rejestracja na zaproszenie">Sign-up by invitation</small>
+      <small data-pl="Rejestracja bez kodu zaproszenia">Sign up without an invite code</small>
     </div>
   </div>
 </div>
@@ -510,6 +589,7 @@
             <div><dt data-pl="Chwyć i przenieś">Grab and move</dt><dd><kbd>1</kbd></dd></div>
             <div><dt data-pl="Zaznacz fragment">Select a range</dt><dd><kbd>2</kbd></dd></div>
             <div><dt data-pl="Nożyczki">Cut tool</dt><dd><kbd>5</kbd></dd></div>
+            <div><dt data-pl="Automatyka">Automation</dt><dd><kbd>⇧</kbd><kbd>A</kbd></dd></div>
             <div><dt data-pl="Pętla odtwarzania">Loop playback</dt><dd><kbd>⌘</kbd><kbd>L</kbd></dd></div>
             <div><dt data-pl="Zapisz utwór i okładkę">Save song and artwork</dt><dd><kbd>⌘</kbd><kbd>S</kbd></dd></div>
             <div><dt data-pl="Wyszukaj wtyczkę">Find a plug-in</dt><dd><kbd>⌘</kbd><kbd>F</kbd></dd></div>
@@ -528,15 +608,30 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Alpha 1.2.2 ↓">Download Alpha 1.2.2 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 1.3 ↓">Download Beta 1.3 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="1.2.2" open>
+        <details data-version="1.3" open>
           <summary>
-            <span class="version-name">Alpha 1.2.2<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 1.3<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Otwórz Beat Lab w menu Produkcja. Ułóż rytm, zagraj na syntezatorze lub samplerze, sprawdź BPM i tonację, a potem wstaw pętlę do aranżacji na jednym lub kilku torach.">Open Beat Lab in the Production menu. Sequence drums, play the synth or sampler, estimate tempo and key, then add a loop on one or several tracks.</li>
+            <li data-pl="Stem Splitter rozdziela plik, ścieżkę lub zaznaczenie na dwa, trzy lub cztery stemy. Oryginał zostaje w projekcie.">Stem Splitter separates a file, track or selection into two, three or four aligned stems and preserves the original.</li>
+            <li data-pl="Wciśnij ⇧A i narysuj zmiany głośności, balansu lub szerokości stereo na ścieżce albo w osobnym pasie.">Press ⇧A to draw volume, balance and stereo width changes directly over clips or in separate lanes.</li>
+            <li data-pl="Upuść klip pod ostatnim torem, aby utworzyć ścieżkę. Rozciągaj klipy z ⇧, zmieniaj wysokość torów przewijaniem z ⌘⇧ i przeciągaj głośność w poziomie. Górna linijka reaguje od razu po kliknięciu.">Drop a clip below the last track to create a track. Shift-drag clip edges to stretch, scroll with ⌘⇧ to resize tracks and drag volume horizontally. The top ruler now seeks on the first click.</li>
+            <li data-pl="Włącz tryb artysty do nagrań lub ukryj tylko narzędzia do beatów. Rack pokazuje miniatury obsługiwanych edytorów VST3.">Switch on Artist mode for recording or hide only the beat tools. The rack shows previews for supported VST3 editors.</li>
+            <li data-pl="Po nieoczekiwanym zamknięciu możesz odzyskać sesję z kopii. Okno błędu daje dostęp do lokalnego dziennika diagnostycznego.">Recover a session from a backup after an unexpected exit. The error dialog also provides access to the local diagnostic log.</li>
+            <li data-pl="Aplikacja sprawdza dostępność nowych wersji przy starcie. Możesz to wyłączyć w Ustawieniach → Narzędzia.">The app checks for updates at launch. You can turn this off in Settings → Tools.</li>
+          </ul>
+        </details>
+        <details data-version="1.2.2">
+          <summary>
+            <span class="version-name">Alpha 1.2.2</span>
             <time datetime="2026-12-18" data-pl="18 grudnia 2026">December 18, 2026</time>
           </summary>
           <ul>
@@ -604,7 +699,7 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Alpha 1.2.2 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Alpha 1.2.2 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 1.3 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 1.3 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately.</p></details>
@@ -618,9 +713,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Alpha 1.2.2</span></h2>
-      <p data-pl="Wersja 1.2.2 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.2.2 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Alpha-1.2.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Beta 1.3</span></h2>
+      <p data-pl="Wersja 1.3 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.3 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Beta-1.3.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -628,7 +723,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Alpha-1.2.2.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-1.3.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>

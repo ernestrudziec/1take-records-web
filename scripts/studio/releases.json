@@ -1,5 +1,40 @@
 [
   {
+    "version": "1.3",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "Otwórz Beat Lab w menu Produkcja. Ułóż rytm, zagraj na syntezatorze lub samplerze, sprawdź BPM i tonację, a potem wstaw pętlę do aranżacji na jednym lub kilku torach.",
+        "en": "Open Beat Lab in the Production menu. Sequence drums, play the synth or sampler, estimate tempo and key, then add a loop on one or several tracks."
+      },
+      {
+        "pl": "Stem Splitter rozdziela plik, ścieżkę lub zaznaczenie na dwa, trzy lub cztery stemy. Oryginał zostaje w projekcie.",
+        "en": "Stem Splitter separates a file, track or selection into two, three or four aligned stems and preserves the original."
+      },
+      {
+        "pl": "Wciśnij ⇧A i narysuj zmiany głośności, balansu lub szerokości stereo na ścieżce albo w osobnym pasie.",
+        "en": "Press ⇧A to draw volume, balance and stereo width changes directly over clips or in separate lanes."
+      },
+      {
+        "pl": "Upuść klip pod ostatnim torem, aby utworzyć ścieżkę. Rozciągaj klipy z ⇧, zmieniaj wysokość torów przewijaniem z ⌘⇧ i przeciągaj głośność w poziomie. Górna linijka reaguje od razu po kliknięciu.",
+        "en": "Drop a clip below the last track to create a track. Shift-drag clip edges to stretch, scroll with ⌘⇧ to resize tracks and drag volume horizontally. The top ruler now seeks on the first click."
+      },
+      {
+        "pl": "Włącz tryb artysty do nagrań lub ukryj tylko narzędzia do beatów. Rack pokazuje miniatury obsługiwanych edytorów VST3.",
+        "en": "Switch on Artist mode for recording or hide only the beat tools. The rack shows previews for supported VST3 editors."
+      },
+      {
+        "pl": "Po nieoczekiwanym zamknięciu możesz odzyskać sesję z kopii. Okno błędu daje dostęp do lokalnego dziennika diagnostycznego.",
+        "en": "Recover a session from a backup after an unexpected exit. The error dialog also provides access to the local diagnostic log."
+      },
+      {
+        "pl": "Aplikacja sprawdza dostępność nowych wersji przy starcie. Możesz to wyłączyć w Ustawieniach → Narzędzia.",
+        "en": "The app checks for updates at launch. You can turn this off in Settings → Tools."
+      }
+    ]
+  },
+  {
     "version": "1.2.2",
     "date": "2026-12-18",
     "changes": [

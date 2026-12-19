@@ -35,15 +35,17 @@ for (const [i, {version, date, changes}] of releases.entries()) {
 }
 
 const current = releases[0].version;
+const channel = releases[0].channel ?? 'Alpha';
+for (const entry of releases) requireValid(['Alpha','Beta'].includes(entry.channel ?? 'Alpha'), 'Invalid release channel.');
 if (!web) {
   const bundle = read('Resources/Info.plist').match(/<key>CFBundleShortVersionString<\/key>\s*<string>([^<]+)<\/string>/)?.[1];
   const expected = bundle?.replace(/^(\d+\.\d+)\.0$/, '$1');
   requireValid(expected === current, 'Add PL and EN notes for ' + expected + ' at the top of Landing/releases.json.');
 }
 
-const archive = '1take-Studio-Alpha-' + current + '.zip';
+const archive = '1take-Studio-' + channel + '-' + current + '.zip';
 for (const file of readdirSync(downloads)) {
-  const version = /^1take-Studio-Alpha-([\d.]+)\.zip$/.exec(file)?.[1];
+  const version = /^1take-Studio-(?:Alpha|Beta)-([\d.]+)\.zip$/.exec(file)?.[1];
   if (version) requireValid(releases.some(entry => entry.version === version), 'No release notes for ' + file);
 }
 if (web || process.argv.includes('--downloads')) {
@@ -61,7 +63,7 @@ function releaseHTML({version, date, changes}, i) {
   const badge = i === 0 ? '<span class="latest" data-pl="Najnowsza">Latest</span>' : '';
   return `        <details data-version="${version}"${i === 0 ? ' open' : ''}>
           <summary>
-            <span class="version-name">Alpha ${version}${badge}</span>
+            <span class="version-name">${releases[i].channel ?? 'Alpha'} ${version}${badge}</span>
             <time datetime="${date}" data-pl="${formatDate('pl-PL')}">${formatDate('en-US')}</time>
           </summary>
           <ul>
@@ -71,7 +73,7 @@ ${changes.map(({pl, en}) => `            <li data-pl="${escapeHTML(pl)}">${escap
 }
 
 const html = read(htmlPath);
-for (const [, version] of html.matchAll(/href="(?:\/downloads\/)?1take-Studio-Alpha-([\d.]+)\.zip/g)) {
+for (const [, version] of html.matchAll(/href="(?:\/downloads\/)?1take-Studio-(?:Alpha|Beta)-([\d.]+)\.zip/g)) {
   requireValid(releases.some(entry => entry.version === version), 'Download link has no release notes for ' + version);
 }
 const start = '<!-- changelog:start -->';
@@ -81,7 +83,11 @@ const tail = parts[1]?.split(end);
 requireValid(parts.length === 2 && tail?.length === 2, 'Missing or duplicate changelog markers in ' + htmlPath);
 // Only change the live release labels, never the older entries.
 function updateLabels(text) {
-  return text.replace(/(Alpha |1take-Studio-Alpha-|Wersja |Version )\d+\.\d+(?:\.\d+)?/g, (_, prefix) => prefix + current);
+  return text.replace(/(Alpha |Beta |1take-Studio-(?:Alpha|Beta)-|Wersja |Version )\d+\.\d+(?:\.\d+)?/g, (_, prefix) => {
+    const label = prefix.startsWith('1take-') ? '1take-Studio-' + channel + '-' :
+                  /^(Alpha|Beta) /.test(prefix) ? channel + ' ' : prefix;
+    return label + current;
+  });
 }
 const output = updateLabels(parts[0]) + start + '\n' + releases.map(releaseHTML).join('\n') +
   '\n      ' + end + updateLabels(tail[1]);

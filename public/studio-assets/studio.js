@@ -7,6 +7,11 @@
   }
   const $ = (selector) => document.querySelector(selector);
   const all = (selector) => Array.from(document.querySelectorAll(selector));
+  if (location.protocol === 'file:') {
+    all('a[href="/"],a[href="/#report"]').forEach(link => {
+      link.href = 'https://onetake-connect-oct9.onrender.com' + link.getAttribute('href');
+    });
+  }
 
   const mixLevels = [[77,61,51,43,32,28,47,38,76],[94,55,49,35,33,23,36,29,74],[78,80,81,69,67,48,68,60,78]];
   const mixColors = ['#7abbff','#5b93ff','#659dff','#3edac9','#53ddc3','#f290cd','#b380ff','#ffa845','#ffffff'];
