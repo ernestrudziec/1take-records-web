@@ -46,6 +46,14 @@
     try { localStorage.setItem('1take.lang', language); } catch { /* Local file preview. */ }
   }));
 
+  const views = all('.room-switch button');
+  views.forEach(button => button.addEventListener('click', () => {
+    views.forEach(view => {
+      view.setAttribute('aria-pressed', String(view === button));
+      document.getElementById(view.getAttribute('aria-controls')).hidden = view !== button;
+    });
+  }));
+
   const featureToggle = $('#toggle-features');
   const groups = all('#feature-groups details');
   function updateFeatureToggle() {

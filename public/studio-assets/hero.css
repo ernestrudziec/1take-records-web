@@ -1,4 +1,4 @@
-/* Beta 1.5 · studio controls double as the interactive record sleeve. */
+/* Beta 1.6 · studio controls double as the interactive record sleeve. */
 .hero {
   background: radial-gradient(65% 94% at 75% 38%, #241627, transparent 79%),
               radial-gradient(55% 78% at 94% 52%, #152839, transparent 79%), #09090b;
@@ -269,3 +269,41 @@
 @media (prefers-reduced-motion:reduce) {
   .tour-card:is(:hover,:focus-visible),.btn.primary:hover { transform:none }
 }
+
+/* Session previews use the app's two cursor colors. */
+.room-tour {
+  --accent:#79f2cb;
+  display:grid;
+  grid-template-columns:minmax(0, .8fr) minmax(0, 1.48fr);
+  align-items:center;
+  gap:clamp(34px,5vw,86px);
+  padding-block:clamp(62px,8vw,114px);
+  border-top:1px solid var(--line);
+}
+.room-copy h2 {font-size:clamp(42px,4.6vw,68px);letter-spacing:-.05em}
+.room-copy h2+p {margin-top:24px;color:#dedddd;font-size:clamp(17px,1.42vw,21px)}
+.room-how {margin-top:16px;font-size:15px}
+.room-gallery {position:relative;isolation:isolate}
+.room-gallery:before {
+  content:"";position:absolute;inset:0 -4% -8%;z-index:-1;
+  background:radial-gradient(ellipse at 30% 45%,#24675566,transparent 58%),radial-gradient(ellipse at 68% 68%,#923f7d55,transparent 55%);
+  filter:blur(32px);pointer-events:none;
+}
+.room-switch {display:flex;justify-content:center;gap:4px;margin:0 auto 18px;padding:4px;border:1px solid var(--line);border-radius:24px;width:fit-content;background:#161617}
+.room-switch button {font-size:clamp(12px,1.05vw,15px);font-weight:550;letter-spacing:-.018em;padding:8px clamp(10px,1.3vw,20px);color:#c5c6c7;border-radius:20px}
+.room-switch button:hover {color:#fff;background:#ffffff0c}
+.room-switch [aria-pressed=true] {color:#081310;background:var(--accent)}
+.room-screen {position:relative;aspect-ratio:1.55}
+.room-screen .zoom {position:absolute;inset:0;width:100%;height:100%}
+.room-screen img {margin:auto;max-height:100%;object-fit:contain;outline:1px solid #ffffff2b;border-radius:10px;box-shadow:0 12px 32px #0007}
+@media (prefers-reduced-motion:no-preference) {
+  .room-screen .zoom {animation:room-in .26s ease-out}
+  @keyframes room-in {from {opacity:.55;transform:translateY(4px)}}
+}
+@media (max-width:920px) {
+  .room-tour {grid-template-columns:1fr}
+  .room-copy {max-width:610px}
+  .room-copy h2 {font-size:clamp(38px,7vw,54px)}
+}
+#native-effects .zoom {width:min(100%,520px);margin:0 auto 30px}
+#features #native-effects img {display:block;width:100%;margin:0}

@@ -1,5 +1,36 @@
 [
   {
+    "version": "1.6",
+    "channel": "Beta",
+    "date": "2026-12-19",
+    "changes": [
+      {
+        "pl": "ARA Stack przekazuje wynik jednej wtyczki VST3 do następnej. Edytuj każdy etap osobno. Po zastosowaniu zmian wcześniejsze etapy korzystają z pamięci podręcznej, a ostatni aktywny działa na żywo.",
+        "en": "ARA Stack passes the output of one ARA VST3 to the next. Edit each stage independently. Applied upstream stages are cached and the last active stage runs live."
+      },
+      {
+        "pl": "W Ustawienia → Collabo zaloguj się, dodaj znajomych i załóż sesję. Wspólne kursory, czat i opcjonalne sterowanie odtwarzaniem działają na lokalnych kopiach utworu.",
+        "en": "Sign in, add friends and host a session in Settings → Collabo. Use shared pointers, chat and optional playback control with local copies of the song."
+      },
+      {
+        "pl": "Otwórz edytor, by zapisać miniaturę AU lub VST3. Odśwież ją przyciskiem aparatu. Rack pokazuje brakujące wtyczki, a wbudowane efekty mają nowy ciemny panel.",
+        "en": "Open an AU or VST3 editor to capture a thumbnail and refresh it with the camera button. The rack identifies missing plug-ins. Built-in effects have a new dark editor."
+      },
+      {
+        "pl": "Dwuklik pozwala zmienić nazwę w nagłówku. Prawym przyciskiem wybierz kolor lub ikonę ścieżki, powrotu albo sumy.",
+        "en": "Double-click to rename in place. Right-click a track, return or output to choose its color and icon."
+      },
+      {
+        "pl": "Spacja uruchamia również pustą aranżację. ⌘L zapętla zaznaczenie, a w pustym projekcie bez zaznaczenia tworzy takt od kursora. Start odtwarzania nie przyciemnia ekranu.",
+        "en": "Space also plays an empty arrangement. ⌘L loops the selection, or one bar from the cursor in an empty project without a selection. Playback starts without dimming the workspace."
+      },
+      {
+        "pl": "Przed utworzeniem nowego projektu możesz zapisać bieżący miks z migawką lub wrócić do pracy. Samouczek ma 20 nowych lekcji, łącznie 28.",
+        "en": "Before creating a new project, save your work with an optional mix snapshot or cancel. Tutorial adds 20 new lessons for 28 in total."
+      }
+    ]
+  },
+  {
     "version": "1.5",
     "channel": "Beta",
     "date": "2026-12-19",

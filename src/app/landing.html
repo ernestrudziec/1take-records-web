@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive demo and explore Beat Lab, Stem Splitter and automation in Beta 1.5.">
-  <meta property="og:title" content="1take Studio · Beta 1.5">
+  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive demo and explore Beat Lab, Stem Splitter and automation in Beta 1.6.">
+  <meta property="og:title" content="1take Studio · Beta 1.6">
   <meta property="og:description" content="Start in Beat Lab. Record a vocal, split a sample into stems and automate the chorus in one Mac DAW.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
@@ -53,7 +53,7 @@
       <a href="#effects" data-pl="Posłuchaj">Listen</a>
       <a href="#features" data-pl="Funkcje">Features</a>
       <a href="#guide" data-pl="Pierwsze kroki">Quick start</a>
-      <a href="https://onetake-connect-oct9.onrender.com/">Connect</a>
+      <a href="#collabo">Collabo</a>
       <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     </nav>
     <div class="actions">
@@ -84,11 +84,11 @@
       </div>
       <div class="wrap hero-layout">
         <div class="copy">
-          <a href="#changelog" class="release"><i></i><span data-pl="Beta 1.5 · Profile i automatyka">Beta 1.5 · Profiles and automation</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#changelog" class="release"><i></i><span data-pl="Beta 1.6 · ARA Stack + Collabo">Beta 1.6 · ARA Stack + Collabo</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
           <h1 id="headline"><span data-pl="Zrób beat.">Make a beat.</span><br><span data-pl="Dodaj głos.">Add vocals.</span></h1>
           <p data-pl="Ułóż rytm we wbudowanym Beat Lab, nagraj wokale i podbij refren automatyką. Wszystko w jednym projekcie w 1take Studio na Macu.">Sketch a groove in the built-in Beat Lab, stack your vocals and ride the levels into the chorus. One project in 1take Studio for Mac.</p>
           <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-1.5.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Beta 1.5">Download Beta 1.5</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-1.6.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz Beta 1.6">Download Beta 1.6</span></a>
             <button type="button" class="play-song play" aria-pressed="false">
               <svg aria-hidden="true"><use href="#play"/></svg>
               <span data-pl="Posłuchaj demo">Play demo</span>
@@ -177,6 +177,29 @@
         </a>
       </div>
     </section>
+    <section class="wrap room-tour" id="collabo" aria-labelledby="room-title">
+      <div class="room-copy">
+        <p class="eyebrow"><i></i>Collabo · 1take Connect</p>
+        <h2 id="room-title" data-pl="Pokaż, o którą frazę Ci chodzi.">Point to the exact phrase.</h2>
+        <p data-pl="Wskaż dubel w refrenie. Druga osoba zobaczy Twój kursor na swojej osi czasu. Możecie razem uruchomić odsłuch i zostawić uwagę dokładnie w tym miejscu.">Point to a double in the chorus. Your collaborator sees your cursor on their timeline. Start playback together and leave a note right on that line.</p>
+        <p class="room-how" data-pl="Otwórz Ustawienia → Collabo, zaloguj się i zaproś znajomego. Każdy otwiera swoją kopię tej samej aranżacji. Audio i edycje zostają na Macu.">Open Settings → Collabo, sign in and invite a friend. Each of you opens a local copy of the same arrangement. Audio and edits stay on your Mac.</p>
+      </div>
+      <div class="room-gallery">
+        <div class="room-switch">
+          <button type="button" aria-controls="collabo-room" aria-pressed="true" data-pl="Wspólne kursory">Shared cursors</button>
+          <button type="button" aria-controls="collabo-settings" aria-pressed="false" data-pl="Ustawienia sesji">Session settings</button>
+        </div>
+        <div class="room-screen">
+          <button type="button" id="collabo-room" class="zoom">
+            <img src="/studio-assets/collabo-room-en.png" data-src-pl="/studio-assets/collabo-room-pl.png" loading="lazy" alt="Raven and Sky pointing at the lead and double in the arrangement" data-alt="Kursory Raven i Sky na ścieżkach leada i dubla w aranżacji">
+          </button>
+          <button type="button" id="collabo-settings" class="zoom" hidden>
+            <img src="/studio-assets/collabo-settings-en.png" data-src-pl="/studio-assets/collabo-settings-pl.png" loading="lazy" alt="Collabo session participants and playback controls in Settings" data-alt="Uczestnicy i sterowanie odsłuchem w ustawieniach Collabo">
+          </button>
+        </div>
+      </div>
+    </section>
+
     <section class="wrap local-send" id="mix-tools" aria-labelledby="send-heading">
       <div>
         <p class="eyebrow"><i></i><span data-pl="Lokalna wysyłka">Local Send</span></p>
@@ -212,9 +235,9 @@
         <span data-pl="Wybierz portret i zachowaj własne łańcuchy, skróty i ustawienia do nagrań lub miksu.">Choose a portrait and keep your own chains, shortcuts and setups for recording or mixing.</span>
       </button>
       <button type="button" class="zoom">
-        <img src="/studio-assets/tools-tutorial-en.png" data-src-pl="/studio-assets/tools-tutorial-pl.png" loading="lazy" alt="Tutorial on copying automation" data-alt="Ćwiczenie z kopiowania automatyki">
+        <img src="/studio-assets/tools-tutorial-en.png" data-src-pl="/studio-assets/tools-tutorial-pl.png" loading="lazy" alt="Tutorial on shared cursors" data-alt="Ćwiczenie ze wspólnych kursorów">
         <strong data-pl="Przećwicz na przykładzie">Learn by doing</strong>
-        <span data-pl="Podświetlone elementy pokażą Ci, jak skopiować krzywą, zgrupować wtyczki lub wyeksportować stemy. Ćwiczenia nie zmieniają projektu.">Follow the highlights to copy a curve, build a plug-in group or export stems. Your session stays intact.</span>
+        <span data-pl="W 28 lekcjach przećwiczysz m.in. edycję automatyki, łączenie wtyczek ARA i wspólny odsłuch. Twój projekt zostaje bez zmian.">Try 28 hands-on lessons on automation, stacking ARA plug-ins, shared listening and more. Your session stays intact.</span>
       </button>
       <button type="button" class="zoom">
         <img src="/studio-assets/tools-lfo-en.png" data-src-pl="/studio-assets/tools-lfo-pl.png" loading="lazy" alt="Volume LFO with a quarter-note sine wave" data-alt="Sinusoidalne LFO głośności w rytmie ćwierćnut">
@@ -451,7 +474,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Beta 1.5</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 1.6</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -468,8 +491,42 @@
           <ul>
             <li data-pl="Wybierz awatar spośród 16 portretów. Każdy profil ma własną bibliotekę, projekty, szablony, ulubione wtyczki i skróty na tym Macu.">Pick one of 16 portraits. Each profile on this Mac has its own projects, templates, favorite plug-ins, chains and hotkeys.</li>
             <li data-pl="W Ustawieniach → Moje presety zapisz układ, urządzenia, siatkę i narzędzia do nagrań albo miksowania stemów.">Save recording and stem mixing setups in Settings → My presets. Recall your layout, devices, grid and tools together.</li>
-            <li data-pl="Wybierz angielski, polski lub ukraiński. Otwórz Samouczek w menu Studio i wykonaj osiem ćwiczeń w podświetlonych kontrolkach.">Choose English, Polish or Ukrainian. Open Tutorial in the Studio menu and follow the highlighted controls through eight exercises.</li>
+            <li data-pl="Wybierz angielski, polski lub ukraiński. Otwórz Samouczek w menu Studio i wykonaj 28 ćwiczeń w podświetlonych kontrolkach.">Choose English, Polish or Ukrainian. Open Tutorial in the Studio menu and follow the highlighted controls through 28 exercises.</li>
           </ul>
+        </details>
+        <details id="collabo-features" open>
+          <summary data-pl="Collabo · wspólna sesja w DAW-ie">Collabo · sessions inside the DAW</summary>
+          <ul>
+            <li data-pl="W Ustawieniach → Collabo załóż konto Connect lub zaloguj się. Profil na Macu nadal służy do przechowywania projektów i preferencji.">Sign up for Connect or log in under Settings → Collabo. Your local Mac profile still holds your projects and preferences.</li>
+            <li data-pl="Dodaj znajomego przez e-mail. Utwórz sesję, zaproś go i wybierz rolę. Piszcie prywatnie lub na czacie sesji.">Add a friend by email. Host a session, invite them and choose their role. Chat privately or with everyone in the room.</li>
+            <li data-pl="Otwórzcie lokalnie tę samą aranżację z taką samą kolejnością ścieżek. Kolorowe kursory pokazują miejsce na osi czasu. Zostaw uwagę przy konkretnej frazie.">Open the same arrangement locally with tracks in the same order. Colored cursors mark the spot on your timeline. Leave a timed note on a phrase.</li>
+            <li data-pl="Możesz udostępnić swój kursor, ukryć cudze lub podążać za odtwarzaniem prowadzącego. Nagrania i zmiany w projekcie pozostają lokalne.">Choose whether to share your cursor, show others or follow the host’s playback. Audio files and project edits stay local.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="ARA Stack · kilka edytorów na wokalu">ARA Stack · multiple editors on a vocal</summary>
+          <ul>
+            <li data-pl="Kliknij prawym przyciskiem klip lub tor, wybierz ARA i zgodną wtyczkę VST3. Zastosuj korekcję i dodaj kolejny etap. Każdy edytor ma osobne ustawienia.">Right-click a clip or track, select ARA and choose a compatible VST3. Apply the edit, then add a second stage. Each editor keeps its own settings.</li>
+            <li data-pl="Ostatni włączony etap działa na żywo. Wcześniejsze wyniki trafiają do pamięci podręcznej. Jeśli poprawisz pierwszy etap, kliknij Zastosuj, żeby odświeżyć kolejne.">The last active stage runs live. Studio caches the earlier results. Click Apply after revising the first stage to update the rest.</li>
+            <li data-pl="Sprawdziliśmy dwie instancje Vovious. Połączenie Melodyne i VoiceAssist czeka na testy. Wtyczki zewnętrzne instalujesz osobno.">We tested two instances of Vovious. Melodyne with VoiceAssist still needs verification. Install third-party plug-ins separately.</li>
+          </ul>
+        </details>
+        <details>
+          <summary data-pl="Nagłówki, pętla i podgląd wtyczek">Track headers, looping and plug-in previews</summary>
+          <ul>
+            <li data-pl="Dwuklik lub ⌘R zmienia nazwę w nagłówku. Prawym przyciskiem wybierz ikonę i kolor, również na powrotach, ALL FX, ALL VOX i Main.">Double-click or use ⌘R to rename in place. Right-click for icons and colors on tracks, returns, ALL FX, ALL VOX and Main.</li>
+            <li data-pl="Spacja uruchamia nawet pustą aranżację bez przyciemniania widoku. ⌘L zapętla zaznaczenie. W pustym projekcie bez zaznaczenia tworzy pętlę o długości taktu.">Space starts even an empty arrangement without dimming the screen. ⌘L loops your selection. In an empty project with no selection it sets a one-bar loop.</li>
+            <li data-pl="Otwórz edytor AU lub VST3, żeby zapamiętać podgląd. Odśwież go aparatem. Wbudowane efekty mają ciemny panel. Rack pokazuje nazwę brakującej wtyczki i zachowuje jej ustawienia.">Open an AU or VST3 editor to save a preview. Refresh it with the camera. Built-in effects have a dark panel. The rack names missing plug-ins and keeps their settings.</li>
+            <li data-pl="Tworząc nowy projekt, możesz zapisać poprzedni z migawką miksu, zapisać go bez migawki albo anulować.">When creating a project, save the current song with or without a mix snapshot, or cancel.</li>
+          </ul>
+        </details>
+        <details id="native-effects">
+          <summary data-pl="Wbudowane efekty · kompresor w praktyce">Built-in effects · using the compressor</summary>
+          <ul>
+            <li data-pl="Wstaw Compressor na wokal i odtwórz głośną frazę. Obniż próg, aż pasek GR zacznie pokazywać, o ile kompresor ścisza szczyty.">Insert Compressor on a vocal and play a loud phrase. Lower Threshold until the GR meter shows how much the peaks are being reduced.</li>
+            <li data-pl="Spróbuj Ratio 3:1. Posłuchaj, jak zmiana czasu powrotu wpływa na oddech między słowami.">Try a 3:1 ratio. Adjust Release and listen to what happens to the breath between words.</li>
+          </ul>
+          <button type="button" class="zoom"><img src="/studio-assets/compressor-en.png" data-src-pl="/studio-assets/compressor-pl.png" loading="lazy" alt="1take Compressor with a soft knee and gain reduction meter" data-alt="Kompresor 1take z miękkim kolanem i wskaźnikiem redukcji"></button>
         </details>
         <details id="mix-features" open>
           <summary data-pl="Miks · od pierwszego insertu do wysyłki">Mixing · from insert to send</summary>
@@ -710,15 +767,29 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Beta 1.5 ↓">Download Beta 1.5 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 1.6 ↓">Download Beta 1.6 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="1.5" open>
+        <details data-version="1.6" open>
           <summary>
-            <span class="version-name">Beta 1.5<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 1.6<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="ARA Stack przekazuje wynik jednej wtyczki VST3 do następnej. Edytuj każdy etap osobno. Po zastosowaniu zmian wcześniejsze etapy korzystają z pamięci podręcznej, a ostatni aktywny działa na żywo.">ARA Stack passes the output of one ARA VST3 to the next. Edit each stage independently. Applied upstream stages are cached and the last active stage runs live.</li>
+            <li data-pl="W Ustawienia → Collabo zaloguj się, dodaj znajomych i załóż sesję. Wspólne kursory, czat i opcjonalne sterowanie odtwarzaniem działają na lokalnych kopiach utworu.">Sign in, add friends and host a session in Settings → Collabo. Use shared pointers, chat and optional playback control with local copies of the song.</li>
+            <li data-pl="Otwórz edytor, by zapisać miniaturę AU lub VST3. Odśwież ją przyciskiem aparatu. Rack pokazuje brakujące wtyczki, a wbudowane efekty mają nowy ciemny panel.">Open an AU or VST3 editor to capture a thumbnail and refresh it with the camera button. The rack identifies missing plug-ins. Built-in effects have a new dark editor.</li>
+            <li data-pl="Dwuklik pozwala zmienić nazwę w nagłówku. Prawym przyciskiem wybierz kolor lub ikonę ścieżki, powrotu albo sumy.">Double-click to rename in place. Right-click a track, return or output to choose its color and icon.</li>
+            <li data-pl="Spacja uruchamia również pustą aranżację. ⌘L zapętla zaznaczenie, a w pustym projekcie bez zaznaczenia tworzy takt od kursora. Start odtwarzania nie przyciemnia ekranu.">Space also plays an empty arrangement. ⌘L loops the selection, or one bar from the cursor in an empty project without a selection. Playback starts without dimming the workspace.</li>
+            <li data-pl="Przed utworzeniem nowego projektu możesz zapisać bieżący miks z migawką lub wrócić do pracy. Samouczek ma 20 nowych lekcji, łącznie 28.">Before creating a new project, save your work with an optional mix snapshot or cancel. Tutorial adds 20 new lessons for 28 in total.</li>
+          </ul>
+        </details>
+        <details data-version="1.5">
+          <summary>
+            <span class="version-name">Beta 1.5</span>
             <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
           </summary>
           <ul>
@@ -829,10 +900,10 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 1.5 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 1.5 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 1.6 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 1.6 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
-        <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately.</p></details>
+        <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno. Po zapisaniu pierwszego etapu użyj polecenia ARA Stack → Dodaj kolejny etap ARA.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately. Once you apply the first edit, choose ARA Stack → Add next ARA stage.</p></details>
         <details><summary data-pl="Jakie formaty obsługuje eksport?">Which formats can I export?</summary><p data-pl="Nagrywanie i miks obsługują 44,1, 48, 88,2 i 96 kHz. Miks WAV możesz wyeksportować do 192 kHz. Eksport MP3 od 128 do 320 kb/s wymaga lokalnego LAME lub FFmpeg. Stemsy to pliki WAV.">Recording and mixing support 44.1, 48, 88.2 and 96 kHz. WAV mix export goes up to 192 kHz. MP3 export from 128 to 320 kbps requires local LAME or FFmpeg. Stems are WAV files.</p></details>
         <details><summary data-pl="Czy usłyszę dokładne brzmienie streamingu?">How close are the streaming previews?</summary><p data-pl="To lokalne przybliżenia kompresji i głośności. Ostateczne brzmienie w Spotify czy Apple Music zależy też od kodeka, urządzenia, ustawień i trybu odtwarzania albumu.">The previews approximate compression and level changes locally. Actual Spotify or Apple Music playback also depends on the codec, device, preferences and album playback mode.</p></details>
         <details>
@@ -843,9 +914,9 @@
     </section>
     <section class="get" id="alpha">
       <img src="/studio-assets/icon.png" alt="" width="90" height="90" loading="lazy">
-      <h2>1take Studio <span>Beta 1.5</span></h2>
-      <p data-pl="Wersja 1.5 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.5 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
-      <a class="btn primary" href="/downloads/1take-Studio-Beta-1.5.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+      <h2>1take Studio <span>Beta 1.6</span></h2>
+      <p data-pl="Wersja 1.6 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 1.6 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+      <a class="btn primary" href="/downloads/1take-Studio-Beta-1.6.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
       <p class="note" data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację. Korzystaj tylko z kopii otrzymanej z zaufanego źródła.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation. Only use a copy from a trusted source.</p>
     </section>
   </main>
@@ -853,7 +924,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Beta-1.5.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-1.6.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="#top" data-pl="Na górę ↑">Back to top ↑</a>
