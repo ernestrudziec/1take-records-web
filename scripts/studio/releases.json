@@ -1,5 +1,32 @@
 [
   {
+    "version": "2.1",
+    "channel": "Beta",
+    "date": "2026-12-20",
+    "changes": [
+      {
+        "pl": "Kliknij dwukrotnie puste miejsce na torze MIDI lub zaznacz czas i naciśnij ⇧⌘M. Każdy klip ma własne nuty i brzmienie. Edytuj kopię bez zmiany oryginału.",
+        "en": "Double-click an empty MIDI lane or select a time range and press ⇧⌘M. Each clip keeps its own notes and sound, so you can edit a copy without changing the original."
+      },
+      {
+        "pl": "W Piano Roll klawisz B włącza rysowanie. Przeciągaj nuty z ⌥, by je kopiować, lub z ⌘ w pionie, by zmieniać siłę uderzenia. ⇧⌘D podwaja frazę, a ⌘J scala zgodne klipy w aranżacji.",
+        "en": "Press B to draw in Piano Roll. Hold ⌥ and drag to copy notes or hold ⌘ and drag vertically to adjust velocity. ⇧⌘D doubles the phrase and ⌘J joins compatible clips in Arrangement."
+      },
+      {
+        "pl": "Przeciągnij plik MIDI na tor lub pod ścieżki. Dłuższe partie dzielą się na klipy do 16 taktów na tym samym torze. Zapis i zapis kopii obejmują ostatnie zmiany w otwartym edytorze.",
+        "en": "Drop a MIDI file onto a track or below the last lane. Long parts split into clips of up to 16 bars on the same track. Save and Save As include the latest edits in the open piano roll."
+      },
+      {
+        "pl": "Usuń tor powrotu z menu pod prawym przyciskiem, klawiszem Delete lub ikoną kosza w racku. Sprawdź liczbę aktywnych wysyłek przed potwierdzeniem. ⌘Z przywraca efekty i poziomy wysyłek.",
+        "en": "Delete a return from its context menu, with Delete or from the rack trash button. Check the active send count before confirming. ⌘Z restores effects and send levels."
+      },
+      {
+        "pl": "Płynniejsze przewijanie pionowe w dużych aranżacjach. Podczas ruchu między ścieżkami program rzadziej odświeża nagłówki, mierniki i przypięte powroty.",
+        "en": "Smoother vertical scrolling in large arrangements. Moving between tracks now requires fewer updates to headers, meters and pinned returns."
+      }
+    ]
+  },
+  {
     "version": "2.0.2",
     "channel": "Beta",
     "date": "2026-12-19",

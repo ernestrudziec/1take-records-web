@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Try the interactive mix, explore Freeze AUX and see the performance results for Beta 2.0.2.">
-  <meta property="og:title" content="1take Studio · Beta 2.0.2">
+  <meta name="description" content="Make beats, record vocals and mix in 1take Studio for Mac. Edit MIDI clips in Piano Roll, try the interactive mix and explore Freeze AUX in Beta 2.1.">
+  <meta property="og:title" content="1take Studio · Beta 2.1">
   <meta property="og:description" content="Mix eight vocal tracks with one shared chain. Hear the demo and see how Freeze AUX keeps your local effects live.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
@@ -86,7 +86,7 @@
         </svg>
       </div>
       <div class="showcase-title wrap">
-        <a href="#changelog" class="release"><i></i><span data-pl="Beta 2.0.2 · Apple silicon">Beta 2.0.2 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#changelog" class="release"><i></i><span data-pl="Beta 2.1 · Apple silicon">Beta 2.1 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1 id="headline" aria-live="off">
           <span>1take <em>Studio</em></span>
           <span hidden>Freeze <em>AUX.</em></span>
@@ -108,7 +108,7 @@
           <p hidden data-pl="Dwie osoby, dwa kursory. Wskaż konkretny takt w projekcie i połączcie odsłuch przez Connect.">Two producers, two pointers. Point to a specific bar and sync playback through Connect.</p>
         </div>
         <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
             <a class="slide-action" href="#explore"><span data-pl="Poznaj funkcje">Explore features</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="#performance"><span data-pl="Wydajność">Performance</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="/features/beat-lab?lang=en"><span data-pl="Ułóż rytm">Try the pads</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -234,18 +234,18 @@
         <div class="speed-intro">
           <p class="eyebrow"><i></i><span data-pl="Wydajność na Macu">Mac performance</span></p>
           <h2 id="speed-title"><span data-pl="1 152 klipy.">1,152 clips.</span> <em data-pl="Jeden gest.">One gesture.</em></h2>
-          <p data-pl="Chcemy stworzyć najwydajniejszy DAW na Maca. W sesji z 24 ścieżkami skróciliśmy medianę czasu aktualizacji przy ruchu suwakiem miksera o 25% względem 1take Studio 2.0.">Our goal is to build the most efficient DAW on Mac. During 24-track playback, median layout time for a mixer fader move fell by 25% compared with 1take Studio 2.0.</p>
+          <p data-pl="W naszym teście podczas odtwarzania 24 ścieżek mediana czasu odświeżenia układu przy przewijaniu w pionie spadła z 13,25 ms w 2.0.2 do 5,93 ms w 2.1.">In our 24-track playback test, median layout time during vertical scrolling fell from 13.25 ms in 2.0.2 to 5.93 ms in 2.1.</p>
         </div>
         <div class="speed-data">
-          <div class="speed-key"><span data-pl="Czas aktualizacji">Layout time</span><span>2.0</span><span hidden>2.0.2</span></div>
-          <div data-gesture="scroll" data-before="14.82" data-after="13.25"><div data-pl="Przewijanie w pionie">Vertical scroll</div></div>
-          <div data-gesture="zoom" data-before="10.84" data-after="9.95"><div data-pl="Przybliżanie">Zoom</div></div>
-          <div data-gesture="pan" data-before="10.83" data-after="10.80"><div data-pl="Przesuwanie osi czasu">Timeline pan</div></div>
-          <div data-gesture="fader" data-before="14.92" data-after="11.24"><div data-pl="Suwak miksera">Mixer fader</div></div>
+          <div class="speed-key"><span data-pl="Czas aktualizacji">Layout time</span><span>2.0.2</span><span hidden>2.1</span></div>
+          <div data-gesture="scroll" data-before="13.25" data-after="5.93"><div data-pl="Przewijanie w pionie">Vertical scroll</div></div>
+          <div data-gesture="zoom" data-before="9.95" data-after="9.61"><div data-pl="Przybliżanie">Zoom</div></div>
+          <div data-gesture="pan" data-before="10.80" data-after="9.44"><div data-pl="Przesuwanie osi czasu">Timeline pan</div></div>
+          <div data-gesture="fader" data-before="11.24" data-after="9.87"><div data-pl="Suwak miksera">Mixer fader</div></div>
           <details>
             <summary data-pl="Jak testowaliśmy">How we tested</summary>
             <p data-pl="Każda wersja działała na tym samym Macu z układem Apple M2 Pro i systemem macOS 26.5.2. Projekt testowy 48 kHz zawierał 24 ścieżki po 48 klipów z syntetycznym audio, bez efektów, z wyciszoną sumą. Widok miał 2780 × 1620 px. Po rozgrzewce zmierzyliśmy 36 aktualizacji na gest. Wykres przedstawia medianę z median trzech przebiegów, od zmiany widoku do zatwierdzenia układu. Niższa wartość oznacza szybszą reakcję interfejsu. Wynik nie określa liczby klatek na sekundę ani limitu wtyczek.">Both builds ran on the same Mac (Apple M2 Pro, macOS 26.5.2) with 24 tracks of 48 synthetic clips each at 48 kHz, no effects, a muted Master and a 2780 × 1620 px viewport. We timed 36 updates per gesture after warm-up. Bars show the median of three run medians from input update to layout commit. Lower is faster. This measures layout time only. Frame rate and plug-in capacity vary by session.</p>
-            <p data-pl="Przy wolniejszych aktualizacjach (95. percentyl) wynik zależał od gestu. Dla suwaka czas spadł z 18,64 do 14,59 ms, dla zoomu z 13,99 do 13,62 ms. Dla przesuwania osi czasu wzrósł z 13,25 do 14,83 ms, a dla przewijania z 23,85 do 25,40 ms. Mediana podczas odtwarzania bez gestów wzrosła z 0,29 do 0,41 ms, a w widoku miksera bez ruchu suwaków z 1,08 do 1,18 ms.">For slower updates (95th percentile), the fader improved from 18.64 to 14.59 ms and zoom from 13.99 to 13.62 ms. Timeline pan went from 13.25 to 14.83 ms and vertical scroll from 23.85 to 25.40 ms. Median layout time rose from 0.29 to 0.41 ms for playback alone and from 1.08 to 1.18 ms for the mixer view without fader movement.</p>
+            <p data-pl="Dla wolniejszych odświeżeń (95. percentyl) wynik przewijania w pionie zmienił się z 25,40 na 23,60 ms, przewijania w poziomie z 14,83 na 12,14 ms, zoomu z 13,62 na 11,55 ms, a suwaka z 14,59 na 11,05 ms. Przy samym odtwarzaniu bez gestów mediana wzrosła z 0,41 do 1,70 ms. Wyniki zależą od obciążenia komputera.">At the 95th percentile, vertical scroll went from 25.40 to 23.60 ms, horizontal pan from 14.83 to 12.14 ms, zoom from 13.62 to 11.55 ms and fader movement from 14.59 to 11.05 ms. During playback without gestures, median layout time rose from 0.41 to 1.70 ms. Results vary with system load.</p>
           </details>
         </div>
       </div>
@@ -757,7 +757,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Beta 2.0.2</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 2.1</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -769,6 +769,16 @@
         <img src="/studio-assets/mixer.png" width="2780" height="1620" alt="Mixer" data-alt="Mikser" loading="lazy">
       </div>
       <div id="feature-groups">
+        <details id="midi-clips" open>
+          <summary data-pl="Klipy MIDI i Piano Roll">MIDI clips and Piano Roll</summary>
+          <ul>
+            <li data-pl="Kliknij dwukrotnie puste miejsce na torze MIDI, żeby utworzyć jeden takt. Na dłuższą frazę zaznacz czas i naciśnij ⇧⌘M. Dwuklik w klip otwiera jego nuty.">Double-click empty space on a MIDI track to create a one-bar clip. For a longer phrase, select a range and press ⇧⌘M. Double-click the clip to edit its notes.</li>
+            <li data-pl="Wciśnij B, żeby rysować. Zaznacz akord ramką i przeciągnij z ⌥, żeby go skopiować. Przytrzymaj ⌘ i przeciągnij w pionie, żeby zmienić siłę uderzenia. Spacja włącza odsłuch.">Press B to draw. Drag a box around a chord, then hold ⌥ and drag to copy it. Hold ⌘ and drag vertically to adjust velocity. Press Space to preview.</li>
+            <li data-pl="Powiel klip przez ⌘D i zmień melodię tylko w kopii. W edytorze ⇧⌘D podwaja frazę, jeśli masz za nią miejsce. W aranżacji ⌘J scala sąsiednie klipy o zgodnym brzmieniu, głośności i siatce.">Press ⌘D to duplicate a clip and change the melody in the copy. In the editor, ⇧⌘D doubles the phrase if there’s space after it. In Arrangement, ⌘J joins adjacent clips with matching sounds, gain and grid.</li>
+            <li data-pl="Przeciągnij plik .mid lub .midi na tor MIDI albo pod ścieżki. Nuty trafiają na siatkę 1/16. Dłuższe partie dzielą się na klipy do 16 taktów 4/4 na tym samym torze.">Drop a .mid or .midi file on a MIDI track or below the last track. Notes snap to a 1/16 grid. Longer parts split into clips of up to 16 bars of 4/4 on the same lane.</li>
+          </ul>
+          <button type="button" class="zoom"><img src="/studio-assets/midi-en.png" data-src-pl="/studio-assets/midi-pl.png" width="2720" height="1620" loading="lazy" alt="MIDI chords, velocity and the Luma synth in Piano Roll" data-alt="Akordy MIDI, siła uderzenia i syntezator Luma w Piano Roll"></button>
+        </details>
         <details id="master-tools" open>
           <summary data-pl="Master · wtyczki, pomiary i odsłuch A/B">Master · inserts, metering and A/B listening</summary>
           <ul>
@@ -789,12 +799,13 @@
           </ul>
         </details>
         <details>
-          <summary data-pl="AUX, rack i gotowe łańcuchy">AUX links, racks and studio chains</summary>
+          <summary data-pl="AUX, rack, łańcuchy i powroty">AUX links, racks, chains and returns</summary>
           <ul>
             <li data-pl="Podepnij jeden AUX do kilku leadów. Każdy głos przechodzi przez osobną instancję wtyczek ze wspólnymi ustawieniami. Dodaj własny efekt za AUX tylko na wybranym torze. Zamroź sam AUX, by zapisać osobny plik 32-bitowy dla każdego głosu. Nadal możesz regulować głośność, wysyłki i własne efekty za AUX.">Link one AUX to several leads. Each voice runs its own processors with shared settings. Place individual effects after the AUX on just one lead. Freeze just the AUX to cache a separate 32-bit file for each voice. Faders, sends and local effects after the AUX stay live.</li>
             <li data-pl="Otwórz All Plugins, żeby wybrać kategorię lub utworzyć własną. W racku użyj ⌘C, ⌘X i ⌘V. Kliknij ×, żeby usunąć efekt. Zasilanie i bypass znajdziesz po lewej od nazwy. Wyłączony efekt szarzeje.">Choose or create a category in All Plugins. In the rack, use ⌘C, ⌘X and ⌘V or click × to remove an insert. Power and bypass sit beside the name. Powered-off inserts turn gray.</li>
             <li data-pl="Połącz wtyczki w grupę, żeby razem je przenosić, kopiować, wyłączać lub zapisywać. W edytorze wtyczki możesz zapisać, wczytać lub usunąć własny preset.">Group inserts to move, copy, disable or save them together. In the plug-in editor, save, load or delete your own presets.</li>
             <li data-pl="Wypróbuj jeden z 18 łańcuchów do wokalu, adlibów, perkusji, 808 i masteringu. Studio pokazuje brakujące wtyczki. Efekty wbudowane mają gotowe ustawienia, a zgodne zewnętrzne startują z ustawieniami producenta.">Try 18 chains for vocals, ad-libs, drums, 808s and mastering. Studio lists missing plug-ins. Built-in devices have tailored settings. Compatible third-party devices start at factory defaults.</li>
+            <li data-pl="Kliknij prawym przyciskiem tor powrotu i wybierz Usuń ścieżkę powrotu albo zaznacz go i naciśnij Delete. Zanim potwierdzisz, sprawdź liczbę aktywnych wysyłek. ⌘Z przywraca tor, jego efekty i poziomy wysyłek.">Right-click a return and choose Delete Return Track, or select it and press Delete. Check the active send count before you confirm. Press ⌘Z to restore the return, its effects and send levels.</li>
             <li data-pl="Najedź na wysyłkę, żeby odnaleźć jej powrót. Kliknij prawym przyciskiem obok ścieżek, żeby dodać tor audio, MIDI lub powrót.">Hover over a send to locate its return. Right-click beside the tracks to add an audio, MIDI or return track.</li>
           </ul>
         </details>
@@ -1101,15 +1112,28 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Beta 2.0.2 ↓">Download Beta 2.0.2 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 2.1 ↓">Download Beta 2.1 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="2.0.2" open>
+        <details data-version="2.1" open>
           <summary>
-            <span class="version-name">Beta 2.0.2<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 2.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-20" data-pl="20 grudnia 2026">December 20, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Kliknij dwukrotnie puste miejsce na torze MIDI lub zaznacz czas i naciśnij ⇧⌘M. Każdy klip ma własne nuty i brzmienie. Edytuj kopię bez zmiany oryginału.">Double-click an empty MIDI lane or select a time range and press ⇧⌘M. Each clip keeps its own notes and sound, so you can edit a copy without changing the original.</li>
+            <li data-pl="W Piano Roll klawisz B włącza rysowanie. Przeciągaj nuty z ⌥, by je kopiować, lub z ⌘ w pionie, by zmieniać siłę uderzenia. ⇧⌘D podwaja frazę, a ⌘J scala zgodne klipy w aranżacji.">Press B to draw in Piano Roll. Hold ⌥ and drag to copy notes or hold ⌘ and drag vertically to adjust velocity. ⇧⌘D doubles the phrase and ⌘J joins compatible clips in Arrangement.</li>
+            <li data-pl="Przeciągnij plik MIDI na tor lub pod ścieżki. Dłuższe partie dzielą się na klipy do 16 taktów na tym samym torze. Zapis i zapis kopii obejmują ostatnie zmiany w otwartym edytorze.">Drop a MIDI file onto a track or below the last lane. Long parts split into clips of up to 16 bars on the same track. Save and Save As include the latest edits in the open piano roll.</li>
+            <li data-pl="Usuń tor powrotu z menu pod prawym przyciskiem, klawiszem Delete lub ikoną kosza w racku. Sprawdź liczbę aktywnych wysyłek przed potwierdzeniem. ⌘Z przywraca efekty i poziomy wysyłek.">Delete a return from its context menu, with Delete or from the rack trash button. Check the active send count before confirming. ⌘Z restores effects and send levels.</li>
+            <li data-pl="Płynniejsze przewijanie pionowe w dużych aranżacjach. Podczas ruchu między ścieżkami program rzadziej odświeża nagłówki, mierniki i przypięte powroty.">Smoother vertical scrolling in large arrangements. Moving between tracks now requires fewer updates to headers, meters and pinned returns.</li>
+          </ul>
+        </details>
+        <details data-version="2.0.2">
+          <summary>
+            <span class="version-name">Beta 2.0.2</span>
             <time datetime="2026-12-19" data-pl="19 grudnia 2026">December 19, 2026</time>
           </summary>
           <ul>
@@ -1273,7 +1297,7 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 2.0.2 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 2.0.2 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 2.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 2.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno. Po zapisaniu pierwszego etapu użyj polecenia ARA Stack → Dodaj kolejny etap ARA.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately. Once you apply the first edit, choose ARA Stack → Add next ARA stage.</p></details>
@@ -1289,11 +1313,11 @@
       <div class="wrap">
         <div class="offer-card">
           <div class="offer-test">
-            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 2.0.2</span></div>
+            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 2.1</span></div>
             <h2 id="offer-title" data-pl="24 godziny w studiu.">24 hours in the studio.</h2>
             <p data-pl="Bezpłatny test zaczyna się przy pierwszym uruchomieniu. Bez karty, automatycznych opłat i blokady po upływie 24 godzin.">Your free trial starts at first launch. No card, automatic charges or software lockout after 24 hours.</p>
             <div class="offer-links"><a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin testu">Trial terms</a><a href="privacy.html?lang=en" data-service-page="privacy" data-pl="Prywatność">Privacy</a></div>
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.0.2.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-2.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
           </div>
           <div class="offer-price">
             <span class="offer-tag" data-pl="Planowana cena w becie">Planned beta price</span>
@@ -1305,7 +1329,7 @@
         </div>
         <div class="offer-notes">
           <p data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation.</p>
-          <p data-pl="Wersja 2.0.2 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 2.0.2 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+          <p data-pl="Wersja 2.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 2.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
         </div>
       </div>
     </section>
@@ -1314,7 +1338,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Beta-2.0.2.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-2.1.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin">Terms</a>
