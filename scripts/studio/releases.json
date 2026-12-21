@@ -1,5 +1,36 @@
 [
   {
+    "version": "3.1",
+    "channel": "Beta",
+    "date": "2026-12-22",
+    "changes": [
+      {
+        "pl": "Nowe intro trwa pięć sekund. Pomiń je klawiszem Esc, a następnie naciśnij Return, żeby otworzyć ostatnio używany profil.",
+        "en": "The new intro lasts five seconds. Press Esc to skip it, then Return to open your most recent profile."
+      },
+      {
+        "pl": "Na ekranie profili ostatnio używany profil jest pierwszy. W bibliotece łatwiej znaleźć utwór po artyście, albumie i tempie. Kafelki nowych projektów pokazują kolory ścieżek w szablonie.",
+        "en": "Your most recent profile comes first. The redesigned song library makes artists, albums and tempos easier to scan. New project tiles show the track colors in each template."
+      },
+      {
+        "pl": "W ustawieniach audio możesz włączyć „Wczytuj VST3 przy otwieraniu utworu”. Studio przygotuje do 64 efektów na ścieżkach i grupach, żeby skrócić oczekiwanie po pierwszym Play. Opcja wykorzystuje więcej pamięci i domyślnie jest wyłączona.",
+        "en": "Enable “Preload VST3 when opening a song” in Audio settings to prepare up to 64 track and group effects before the first Play. This uses more memory and is off by default."
+      },
+      {
+        "pl": "Po przycięciu, podziale lub przesunięciu klipu Studio ponownie wykorzystuje zgodne odtwarzacze i wtyczki. Możesz szybciej odsłuchać zmianę. Przy zmianie kolejności ścieżek instancje VST3 pozostają przypisane do właściwych torów.",
+        "en": "After a trim, split or move, Studio reuses compatible players and plug-ins so you can hear the edit sooner. When you reorder tracks, VST3 instances stay with their channels."
+      },
+      {
+        "pl": "Studio przygotowuje pliki audio równolegle przy starcie większych sesji. Na Apple silicon mierniki przetwarzają próbki blokami. Zamknięcie widoku 3D podczas pauzy zatrzymuje analizę widma.",
+        "en": "Studio prepares audio files in parallel when starting larger sessions. On Apple silicon, meters process samples in batches. Closing the 3D view while paused stops spectrum analysis."
+      },
+      {
+        "pl": "Przy powiększaniu aranżacji Studio wykorzystuje ponownie kształty fal. Zachowuje dokładną pozycję klipów i uwzględnia zmiany wyciszeń oraz narastania dźwięku.",
+        "en": "Zooming in the arrangement reuses waveform shapes while preserving clip positions and updating fades."
+      }
+    ]
+  },
+  {
     "version": "3.0",
     "channel": "Beta",
     "date": "2026-12-21",

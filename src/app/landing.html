@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Record vocals, build beats and mix on Mac. Try faster playback, live AU and VST3 editing, nested track groups and independent effect returns in 1take Studio Beta 3.0.">
-  <meta property="og:title" content="1take Studio · Beta 3.0">
-  <meta property="og:description" content="Cue the chorus, tweak a plug-in and play it again from the same beat. Try 1take Studio Beta 3.0 on Mac.">
+  <meta name="description" content="Record vocals, build beats and mix on Mac. Try faster playback, live AU and VST3 editing, nested track groups and independent effect returns in 1take Studio Beta 3.1.">
+  <meta property="og:title" content="1take Studio · Beta 3.1">
+  <meta property="og:description" content="Cue the chorus, tweak a plug-in and play it again from the same beat. Try 1take Studio Beta 3.1 on Mac.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
@@ -86,7 +86,7 @@
         </svg>
       </div>
       <div class="showcase-title wrap">
-        <a href="#changelog" class="release"><i></i><span data-pl="Beta 3.0 · Apple silicon">Beta 3.0 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#changelog" class="release"><i></i><span data-pl="Beta 3.1 · Apple silicon">Beta 3.1 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1 id="headline" aria-live="off">
           <span>1take <em>Studio</em></span>
           <span hidden>Freeze <em>AUX.</em></span>
@@ -108,7 +108,7 @@
           <p hidden data-pl="Dwie osoby, dwa kursory. Wskaż konkretny takt w projekcie i połączcie odsłuch przez Connect.">Two producers, two pointers. Point to a specific bar and sync playback through Connect.</p>
         </div>
         <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
             <a class="slide-action" href="#explore"><span data-pl="Poznaj funkcje">Explore features</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="#performance"><span data-pl="Wydajność">Performance</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="/features/beat-lab?lang=en"><span data-pl="Ułóż rytm">Try the pads</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -258,7 +258,7 @@
         <div class="instance-test">
           <span>32 VST3</span>
           <h3 data-pl="16 ścieżek stereo przy 48 kHz">16 stereo tracks at 48 kHz</h3>
-          <p data-pl="W teście Bety 3.0 z 32 instancjami ValhallaSupermassive mediana 12 szybkich powtórek wyniosła 21,74 ms od żądania Play do zaplanowanej pierwszej próbki. Dwa pierwsze uruchomienia sesji zajęły 227 i 312 ms. Test silnika w trybie debug, bufor 512 próbek, wyciszony Master. Wynik nie obejmuje opóźnienia wyjścia audio.">In our Beta 3.0 test with 32 ValhallaSupermassive instances, the median time from Play request to the first scheduled sample was 21.74 ms across 12 quick restarts. The two cold starts took 227 and 312 ms. We tested a debug build with a 512-sample buffer and a muted Master. Audio output latency is excluded.</p>
+          <p data-pl="W 3.1 mediana z 12 powtórek wyniosła 19,33 ms, w 3.0 wynosiła 21,86 ms. Mierzyliśmy czas od Play do zaplanowanej pierwszej próbki bez opóźnienia wyjścia audio. Test silnika w trybie debug z 32 instancjami ValhallaSupermassive, buforem 512 próbek, wyciszonym Masterem i 150 ms między Stop i Play. Wstępne ładowanie wtyczek było wyłączone.">The median across 12 restarts was 19.33 ms in 3.1 and 21.86 ms in 3.0. We timed the Play request to the first scheduled sample, excluding audio output latency. Both debug builds used 32 ValhallaSupermassive instances, a 512-sample buffer, a muted Master and 150 ms between Stop and Play. Plug-in preloading was off.</p>
         </div>
         <div class="instance-test">
           <span>OFF</span>
@@ -757,7 +757,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Beta 3.0</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 3.1</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -774,7 +774,9 @@
           <ul>
             <li data-pl="Kliknij tuż przed refrenem i wciśnij spację. Kolorowa linia pokazuje punkt startu. Spacja zatrzyma odsłuch i cofnie kursor do tej linii. Żeby kontynuować od miejsca zatrzymania, wciśnij ⇧ i spację.">Click just before the chorus and press Space. A colored line marks the start. Space stops playback and returns the cursor to that line. Press Shift + Space to resume from the last stop.</li>
             <li data-pl="Otwórz AU albo VST3 i dopasuj efekt, słuchając całego miksu. Zamknij okno przez ⌘W, aby zachować ustawienia. Wybierz Anuluj, aby odrzucić zmiany od ostatniego zapisu.">Open an AU or VST3 plug-in and adjust it while you hear the full mix. Close the window with ⌘W to keep your settings. Choose Cancel to discard changes since the last save.</li>
-            <li data-pl="Przy ponownym odsłuchu tej samej sesji Studio może użyć gotowych połączeń i wtyczek. Po edycji klipu Studio może też zachować instancje VST3 na torach bez zmian w efektach i bez otwartych edytorów.">When you replay an unchanged session, Studio can reuse the audio routing and plug-ins. After a clip edit, Studio can also keep VST3 instances on channels with unchanged effects and closed editors.</li>
+            <li data-pl="W ustawieniach audio włącz „Wczytuj VST3 przy otwieraniu utworu”, żeby przyspieszyć pierwszy odsłuch. Studio przygotowuje do 64 efektów na ścieżkach i grupach. Pomija ARA i tory z sidechainem. Opcja domyślnie jest wyłączona, bo wymaga więcej pamięci.">Enable “Preload VST3 when opening a song” in Audio settings for a faster first listen. Studio prepares up to 64 track and group inserts, skipping ARA and channels with sidechains. This uses extra memory, so it’s off by default.</li>
+            <li data-pl="Możesz nacisnąć Play jeszcze w trakcie przygotowywania wtyczek. Studio wykorzysta gotowe instancje, jeśli ich ustawienia nadal pasują do sesji.">Press Play even while plug-ins are loading. Studio uses the ready instances that still match your session settings.</li>
+            <li data-pl="Przytnij, podziel lub przesuń klip i od razu odsłuchaj zmianę. Studio ponownie wykorzysta zgodne odtwarzacze i efekty. Po zmianie kolejności ścieżek instancje VST3 pozostają na właściwych torach.">Trim, split or move a clip and play back the edit. Studio reuses compatible players and effects. When you reorder tracks, VST3 instances stay on the right channels.</li>
           </ul>
         </details>
         <details id="midi-clips">
@@ -832,6 +834,8 @@
         <details open>
           <summary data-pl="Profile, presety i Samouczek">Profiles, presets and tutorials</summary>
           <ul>
+            <li data-pl="Przy uruchamianiu możesz pominąć pięciosekundowe intro klawiszem Esc. Ostatnio używany profil jest pierwszy na liście. Otwórz go klawiszem Return albo kliknij ołówek, aby zmienić nazwę lub awatar.">Press Esc to skip the five-second intro. Your most recent profile appears first. Press Return to open it or click the pencil to change its name or avatar.</li>
+            <li data-pl="W bibliotece wybierz artystę i album, a następnie porównaj tempo utworów na liście. Przy zakładaniu projektu kolorowe paski pokazują, jakie ścieżki zawiera każdy szablon.">Choose an artist and album in the song library, then compare tempos in the track list. When starting a project, use the color strips to see which tracks each template includes.</li>
             <li data-pl="Wybierz awatar spośród 16 portretów. Każdy profil ma własną bibliotekę, projekty, szablony, ulubione wtyczki i skróty na tym Macu.">Pick one of 16 portraits. Each profile on this Mac has its own projects, templates, favorite plug-ins, chains and hotkeys.</li>
             <li data-pl="W Ustawieniach → Moje presety zapisz układ, urządzenia, siatkę i narzędzia do nagrań albo miksowania stemów.">Save recording and stem mixing setups in Settings → My presets. Recall your layout, devices, grid and tools together.</li>
             <li data-pl="Wybierz angielski, polski lub ukraiński. Otwórz Samouczek w menu Studio i wykonaj 28 ćwiczeń w podświetlonych kontrolkach.">Choose English, Polish or Ukrainian. Open Tutorial in the Studio menu and follow the highlighted controls through 28 exercises.</li>
@@ -1125,15 +1129,29 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Beta 3.0 ↓">Download Beta 3.0 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 3.1 ↓">Download Beta 3.1 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="3.0" open>
+        <details data-version="3.1" open>
           <summary>
-            <span class="version-name">Beta 3.0<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 3.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-22" data-pl="22 grudnia 2026">December 22, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Nowe intro trwa pięć sekund. Pomiń je klawiszem Esc, a następnie naciśnij Return, żeby otworzyć ostatnio używany profil.">The new intro lasts five seconds. Press Esc to skip it, then Return to open your most recent profile.</li>
+            <li data-pl="Na ekranie profili ostatnio używany profil jest pierwszy. W bibliotece łatwiej znaleźć utwór po artyście, albumie i tempie. Kafelki nowych projektów pokazują kolory ścieżek w szablonie.">Your most recent profile comes first. The redesigned song library makes artists, albums and tempos easier to scan. New project tiles show the track colors in each template.</li>
+            <li data-pl="W ustawieniach audio możesz włączyć „Wczytuj VST3 przy otwieraniu utworu”. Studio przygotuje do 64 efektów na ścieżkach i grupach, żeby skrócić oczekiwanie po pierwszym Play. Opcja wykorzystuje więcej pamięci i domyślnie jest wyłączona.">Enable “Preload VST3 when opening a song” in Audio settings to prepare up to 64 track and group effects before the first Play. This uses more memory and is off by default.</li>
+            <li data-pl="Po przycięciu, podziale lub przesunięciu klipu Studio ponownie wykorzystuje zgodne odtwarzacze i wtyczki. Możesz szybciej odsłuchać zmianę. Przy zmianie kolejności ścieżek instancje VST3 pozostają przypisane do właściwych torów.">After a trim, split or move, Studio reuses compatible players and plug-ins so you can hear the edit sooner. When you reorder tracks, VST3 instances stay with their channels.</li>
+            <li data-pl="Studio przygotowuje pliki audio równolegle przy starcie większych sesji. Na Apple silicon mierniki przetwarzają próbki blokami. Zamknięcie widoku 3D podczas pauzy zatrzymuje analizę widma.">Studio prepares audio files in parallel when starting larger sessions. On Apple silicon, meters process samples in batches. Closing the 3D view while paused stops spectrum analysis.</li>
+            <li data-pl="Przy powiększaniu aranżacji Studio wykorzystuje ponownie kształty fal. Zachowuje dokładną pozycję klipów i uwzględnia zmiany wyciszeń oraz narastania dźwięku.">Zooming in the arrangement reuses waveform shapes while preserving clip positions and updating fades.</li>
+          </ul>
+        </details>
+        <details data-version="3.0">
+          <summary>
+            <span class="version-name">Beta 3.0</span>
             <time datetime="2026-12-21" data-pl="21 grudnia 2026">December 21, 2026</time>
           </summary>
           <ul>
@@ -1325,7 +1343,7 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 3.0 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 3.0 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 3.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 3.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno. Po zapisaniu pierwszego etapu użyj polecenia ARA Stack → Dodaj kolejny etap ARA.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately. Once you apply the first edit, choose ARA Stack → Add next ARA stage.</p></details>
@@ -1341,11 +1359,11 @@
       <div class="wrap">
         <div class="offer-card">
           <div class="offer-test">
-            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 3.0</span></div>
+            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 3.1</span></div>
             <h2 id="offer-title" data-pl="24 godziny w studiu.">24 hours in the studio.</h2>
             <p data-pl="Bezpłatny test zaczyna się przy pierwszym uruchomieniu. Bez karty, automatycznych opłat i blokady po upływie 24 godzin.">Your free trial starts at first launch. No card, automatic charges or software lockout after 24 hours.</p>
             <div class="offer-links"><a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin testu">Trial terms</a><a href="privacy.html?lang=en" data-service-page="privacy" data-pl="Prywatność">Privacy</a></div>
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
           </div>
           <div class="offer-price">
             <span class="offer-tag" data-pl="Planowana cena w becie">Planned beta price</span>
@@ -1357,7 +1375,7 @@
         </div>
         <div class="offer-notes">
           <p data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation.</p>
-          <p data-pl="Wersja 3.0 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 3.0 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+          <p data-pl="Wersja 3.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 3.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
         </div>
       </div>
     </section>
@@ -1366,7 +1384,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Beta-3.0.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-3.1.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin">Terms</a>
