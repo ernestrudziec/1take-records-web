@@ -1,5 +1,40 @@
 [
   {
+    "version": "3.0",
+    "channel": "Beta",
+    "date": "2026-12-21",
+    "changes": [
+      {
+        "pl": "Szybsze powtórki z aktywnymi wtyczkami. Po Stop program przez dwie sekundy podtrzymuje wyjście audio bez przetwarzania efektów. Krótkie przejścia przy starcie i zatrzymaniu ograniczają trzaski.",
+        "en": "Replay a phrase sooner with plug-ins enabled. After Stop, Studio keeps the audio output ready for two seconds while effects are paused. Short fades at playback boundaries help prevent clicks."
+      },
+      {
+        "pl": "Spacja zatrzymuje odsłuch i cofa kursor do znacznika. Naciśnij ją ponownie, by powtórzyć fragment. Shift + spacja wznawia odsłuch od miejsca zatrzymania. Oba skróty działają też w oknie wtyczki.",
+        "en": "Space stops playback and returns to the insert marker. Press it again to repeat the passage, or use Shift + Space to continue where you stopped. Both shortcuts also work in the plug-in window."
+      },
+      {
+        "pl": "Zamknij okno AU lub VST3 krzyżykiem albo skrótem ⌘W, by zachować zmiany bez przerywania odtwarzania. Zapis projektu obejmuje też ustawienia otwartych wtyczek.",
+        "en": "Close an AU or VST3 editor with the close button or ⌘W to keep your edits while playback continues. Saving the project also captures settings from open editors."
+      },
+      {
+        "pl": "Przytrzymaj środkowy przycisk myszy, by przesuwać aranżację w obu osiach. W racku animowany wskaźnik pokazuje, gdzie trafi przeciągana wtyczka lub grupa efektów.",
+        "en": "Hold the middle mouse button and drag to pan the arrangement in both directions. An animated marker in the rack shows where a plug-in or group of effects will land."
+      },
+      {
+        "pl": "Podczas odtwarzania Studio odświeża mierniki niezależnie od układu ścieżek i miksera. Po naciśnięciu Play aktualizuje wskaźniki w racku bez przebudowywania kart wtyczek.",
+        "en": "Meters update independently of track and mixer layouts during playback. Pressing Play updates rack indicators without rebuilding the plug-in cards."
+      },
+      {
+        "pl": "Powiel tor powrotu przez ⌘D lub skopiuj go przez ⌘C i ⌘V. Kopia ma własne efekty i wyciszone wysyłki. Aby zachować ich poziomy, wybierz „Powiel z wysyłkami”.",
+        "en": "Duplicate a return with ⌘D or copy and paste it with ⌘C and ⌘V. The copy has independent effects and starts with its sends down. Choose “Duplicate with sends” to keep the levels."
+      },
+      {
+        "pl": "Zaznacz grupy ścieżek i naciśnij ⌘G, by połączyć je w większą grupę. Możesz też przeciągnąć grupę na inną lub wybrać jej wyjście z menu. Łatwiej teraz kliknąć Master w aranżacji i mikserze.",
+        "en": "Select track groups and press ⌘G to nest them in a new group. You can also drag a group into another or choose its output from the menu. Master is easier to select in Arrangement and the mixer."
+      }
+    ]
+  },
+  {
     "version": "2.1",
     "channel": "Beta",
     "date": "2026-12-20",
