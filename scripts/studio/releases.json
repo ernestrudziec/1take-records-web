@@ -1,5 +1,32 @@
 [
   {
+    "version": "4.1",
+    "channel": "Beta",
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "pl": "Otwórz Historię edycji skrótem ⌥⌘Z i kliknij zmianę, żeby do niej wrócić. Nawet jeśli zaczniesz edytować wcześniejszą wersję, późniejsze zmiany pozostaną dostępne do zamknięcia projektu.",
+        "en": "Open Undo History with ⌥⌘Z and click an edit to restore it. Even if you edit an earlier version, later changes stay available until you close the project."
+      },
+      {
+        "pl": "W wyszukiwarce wtyczek wybierzesz wynik strzałkami ↑ i ↓. Enter dodaje zaznaczoną wtyczkę. Działa to w panelu bocznym i w oknie dodawania.",
+        "en": "Use ↑ and ↓ to choose a plug-in and press Return to insert it. This works in the sidebar and the plug-in picker."
+      },
+      {
+        "pl": "Wejście i wyjście ścieżki znajdziesz pod wysyłkami. Na niskich ścieżkach oba wybory mieszczą się pod przyciskiem I/O. Pusta ścieżka jest pierwszą pozycją w oknie dodawania ścieżki lub grupy.",
+        "en": "Track inputs and outputs sit below the sends. On short tracks, open I/O to see both. Empty Track is the first choice in Add Track or Group."
+      },
+      {
+        "pl": "Wskaźnik Clip Gain pozostaje przy klipie podczas przewijania i zmiany powiększenia. Kliknięcie wskaźnika zaznacza klip i otwiera jego edytor ARA, jeśli jest aktywny. Przeciągnięcie zmienia wzmocnienie.",
+        "en": "The Clip Gain readout stays aligned with its clip as you scroll and zoom. Click it to select the clip and open its editor if ARA is active. Drag to adjust gain."
+      },
+      {
+        "pl": "W ustawieniach profilu zmienisz nasycenie kolorów ścieżek i klipów od 0 do 200%. Przycisk resetu przywraca 100%, a ścieżka REC zachowuje czerwień.",
+        "en": "Adjust track and clip color saturation from 0 to 200% in your profile settings. Reset restores 100%, and the REC track stays red."
+      }
+    ]
+  },
+  {
     "version": "4.0",
     "channel": "Beta",
     "date": "2026-12-26",
