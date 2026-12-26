@@ -5,9 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#090909">
-  <meta name="description" content="Record vocals, build beats and mix on Mac. Try faster playback, live AU and VST3 editing, nested track groups and independent effect returns in 1take Studio Beta 3.1.">
-  <meta property="og:title" content="1take Studio · Beta 3.1">
-  <meta property="og:description" content="Cue the chorus, tweak a plug-in and play it again from the same beat. Try 1take Studio Beta 3.1 on Mac.">
+  <meta name="description" content="Record vocals, build beats and mix on Mac. Try faster playback, live AU and VST3 editing, nested track groups and independent effect returns in 1take Studio Beta 4.0.">
+  <meta property="og:title" content="1take Studio · Beta 4.0">
+  <meta property="og:description" content="Cue the chorus, tweak a plug-in and play it again from the same beat. Try 1take Studio Beta 4.0 on Mac.">
   <meta property="og:image" content="https://www.1take.pl/studio-assets/studio.png">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://www.1take.pl/">
@@ -86,7 +86,7 @@
         </svg>
       </div>
       <div class="showcase-title wrap">
-        <a href="#changelog" class="release"><i></i><span data-pl="Beta 3.1 · Apple silicon">Beta 3.1 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="#changelog" class="release"><i></i><span data-pl="Beta 4.0 · Apple silicon">Beta 4.0 · Apple silicon</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
         <h1 id="headline" aria-live="off">
           <span>1take <em>Studio</em></span>
           <span hidden>Freeze <em>AUX.</em></span>
@@ -108,7 +108,7 @@
           <p hidden data-pl="Dwie osoby, dwa kursory. Wskaż konkretny takt w projekcie i połączcie odsłuch przez Connect.">Two producers, two pointers. Point to a specific bar and sync playback through Connect.</p>
         </div>
         <div class="ctas">
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-4.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na 24 h za darmo">Free 24-hour trial</span></a>
             <a class="slide-action" href="#explore"><span data-pl="Poznaj funkcje">Explore features</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="#performance"><span data-pl="Wydajność">Performance</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="slide-action" hidden href="/features/beat-lab?lang=en"><span data-pl="Ułóż rytm">Try the pads</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -124,7 +124,7 @@
         <div class="scene-viewport">
           <div class="scene-slide" id="slide-studio">
             <button type="button" class="notebook zoom">
-              <span class="display-lid"><img src="/studio-assets/studio.png" width="3024" height="1956" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"><i></i></span>
+              <span class="display-lid"><img src="/studio-assets/studio.png" data-src-pl="/studio-assets/studio-pl.png" width="3600" height="2180" fetchpriority="high" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"><i></i></span>
               <span class="enlarge-hint" aria-hidden="true"><svg><use href="#expand"/></svg></span>
               <span class="display-base" aria-hidden="true"></span>
             </button>
@@ -517,7 +517,7 @@
         <figcaption data-pl="Sesja „Stars” z dema. Kliknij klip z ARA, żeby otworzyć edytor pod aranżacją. Tutaj używamy Vovious, wtyczki dostępnej osobno.">The “Stars” demo session. Click an ARA clip to open its editor below the arrangement. Shown with Vovious, available separately.</figcaption>
       </figure>
       <figure id="arr-panel" role="tabpanel" aria-labelledby="arr" hidden>
-        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" width="3024" height="1956" loading="lazy" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
+        <button type="button" class="frame zoom"><img src="/studio-assets/studio.png" data-src-pl="/studio-assets/studio-pl.png" width="3600" height="2180" loading="lazy" alt="1take Studio · Arrangement" data-alt="1take Studio · Aranżacja"></button>
         <figcaption data-pl="Przeciągnij nowe nagranie z REC na wybraną ścieżkę. Klip przyjmie jej kolor.">Drag a take from REC onto its track. The clip picks up the track color.</figcaption>
       </figure>
       <figure id="scene-panel" role="tabpanel" aria-labelledby="scene" hidden>
@@ -757,7 +757,7 @@
     </section>
     <section id="features" class="block wrap split feature-index" aria-labelledby="features-title">
       <div>
-        <p class="eyebrow"><i></i>1take Studio · Beta 3.1</p>
+        <p class="eyebrow"><i></i>1take Studio · Beta 4.0</p>
         <h2 id="features-title" data-pl="Spis funkcji.">Feature list.</h2>
         <div class="directory-links">
           <button type="button" id="toggle-features" aria-controls="feature-groups" hidden>
@@ -773,7 +773,8 @@
           <summary data-pl="Odsłuch i edycja wtyczek na żywo">Playback and live plug-in editing</summary>
           <ul>
             <li data-pl="Kliknij tuż przed refrenem i wciśnij spację. Kolorowa linia pokazuje punkt startu. Spacja zatrzyma odsłuch i cofnie kursor do tej linii. Żeby kontynuować od miejsca zatrzymania, wciśnij ⇧ i spację.">Click just before the chorus and press Space. A colored line marks the start. Space stops playback and returns the cursor to that line. Press Shift + Space to resume from the last stop.</li>
-            <li data-pl="Otwórz AU albo VST3 i dopasuj efekt, słuchając całego miksu. Zamknij okno przez ⌘W, aby zachować ustawienia. Wybierz Anuluj, aby odrzucić zmiany od ostatniego zapisu.">Open an AU or VST3 plug-in and adjust it while you hear the full mix. Close the window with ⌘W to keep your settings. Choose Cancel to discard changes since the last save.</li>
+            <li data-pl="Przeciągnij efekt do racka, żeby otworzyć jego edytor. „Zachowaj zmiany” lub ⌘W zatwierdza ustawienia. „Odrzuć zmiany” przywraca parametry sprzed edycji i pozostawia efekt w racku.">Drop an effect into the rack to open its editor. Choose Keep edits or press ⌘W to keep your settings. Discard edits restores the previous parameters and leaves the insert in the rack.</li>
+            <li data-pl="Podczas odtwarzania Studio przygotowuje nowy tor dla zwykłych insertów. Gdy przełączenie jest niedostępne, nowy efekt usłyszysz przy kolejnym Play. Utworzenie dokumentu ARA wymaga krótkiej przerwy.">During playback Studio prepares a new signal path for regular inserts. If it cannot switch safely, the effect joins on the next Play. Creating an ARA document briefly interrupts playback.</li>
             <li data-pl="W ustawieniach audio włącz „Wczytuj VST3 przy otwieraniu utworu”, żeby przyspieszyć pierwszy odsłuch. Studio przygotowuje do 64 efektów na ścieżkach i grupach. Pomija ARA i tory z sidechainem. Opcja domyślnie jest wyłączona, bo wymaga więcej pamięci.">Enable “Preload VST3 when opening a song” in Audio settings for a faster first listen. Studio prepares up to 64 track and group inserts, skipping ARA and channels with sidechains. This uses extra memory, so it’s off by default.</li>
             <li data-pl="Możesz nacisnąć Play jeszcze w trakcie przygotowywania wtyczek. Studio wykorzysta gotowe instancje, jeśli ich ustawienia nadal pasują do sesji.">Press Play even while plug-ins are loading. Studio uses the ready instances that still match your session settings.</li>
             <li data-pl="Przytnij, podziel lub przesuń klip i od razu odsłuchaj zmianę. Studio ponownie wykorzysta zgodne odtwarzacze i efekty. Po zmianie kolejności ścieżek instancje VST3 pozostają na właściwych torach.">Trim, split or move a clip and play back the edit. Studio reuses compatible players and effects. When you reorder tracks, VST3 instances stay on the right channels.</li>
@@ -783,11 +784,12 @@
           <summary data-pl="Klipy MIDI i Piano Roll">MIDI clips and Piano Roll</summary>
           <ul>
             <li data-pl="Kliknij dwukrotnie puste miejsce na torze MIDI, żeby utworzyć jeden takt. Na dłuższą frazę zaznacz czas i naciśnij ⇧⌘M. Dwuklik w klip otwiera jego nuty.">Double-click empty space on a MIDI track to create a one-bar clip. For a longer phrase, select a range and press ⇧⌘M. Double-click the clip to edit its notes.</li>
+            <li data-pl="Jeśli nie masz ścieżki MIDI, ⇧⌘M utworzy ją razem z klipem. Kliknięcie wstawia nutę. Przeciągnij górę panelu, żeby zmienić jego wysokość. Przewijaj z ⇧, żeby przybliżyć czas, lub z ⇧⌘, żeby powiększyć rzędy nut.">If needed, ⇧⌘M creates a track with the clip. Click to place a note. Drag the top of the panel to resize it. Scroll with ⇧ to zoom in time, or with ⇧⌘ to change pitch row height.</li>
             <li data-pl="Wciśnij B, żeby rysować. Zaznacz akord ramką i przeciągnij z ⌥, żeby go skopiować. Przytrzymaj ⌘ i przeciągnij w pionie, żeby zmienić siłę uderzenia. Spacja włącza odsłuch.">Press B to draw. Drag a box around a chord, then hold ⌥ and drag to copy it. Hold ⌘ and drag vertically to adjust velocity. Press Space to preview.</li>
             <li data-pl="Powiel klip przez ⌘D i zmień melodię tylko w kopii. W edytorze ⇧⌘D podwaja frazę, jeśli masz za nią miejsce. W aranżacji ⌘J scala sąsiednie klipy o zgodnym brzmieniu, głośności i siatce.">Press ⌘D to duplicate a clip and change the melody in the copy. In the editor, ⇧⌘D doubles the phrase if there’s space after it. In Arrangement, ⌘J joins adjacent clips with matching sounds, gain and grid.</li>
             <li data-pl="Przeciągnij plik .mid lub .midi na tor MIDI albo pod ścieżki. Nuty trafiają na siatkę 1/16. Dłuższe partie dzielą się na klipy do 16 taktów 4/4 na tym samym torze.">Drop a .mid or .midi file on a MIDI track or below the last track. Notes snap to a 1/16 grid. Longer parts split into clips of up to 16 bars of 4/4 on the same lane.</li>
           </ul>
-          <button type="button" class="zoom"><img src="/studio-assets/midi-en.png" data-src-pl="/studio-assets/midi-pl.png" width="2720" height="1620" loading="lazy" alt="MIDI chords, velocity and the Luma synth in Piano Roll" data-alt="Akordy MIDI, siła uderzenia i syntezator Luma w Piano Roll"></button>
+          <button type="button" class="zoom"><img src="/studio-assets/midi-en.png" data-src-pl="/studio-assets/midi-pl.png" width="3600" height="2180" loading="lazy" alt="MIDI chords, velocity and the Luma synth in Piano Roll" data-alt="Akordy MIDI, siła uderzenia i syntezator Luma w Piano Roll"></button>
         </details>
         <details id="master-tools" open>
           <summary data-pl="Master · wtyczki, pomiary i odsłuch A/B">Master · inserts, metering and A/B listening</summary>
@@ -803,9 +805,12 @@
           <summary data-pl="Aranżacja · pięć narzędzi lub jedna strzałka">Arrangement · five tools or one pointer</summary>
           <ul>
             <li data-pl="Przytrzymaj środkowy przycisk myszy i przeciągnij widok w dowolnym kierunku, także nad klipem. Punkt startu i klipy pozostaną na miejscu.">Hold the middle mouse button and drag in any direction, even over a clip. The start marker and clips stay in place.</li>
-            <li data-pl="W trybie Cubase klawisze 1–5 wybierają obiekt, zakres, nożyczki, klej i gumkę. Przy aktywnej jedynce zaznacz czas na górze fali albo złap dół, żeby przenieść klip. Naciśnij 1 ponownie, żeby rozciągać krawędzie.">In Cubase mode, 1–5 select Object, Range, Split, Glue and Erase. With Object active, drag the upper half to select time or the lower half to move. Press 1 again to stretch from an edge.</li>
-            <li data-pl="W trybie Ableton przeciągnij tytuł, żeby przenieść klip, lub falę, żeby zaznaczyć czas. ⌘E dzieli. Kliknij samą nazwę, żeby ją zmienić.">In Ableton mode, drag a title to move the clip or the waveform to select time. Press ⌘E to split. Click the clip name to rename it.</li>
+            <li data-pl="W trybie Narzędzia klawisze 1–5 wybierają obiekt, zakres, nożyczki, klej i gumkę. Przy aktywnej jedynce zaznacz czas na górze fali albo złap dół, żeby przenieść klip. Naciśnij 1 ponownie, żeby rozciągać krawędzie.">In Tools mode, 1–5 select Object, Range, Split, Glue and Erase. With Object active, drag the upper half to select time or the lower half to move. Press 1 again to stretch from an edge.</li>
+            <li data-pl="W trybie Strzałka przeciągnij tytuł, żeby przenieść klip, lub falę, żeby zaznaczyć czas. ⌘E dzieli. Kliknij samą nazwę, żeby ją zmienić.">In Arrow mode, drag a title to move the clip or the waveform to select time. Press ⌘E to split. Click the clip name to rename it.</li>
             <li data-pl="Przeciągnij zaznaczony zakres z ⌘, żeby go przenieść, lub z ⌥, żeby go skopiować. Podgląd pokazuje miejsce docelowe. W ustawieniach dobierz zachowanie przyciągania, kontrast i jeden z pięciu poziomów szczegółowości siatki.">Drag a selection with ⌘ to move it or ⌥ to copy it. Preview the destination before dropping. Adjust snapping, contrast and one of five grid detail levels in Settings.</li>
+            <li data-pl="Zaznacz prostokąt, żeby objąć tylko wybrane ścieżki. Przewiń z ⇧⌘, żeby zmienić ich wysokość. Przy oddaleniu dalej widać szczyty fali.">Drag a rectangle to select time on just the tracks it crosses. Scroll with ⇧⌘ to resize tracks. Waveform peaks stay visible as you zoom out.</li>
+            <li data-pl="Skopiuj WAV lub MP3 w Finderze i wklej przez ⌘V. Kliknij klip prawym przyciskiem, żeby przeanalizować tempo. Sam zdecydujesz, czy zmienić BPM projektu.">Copy a WAV or MP3 in Finder and paste with ⌘V. Right-click a clip to analyze tempo. You decide whether to set it as the project BPM.</li>
+            <li data-pl="Auto Warp wykrywa ataki gitary i innych instrumentów rytmicznych. Wybierz siatkę od 1/4 do 1/32 i wyrównanie 70% lub 100%. Cofnij przez ⌘Z.">Auto Warp finds guitar and rhythm transients. Pick a grid from 1/4 to 1/32 and 70% or 100% strength. Undo with ⌘Z.</li>
             <li data-pl="Przesuń wartość BPM w poziomie. Naciśnij ⇧⌘G, żeby schować wybrane tory w zwijanym folderze bez zmiany ich połączeń audio.">Drag BPM horizontally to change tempo. Press ⇧⌘G to put selected tracks into a collapsible folder while preserving their audio routing.</li>
           </ul>
         </details>
@@ -829,6 +834,7 @@
             <li data-pl="W Piano Roll wybierz preset syntezatora Luma. Połącz dwa oscylatory, zmień płynnie barwę, rozstrój głosy i ustaw filtr. Wypróbuj Sub · 808 w dolnej oktawie.">Pick a Luma synth preset in Piano Roll. Morph between two oscillators, detune the voices and adjust the filter. Try Sub · 808 in the lower octave.</li>
             <li data-pl="Na docelowej ścieżce audio wybierz Resample. Zapisz sygnał po wtyczkach i tłumiku innej ścieżki, grupy lub Mastera jako nowy take. Zaznacz zakres, żeby przechwycić tylko jeden fragment.">On a destination audio track, choose Resample. Capture the post-fader sound of another track, a group or the Master to a new take. Select a time range to print just one phrase.</li>
             <li data-pl="Rozwiń listę podejść przy ścieżce i odsłuchaj kolejne wersje przed wyborem. W ustawieniach wyeksportuj preferencje profilu do pliku lub wczytaj je na innym Macu. Podpowiedzi po najechaniu są domyślnie wyłączone.">Expand the takes on a track and audition versions before choosing one. Export profile preferences in Settings or import them on a second Mac. Hover tips start off.</li>
+            <li data-pl="Rozwiń półprzezroczyste pasy podejść pod ścieżką. Na uzbrojonym REC sprawdź poziom mikrofonu przed nagraniem. Podczas nagrywania fala zachowuje stałą skalę.">Expand translucent take lanes under the track. Check microphone level on the armed REC track before recording. The live waveform keeps a fixed scale.</li>
           </ul>
         </details>
         <details open>
@@ -854,6 +860,7 @@
           <summary data-pl="ARA Stack · kilka edytorów na wokalu">ARA Stack · multiple editors on a vocal</summary>
           <ul>
             <li data-pl="Kliknij prawym przyciskiem klip lub tor, wybierz ARA i zgodną wtyczkę VST3. Zastosuj korekcję i dodaj kolejny etap. Każdy edytor ma osobne ustawienia.">Right-click a clip or track, select ARA and choose a compatible VST3. Apply the edit, then add a second stage. Each editor keeps its own settings.</li>
+            <li data-pl="Na ścieżce z nagraniem zacznij łańcuch od zgodnych efektów VST3. Automatyczny tryb ARA działa w pierwszych trzech slotach, przed zwykłymi insertami.">On a recorded track, start the chain with compatible VST3 effects. Automatic ARA is available in the first three slots before standard inserts.</li>
             <li data-pl="Ostatni włączony etap działa na żywo. Wcześniejsze wyniki trafiają do pamięci podręcznej. Jeśli poprawisz pierwszy etap, kliknij Zastosuj, żeby odświeżyć kolejne.">The last active stage runs live. Studio caches the earlier results. Click Apply after revising the first stage to update the rest.</li>
             <li data-pl="Sprawdziliśmy dwie instancje Vovious. Połączenie Melodyne i VoiceAssist czeka na testy. Wtyczki zewnętrzne instalujesz osobno.">We tested two instances of Vovious. Melodyne with VoiceAssist still needs verification. Install third-party plug-ins separately.</li>
           </ul>
@@ -862,6 +869,7 @@
           <summary data-pl="Nagłówki, pętla i podgląd wtyczek">Track headers, looping and plug-in previews</summary>
           <ul>
             <li data-pl="Dwuklik lub ⌘R zmienia nazwę w nagłówku. Prawym przyciskiem wybierz ikonę i kolor, również na powrotach, ALL FX i Masterze.">Double-click or use ⌘R to rename in place. Right-click for icons and colors on tracks, returns, ALL FX and Master.</li>
+            <li data-pl="Nagłówki są po lewej. Przeciągnij ich krawędź, żeby zmienić szerokość wszystkich naraz. Zwiń przeglądarkę po prawej, żeby odsłonić więcej taktów.">Track headers are on the left. Drag the edge to change their width together. Collapse the browser on the right to see more bars.</li>
             <li data-pl="Spacja uruchamia nawet pustą aranżację bez przyciemniania widoku. ⌘L zapętla zaznaczenie. W pustym projekcie bez zaznaczenia tworzy pętlę o długości taktu.">Space starts even an empty arrangement without dimming the screen. ⌘L loops your selection. In an empty project with no selection it sets a one-bar loop.</li>
             <li data-pl="Otwórz edytor AU lub VST3, żeby zapamiętać podgląd. Odśwież go aparatem. Wbudowane efekty mają ciemny panel. Rack pokazuje nazwę brakującej wtyczki i zachowuje jej ustawienia.">Open an AU or VST3 editor to save a preview. Refresh it with the camera. Built-in effects have a dark panel. The rack names missing plug-ins and keeps their settings.</li>
             <li data-pl="Tworząc nowy projekt, możesz zapisać poprzedni z migawką miksu, zapisać go bez migawki albo anulować.">When creating a project, save the current song with or without a mix snapshot, or cancel.</li>
@@ -884,6 +892,8 @@
             <li data-pl="Chwyć wtyczkę w bibliotece i upuść ją między urządzeniami. Nagłówek zmienia miejsce w łańcuchu, a ⌥ podczas przeciągania tworzy kopię.">Drag from the browser between devices. Grab a header to reorder the chain or hold Option to duplicate an insert.</li>
             <li data-pl="Ciemna ramka edytora, lokalnie zapamiętane miniatury zgodnych wtyczek, wejście sidechain w oknie i na karcie. Jedno źródło na kanał.">Dark editor frame, locally saved thumbnails for compatible plug-ins, sidechain routing in the editor and rack. One sidechain source per channel.</li>
             <li data-pl="Bypass przepuszcza czysty sygnał. Wyłączenie zasilania usuwa procesor z toru. Oversampling 2× i 4× dla zgodnych VST3 zwiększa obciążenie CPU.">Bypass passes dry audio. Power off unloads the processor. Oversampling at 2× or 4× on compatible VST3 effects uses more CPU.</li>
+            <li data-pl="Włącz widok wtyczek w nagłówkach i kliknij wolny slot FX. Wyszukiwarka zapamiętuje filtr formatu AU lub VST3, a duże listy przeszukuje w tle.">Show plug-ins on tracks and click an empty FX slot. Search remembers your AU or VST3 format filter and scans large lists in the background.</li>
+            <li data-pl="Wskaż źródło sidechainu. Jeśli Studio nie rozpozna przełącznika detektora, wybierz wejście zewnętrzne także w edytorze wtyczki.">Choose a sidechain source. If Studio cannot identify the detector switch, also select the external input in the plug-in editor.</li>
             <li data-pl="Gain Staging pokazuje RMS i szczyty przed i po efekcie. W trakcie odsłuchu Auto ustawia stałe korekty wejść. −18 dBFS RMS to regulowany punkt startowy.">Gain Staging displays RMS and peaks before and after each insert. During playback, Auto sets fixed input trims. Start at −18 dBFS RMS or choose another target.</li>
             <li data-pl="Wyślij kopię sygnału przez jeden lub kilka sąsiadujących efektów. Ustaw poziom lokalnego powrotu bez tworzenia globalnej wysyłki.">Run a copy of the signal through one insert or several adjacent effects and adjust the local return inside the chain.</li>
           </ul>
@@ -911,7 +921,7 @@
           <summary data-pl="Wejście i wyjście audio">Audio input and output</summary>
           <ul>
             <li data-pl="Nagrywaj przez interfejs i słuchaj na słuchawkach podłączonych do Maca. Wejście i wyjście wybierasz osobno.">Record through an interface and listen on headphones plugged into your Mac. Choose input and output independently.</li>
-            <li data-pl="Wybierz kanał mono z podłączonym mikrofonem. 1take zapamięta go dla tego urządzenia.">Pick the mono channel your mic is plugged into. 1take remembers it for that device.</li>
+            <li data-pl="Ustaw wejście mono albo parę stereo i wybierz parę wyjść Mastera. Żeby wysłać miks do OBS, wybierz kanały urządzenia wirtualnego lub interfejsu z pętlą zwrotną.">Choose a mono input or stereo pair and a Master output pair. To route the mix to OBS, select a virtual device or an interface with loopback.</li>
             <li data-pl="Sprawdź odsłuch dwoma krótkimi dźwiękami bez włączania mikrofonu.">Test the output with two short tones without activating the mic.</li>
             <li data-pl="Skalibruj opóźnienie nagrania dla wybranej pary urządzeń, kanału wejściowego, częstotliwości i bufora.">Calibrate recording offsets for each device pair, input channel, sample rate and buffer size.</li>
           </ul>
@@ -956,6 +966,7 @@
             <li data-pl="REC i niezgrupowane ścieżki trafiają na Master. Zaznacz wokale i naciśnij ⌘G, aby zbudować własną grupę ALL VOX.">REC and ungrouped tracks go to Master. Select your vocals and press ⌘G to create your own ALL VOX group.</li>
             <li data-pl="Na krawędziach paneli, ścieżek, kanałów miksera i sekcji strzałki wskazują kierunek zmiany rozmiaru.">Resize arrows appear on panel, track, mixer channel and section edges.</li>
             <li data-pl="Odsłuch podejść i przenoszenie ich na lead, duble lub harmonie">Take auditioning and drag-and-drop to lead, double or harmony tracks</li>
+            <li data-pl="Kliknij panoramę prawym przyciskiem. Wybierz balans, panoramę stereo lub mono i tłumienie środka 0, −3, −4,5 lub −6 dB.">Right-click pan for balance, stereo or mono panning. Choose 0, −3, −4.5 or −6 dB of center attenuation.</li>
             <li data-pl="Automatyczne ściszanie podkładu w odsłuchu przez DIM">Automatic backing track reduction in the monitor mix with DIM</li>
             <li data-pl="Metronom z wyborem rytmu i nagrania WAV mono 24-bit przy 44,1–96 kHz">Click patterns and 24-bit mono WAV recording at 44.1–96 kHz</li>
           </ul>
@@ -970,7 +981,7 @@
             <li data-pl="Cięcie, płynne przejścia i rozciąganie bez zmiany wysokości dźwięku">Clip splitting, crossfades and pitch-preserving time stretch</li>
             <li data-pl="Usuwanie ciszy i zmiana głośności pojedynczych słów">Silence removal and gain adjustments for individual words</li>
             <li data-pl="Piano Roll i import nut MIDI z kwantyzacją do szesnastek">Piano roll and MIDI note import with 16th-note quantization</li>
-            <li data-pl="Renderowanie klipu, zaznaczenia lub całej ścieżki">Bounce a clip, selection or entire track</li>
+            <li data-pl="Renderuj klip, zaznaczenie lub ścieżkę z edycjami ARA. ⌘B dobiera liczbę kanałów, ⌥B wymusza stereo, a ⌃⌥B mono.">Bounce a clip, selection or track with ARA edits. ⌘B picks the channel count. Use ⌥B for stereo or ⌃⌥B for mono.</li>
           </ul>
         </details>
         <details>
@@ -1033,7 +1044,8 @@
             <li data-pl="Profile pracy, motywy i własne skróty klawiaturowe">Workflow profiles, themes and custom keyboard shortcuts</li>
             <li data-pl="Szablony sesji i skrypty miksera w JavaScript">Session templates and JavaScript mixer scripts</li>
             <li data-pl="Zestawy widocznych kanałów i mikser na drugim ekranie">Channel visibility sets and a mixer for your second display</li>
-            <li data-pl="Pomiar obciążenia CPU i latencji wtyczek">Plug-in CPU and latency readings</li>
+            <li data-pl="Kliknij latencję na miniaturze, żeby zmienić milisekundy na próbki. Po zmianie trybu w edytorze odczyt uwzględnia aktualne opóźnienie zgłoszone przez wtyczkę.">Click the latency readout on a tile to switch between milliseconds and samples. When you change modes in the editor, the tile tracks the plug-in’s reported latency.</li>
+            <li data-pl="CPU wtyczki pokazuje udział zmierzonej pracy wątku przetwarzania w mocy całego komputera. Dodatkowe wątki producenta mogą nie być uwzględnione.">Plug-in CPU reports measured processing thread usage as a share of the whole computer. It can miss additional threads used by a plug-in.</li>
             <li data-pl="Zamrażanie pojedynczych ścieżek i całych grup">Freeze individual tracks or entire groups</li>
           </ul>
         </details>
@@ -1129,15 +1141,34 @@
         <p class="eyebrow"><i></i>1take Studio</p>
         <h2 id="changelog-title" data-pl="Historia zmian.">Changelog.</h2>
         <div class="directory-links">
-          <a href="#alpha" data-pl="Pobierz Beta 3.1 ↓">Download Beta 3.1 ↓</a>
+          <a href="#alpha" data-pl="Pobierz Beta 4.0 ↓">Download Beta 4.0 ↓</a>
           <a href="#features" data-pl="Spis funkcji ↑">Feature list ↑</a>
         </div>
       </div>
       <div class="releases">
       <!-- changelog:start -->
-        <details data-version="3.1" open>
+        <details data-version="4.0" open>
           <summary>
-            <span class="version-name">Beta 3.1<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <span class="version-name">Beta 4.0<span class="latest" data-pl="Najnowsza">Latest</span></span>
+            <time datetime="2026-12-26" data-pl="26 grudnia 2026">December 26, 2026</time>
+          </summary>
+          <ul>
+            <li data-pl="Nagłówki ścieżek są po lewej, a przeglądarka po prawej. Jednym przeciągnięciem zmienisz szerokość wszystkich nagłówków. Możesz też zwinąć panele, żeby zrobić miejsce na aranżację.">Track headers sit on the left and the browser on the right. Drag once to resize all headers together, or collapse the panels to make room for the arrangement.</li>
+            <li data-pl="Zaznaczenie czasu obejmuje tylko przeciągnięte ścieżki. Usprawniliśmy przewijanie, zmianę wysokości z ⇧⌘ i rysowanie fal przy dużym oddaleniu. Możesz też mocniej przybliżyć nagranie.">Time selections cover just the tracks you drag across. Scrolling, ⇧⌘ track resizing and zoomed-out waveforms are smoother. You can also zoom further into recordings.</li>
+            <li data-pl="Na uzbrojonej ścieżce REC widać poziom wejścia. Fala podczas nagrywania ma stałą skalę, a wcześniejsze podejścia rozwiniesz pod ścieżką. Metronom domyślnie gra głośniej.">An armed REC track shows the input level. The recording waveform uses a fixed scale. Expand previous takes under the track and listen to them individually. The default click is louder.</li>
+            <li data-pl="W ustawieniach audio wybierz pojedyncze wejście lub parę stereo i ustaw parę wyjść Mastera. Prawy przycisk na panoramie otwiera tryby balansu, panoramy mono i stereo oraz ustawienia tłumienia środka.">Choose a mono input or stereo pair and route the Master to an output pair in Audio settings. Right-click the pan control for balance, mono and stereo panning and center attenuation.</li>
+            <li data-pl="Wyszukiwarka wtyczek filtruje duże kolekcje w tle i pamięta wybór AU lub VST3. Kliknij pusty slot FX na ścieżce albo przeciągnij efekt do racka, żeby otworzyć jego edytor.">Plug-in search filters large collections in the background and remembers your AU or VST3 filter. Click a free track FX slot or drop an effect into the rack to open its editor.</li>
+            <li data-pl="Zwykłe inserty mogą dołączyć do grającego miksu bez zatrzymywania transportu. Jeśli bezpieczna podmiana toru jest niedostępna, usłyszysz zmianę przy następnym odtworzeniu. W edytorze możesz zachować lub odrzucić zmiany parametrów.">Regular inserts can join a playing mix without stopping transport. If a safe switch is unavailable, the change takes effect on the next playback. Editor controls now spell out whether parameter edits are kept or discarded.</li>
+            <li data-pl="Miniatury wtyczek odświeżają zgłaszaną latencję po zmianie trybu pracy. Kliknij odczyt, żeby przełączyć próbki i milisekundy. CPU pokazuje zmierzony czas procesora w odniesieniu do całej maszyny.">Plug-in tiles refresh reported latency after a mode change. Click the reading to switch between samples and milliseconds. CPU readings now express measured processing time as a share of the whole computer.</li>
+            <li data-pl="Poprawiliśmy doprowadzanie sygnału sidechain w AU i VST3. Studio wybiera zewnętrzny detektor, gdy wtyczka udostępnia rozpoznawany przełącznik. W innych wtyczkach włącz go w edytorze.">Sidechain routing in AU and VST3 has been corrected. Studio selects the external detector when a supported switch is available. For other plug-ins, enable it in the editor.</li>
+            <li data-pl="Zgodne wtyczki VST3 mogą uruchomić się w ARA na początku toru z nagraniem, w pierwszych trzech slotach. Renderowanie zaznaczenia uwzględnia edycje ARA. ⌘B dobiera liczbę kanałów, ⌥B wymusza stereo, a ⌃⌥B mono.">Compatible VST3 plug-ins can enter ARA in the first three slots at the start of a recorded track. Selection bounce includes ARA edits. ⌘B chooses the channel count automatically, ⌥B forces stereo and ⌃⌥B forces mono.</li>
+            <li data-pl="Wklej skopiowany plik WAV lub MP3 przez ⌘V. Kliknij klip prawym przyciskiem, żeby sprawdzić tempo i zdecydować, czy ustawić je w projekcie. Auto Warp wyrównuje ataki dźwięków do wybranej siatki.">Paste a copied WAV or MP3 file with ⌘V. Right-click a clip to analyze tempo and decide whether to use it for the project. Auto Warp aligns transients to your chosen grid.</li>
+            <li data-pl="⇧⌘M tworzy klip MIDI, a w razie potrzeby także ścieżkę. W Piano Roll wystarczy kliknąć, żeby wstawić nutę. Przeciągnij krawędź panelu, żeby go powiększyć. Przewijaj z ⇧ lub ⇧⌘, żeby zmienić skalę czasu lub wysokości nut.">⇧⌘M creates a MIDI clip and a track if needed. Click to place a note in the Piano Roll, drag the panel edge to resize it, and scroll with ⇧ or ⇧⌘ to zoom the time or pitch axis.</li>
+          </ul>
+        </details>
+        <details data-version="3.1">
+          <summary>
+            <span class="version-name">Beta 3.1</span>
             <time datetime="2026-12-22" data-pl="22 grudnia 2026">December 22, 2026</time>
           </summary>
           <ul>
@@ -1343,7 +1374,7 @@
     <section id="faq" class="block wrap split">
       <h2 data-pl="Pytania i odpowiedzi.">Good to know.</h2>
       <div>
-        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 3.1 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 3.1 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
+        <details><summary data-pl="Na jakim Macu działa aplikacja?">Which Macs can run it?</summary><p data-pl="Beta 4.0 jest przeznaczona na Maki z procesorem Apple silicon i macOS 13 lub nowszym. Ta paczka nie zawiera wersji dla Intela ani Windows.">Beta 4.0 is built for Apple silicon Macs with macOS 13 or later. This package has no Intel or Windows build.</p></details>
         <details><summary data-pl="Czy wybór urządzenia zmieni dźwięk w innych aplikacjach?">Will choosing a device affect other apps?</summary><p data-pl="1take zapamiętuje wejście i wyjście dla wszystkich projektów na tym Macu. Inne aplikacje zachowują swoje ustawienia. Wybierz „Domyślne w macOS”, żeby korzystać z ustawień systemu. Zmiana bufora Core Audio dotyczy całego urządzenia i może na chwilę przerwać dźwięk w innych aplikacjach.">Your input and output choices apply to all 1take Studio projects on this Mac. Other apps keep their settings. Choose System Default to follow macOS. Changing the Core Audio buffer affects the entire device and can briefly interrupt audio in other apps.</p></details>
         <details><summary data-pl="Czy muszę mieć własne wtyczki?">Do I need third-party plug-ins?</summary><p data-pl="Możesz zacząć od wbudowanych efektów, m.in. EQ, kompresora, pogłosu i odszumiania. Własne AU i VST3 wymagają osobnej instalacji i licencji. Zgodność zależy od wtyczki.">Start with the included effects, including EQ, compression, reverb and denoising. Bring installed and licensed AU or VST3 effects if you like. Compatibility varies by plug-in.</p></details>
         <details><summary data-pl="Jak otworzyć edytor ARA pod klipem?">How do I open ARA below a clip?</summary><p data-pl="Kliknij prawym przyciskiem klip lub nagłówek ścieżki, wybierz ARA i wskaż zainstalowaną wtyczkę VST3. Kliknij klip na torze z ARA, żeby wrócić do edytora. Przed eksportem kliknij „Zastosuj”. Przetestowaliśmy Vovious. Melodyne czeka na weryfikację. Wtyczki ARA kupujesz i instalujesz osobno. Po zapisaniu pierwszego etapu użyj polecenia ARA Stack → Dodaj kolejny etap ARA.">Right-click a clip or track header, choose ARA and select an installed VST3 plug-in. Click a clip on the ARA track to reopen the editor. Click Apply before exporting. We tested Vovious. Melodyne is unverified. ARA plug-ins are sold and installed separately. Once you apply the first edit, choose ARA Stack → Add next ARA stage.</p></details>
@@ -1359,11 +1390,11 @@
       <div class="wrap">
         <div class="offer-card">
           <div class="offer-test">
-            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 3.1</span></div>
+            <div class="offer-logo"><img src="/studio-assets/icon.png" alt="" width="44" height="44" loading="lazy">1take Studio <span>Beta 4.0</span></div>
             <h2 id="offer-title" data-pl="24 godziny w studiu.">24 hours in the studio.</h2>
             <p data-pl="Bezpłatny test zaczyna się przy pierwszym uruchomieniu. Bez karty, automatycznych opłat i blokady po upływie 24 godzin.">Your free trial starts at first launch. No card, automatic charges or software lockout after 24 hours.</p>
             <div class="offer-links"><a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin testu">Trial terms</a><a href="privacy.html?lang=en" data-service-page="privacy" data-pl="Prywatność">Privacy</a></div>
-            <a class="btn primary" href="/downloads/1take-Studio-Beta-3.1.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
+            <a class="btn primary" href="/downloads/1take-Studio-Beta-4.0.zip" download><svg aria-hidden="true"><use href="#download"/></svg><span data-pl="Pobierz na Maca">Download for Mac</span></a>
           </div>
           <div class="offer-price">
             <span class="offer-tag" data-pl="Planowana cena w becie">Planned beta price</span>
@@ -1375,7 +1406,7 @@
         </div>
         <div class="offer-notes">
           <p data-pl="macOS 13+ · Apple silicon. Aplikacja ma podpis lokalny. Instalator jest niepodpisany, a pakiet nie przeszedł notaryzacji Apple. macOS może zablokować instalację.">macOS 13+ · Apple silicon. The app has an ad hoc signature. The installer is unsigned and the package has no Apple notarization. macOS may block installation.</p>
-          <p data-pl="Wersja 3.1 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 3.1 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
+          <p data-pl="Wersja 4.0 automatycznie zapisuje zmiany. Przed otwarciem starszej sesji skopiuj cały folder projektu. W ZIP-ie znajdziesz niepodpisany instalator PKG i instrukcję.">Version 4.0 saves changes automatically. Copy the entire project folder before opening an older session. The ZIP includes an unsigned PKG installer and setup instructions.</p>
         </div>
       </div>
     </section>
@@ -1384,7 +1415,7 @@
     <a class="brand" href="#top"><img src="/studio-assets/icon.png" width="30" height="30" alt="">1take Studio</a>
     <a href="/records">1take.records</a>
     <a href="/booking" data-pl="Rezerwacje">Booking</a>
-    <a href="/downloads/1take-Studio-Beta-3.1.zip.sha256" download>SHA-256</a>
+    <a href="/downloads/1take-Studio-Beta-4.0.zip.sha256" download>SHA-256</a>
     <a href="#changelog" data-pl="Historia zmian">Changelog</a>
     <a href="https://onetake-connect-oct9.onrender.com/#report" data-pl="Zgłoś błąd">Report a bug</a>
     <a href="terms.html?lang=en" data-service-page="terms" data-pl="Regulamin">Terms</a>

@@ -1,5 +1,56 @@
 [
   {
+    "version": "4.0",
+    "channel": "Beta",
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "pl": "Nagłówki ścieżek są po lewej, a przeglądarka po prawej. Jednym przeciągnięciem zmienisz szerokość wszystkich nagłówków. Możesz też zwinąć panele, żeby zrobić miejsce na aranżację.",
+        "en": "Track headers sit on the left and the browser on the right. Drag once to resize all headers together, or collapse the panels to make room for the arrangement."
+      },
+      {
+        "pl": "Zaznaczenie czasu obejmuje tylko przeciągnięte ścieżki. Usprawniliśmy przewijanie, zmianę wysokości z ⇧⌘ i rysowanie fal przy dużym oddaleniu. Możesz też mocniej przybliżyć nagranie.",
+        "en": "Time selections cover just the tracks you drag across. Scrolling, ⇧⌘ track resizing and zoomed-out waveforms are smoother. You can also zoom further into recordings."
+      },
+      {
+        "pl": "Na uzbrojonej ścieżce REC widać poziom wejścia. Fala podczas nagrywania ma stałą skalę, a wcześniejsze podejścia rozwiniesz pod ścieżką. Metronom domyślnie gra głośniej.",
+        "en": "An armed REC track shows the input level. The recording waveform uses a fixed scale. Expand previous takes under the track and listen to them individually. The default click is louder."
+      },
+      {
+        "pl": "W ustawieniach audio wybierz pojedyncze wejście lub parę stereo i ustaw parę wyjść Mastera. Prawy przycisk na panoramie otwiera tryby balansu, panoramy mono i stereo oraz ustawienia tłumienia środka.",
+        "en": "Choose a mono input or stereo pair and route the Master to an output pair in Audio settings. Right-click the pan control for balance, mono and stereo panning and center attenuation."
+      },
+      {
+        "pl": "Wyszukiwarka wtyczek filtruje duże kolekcje w tle i pamięta wybór AU lub VST3. Kliknij pusty slot FX na ścieżce albo przeciągnij efekt do racka, żeby otworzyć jego edytor.",
+        "en": "Plug-in search filters large collections in the background and remembers your AU or VST3 filter. Click a free track FX slot or drop an effect into the rack to open its editor."
+      },
+      {
+        "pl": "Zwykłe inserty mogą dołączyć do grającego miksu bez zatrzymywania transportu. Jeśli bezpieczna podmiana toru jest niedostępna, usłyszysz zmianę przy następnym odtworzeniu. W edytorze możesz zachować lub odrzucić zmiany parametrów.",
+        "en": "Regular inserts can join a playing mix without stopping transport. If a safe switch is unavailable, the change takes effect on the next playback. Editor controls now spell out whether parameter edits are kept or discarded."
+      },
+      {
+        "pl": "Miniatury wtyczek odświeżają zgłaszaną latencję po zmianie trybu pracy. Kliknij odczyt, żeby przełączyć próbki i milisekundy. CPU pokazuje zmierzony czas procesora w odniesieniu do całej maszyny.",
+        "en": "Plug-in tiles refresh reported latency after a mode change. Click the reading to switch between samples and milliseconds. CPU readings now express measured processing time as a share of the whole computer."
+      },
+      {
+        "pl": "Poprawiliśmy doprowadzanie sygnału sidechain w AU i VST3. Studio wybiera zewnętrzny detektor, gdy wtyczka udostępnia rozpoznawany przełącznik. W innych wtyczkach włącz go w edytorze.",
+        "en": "Sidechain routing in AU and VST3 has been corrected. Studio selects the external detector when a supported switch is available. For other plug-ins, enable it in the editor."
+      },
+      {
+        "pl": "Zgodne wtyczki VST3 mogą uruchomić się w ARA na początku toru z nagraniem, w pierwszych trzech slotach. Renderowanie zaznaczenia uwzględnia edycje ARA. ⌘B dobiera liczbę kanałów, ⌥B wymusza stereo, a ⌃⌥B mono.",
+        "en": "Compatible VST3 plug-ins can enter ARA in the first three slots at the start of a recorded track. Selection bounce includes ARA edits. ⌘B chooses the channel count automatically, ⌥B forces stereo and ⌃⌥B forces mono."
+      },
+      {
+        "pl": "Wklej skopiowany plik WAV lub MP3 przez ⌘V. Kliknij klip prawym przyciskiem, żeby sprawdzić tempo i zdecydować, czy ustawić je w projekcie. Auto Warp wyrównuje ataki dźwięków do wybranej siatki.",
+        "en": "Paste a copied WAV or MP3 file with ⌘V. Right-click a clip to analyze tempo and decide whether to use it for the project. Auto Warp aligns transients to your chosen grid."
+      },
+      {
+        "pl": "⇧⌘M tworzy klip MIDI, a w razie potrzeby także ścieżkę. W Piano Roll wystarczy kliknąć, żeby wstawić nutę. Przeciągnij krawędź panelu, żeby go powiększyć. Przewijaj z ⇧ lub ⇧⌘, żeby zmienić skalę czasu lub wysokości nut.",
+        "en": "⇧⌘M creates a MIDI clip and a track if needed. Click to place a note in the Piano Roll, drag the panel edge to resize it, and scroll with ⇧ or ⇧⌘ to zoom the time or pitch axis."
+      }
+    ]
+  },
+  {
     "version": "3.1",
     "channel": "Beta",
     "date": "2026-12-22",
