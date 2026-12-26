@@ -1,5 +1,44 @@
 [
   {
+    "version": "4.2",
+    "channel": "Beta",
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "pl": "Wybierz w Ext. In inną ścieżkę, grupę lub Master i naciśnij REC. Możesz nadać nazwy parom wyjść i przełączać je pod Masterem. Ext. Out prowadzi odsłuch prosto do wyjścia, z pominięciem efektów i poziomu Mastera.",
+        "en": "Choose a track, group or Master in Ext. In, then press REC. Name output pairs and switch them below Master. Ext. Out sends playback straight to the output, bypassing Master effects and level."
+      },
+      {
+        "pl": "Kilka źródeł może sterować jedną wtyczką przez sidechain. Każdy insert może mieć własne źródła. Sygnał sterujący trafia do osobnego wejścia detektora.",
+        "en": "Feed one plug-in from several sidechain sources or give each insert its own sources. The key signal goes to a separate detector input."
+      },
+      {
+        "pl": "Przeciągaj wtyczki między ścieżkami. Przytrzymaj ⌥, żeby skopiować efekt, lub ustaw kopiowanie jako domyślne. Wyłączenie efektu zostawia okno otwarte. Pełny tryb offline je zamyka.",
+        "en": "Drag plug-ins between tracks. Hold ⌥ to copy or make copying the default. Turning an effect off keeps its window open. Taking it offline closes the window."
+      },
+      {
+        "pl": "Przy dodawaniu kolejnego etapu ARA Studio zachowuje edycje poprzedniego. Ostatni etap możesz przełączyć na zwykłą wtyczkę VST3.",
+        "en": "Studio keeps earlier ARA edits when you add a new stage. You can switch the last stage to a regular VST3 insert."
+      },
+      {
+        "pl": "⌘B wycisza tylko odbity fragment i umieszcza wynik poniżej z zachowaniem wzmocnienia klipu. Przy ⇧↑ lub ⇧↓ masz 2,5 s na przejście przez zajęty tor. Esc anuluje ruch, a ⌘Z przywraca zastąpiony fragment.",
+        "en": "⌘B mutes just the bounced section and places the result below with editable clip gain. With ⇧↑ or ⇧↓ you have 2.5 seconds to move past an occupied lane. Esc cancels the move and ⌘Z restores the overlap."
+      },
+      {
+        "pl": "Analiza tempa sugeruje też tonację. Przed ustawieniem BPM projektu możesz wybrać ÷2, ×1 lub ×2.",
+        "en": "Tempo analysis also estimates the key. Choose ÷2, ×1 or ×2 before applying the project tempo."
+      },
+      {
+        "pl": "Zwęź panel ścieżek, żeby ułożyć kontrolki pod nazwą. W ustawieniach siatki możesz włączyć dodatkowy pasek narzędzi w stylu REAPER.",
+        "en": "Narrow the track panel to stack controls below the name. Grid settings now include a REAPER-style toolbar."
+      },
+      {
+        "pl": "Przebieg zachowuje skalę po zatrzymaniu nagrania i płynniej zmienia szczegółowość przy zbliżaniu. Poziom mikrofonu widać na tym samym mierniku co odtwarzanie. Mierniki odświeżają się z częstotliwością do 60 Hz.",
+        "en": "The waveform keeps its scale after recording and blends detail levels as you zoom. The track meter shows microphone input and playback in the same place. Meters update at up to 60 Hz."
+      }
+    ]
+  },
+  {
     "version": "4.1",
     "channel": "Beta",
     "date": "2026-12-26",
