@@ -1,5 +1,40 @@
 [
   {
+    "version": "4.2.1",
+    "channel": "Beta",
+    "date": "2026-12-26",
+    "changes": [
+      {
+        "pl": "Zaznacz nagłówek ścieżki bez zaznaczenia czasu lub klipów i naciśnij ⌘B. Render trafia na nowy tor poniżej, a oryginał zostaje wyciszony. ⌘Z cofa operację.",
+        "en": "Select a track header with no clip or time selection and press ⌘B. The bounce appears on a new track below the muted source. Press ⌘Z to undo."
+      },
+      {
+        "pl": "Przy renderowaniu Studio sprawdza aktualne edycje ARA, także przy otwartym edytorze lub tuż po kliknięciu Zastosuj. Edytor lepiej dopasowuje się do panelu.",
+        "en": "Bouncing now checks the latest ARA edits while the editor is open or right after you click Apply. The editor fits the panel more closely."
+      },
+      {
+        "pl": "Przeciągnij górną krawędź panelu urządzeń w dół i puść, żeby go schować. ⌥⌘D przywraca panel.",
+        "en": "Drag the top edge of the device panel down and release to hide it. Press ⌥⌘D to bring it back."
+      },
+      {
+        "pl": "W oknie dodawania wtyczki wybieraj wyniki klawiszami ↑ ↓ i zatwierdzaj Enterem. Po zmianie kategorii lub formatu możesz od razu dalej pisać.",
+        "en": "Use ↑ ↓ and Return to pick a plug-in. Keep typing in the search field after switching categories or formats."
+      },
+      {
+        "pl": "W zgodnych wtyczkach AU i VST3 możesz zmienić źródło sidechainu bez zamykania edytora. Przy zmianie połączeń odsłuch może na chwilę się zatrzymać.",
+        "en": "Switch sidechain sources in compatible AU and VST3 plug-ins without closing the editor. Playback may pause briefly while routing changes."
+      },
+      {
+        "pl": "Studio łączy szybkie ruchy tego samego pokrętła VST3 i zapamiętuje Amount w The God Particle (AU i VST3) także przed pierwszym odtworzeniem.",
+        "en": "Studio combines rapid updates to the same VST3 knob and remembers Amount in The God Particle (AU and VST3) even before first playback."
+      },
+      {
+        "pl": "Przy zmianie zoomu szczegóły fali pojawiają się płynniej. Szczyty zachowują pozycję podczas przewijania. Miernik REC pozostaje na miejscu przed nagraniem i w jego trakcie.",
+        "en": "Waveform detail fades in as you zoom, and peaks stay aligned while scrolling. The REC meter stays in place before and during recording."
+      }
+    ]
+  },
+  {
     "version": "4.2",
     "channel": "Beta",
     "date": "2026-12-26",
